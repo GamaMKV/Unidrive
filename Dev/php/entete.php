@@ -5,7 +5,9 @@ $utilisateur = utilisateur_connecte();
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($titre ?? 'Covoiturage') ?></title>
+    <link rel="stylesheet" href="bootstrap-5.3.9-dist/css/bootstrap.min.css">
 </head>
 <body>
 <nav>
