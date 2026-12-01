@@ -36,7 +36,7 @@ function get($cle, $defaut="") {
 require 'php/entete.php';
 ?>
 
-<h1>Covoiturage</h1>
+<h1>UNIDRIVE</h1>
 <p>
 <?php if ($u): ?>
     <a href="publier.php">Proposer un trajet</a>
