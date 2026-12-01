@@ -8,17 +8,48 @@ $utilisateur = utilisateur_connecte();
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($titre ?? 'Covoiturage') ?></title>
     <link rel="stylesheet" href="bootstrap-5.3.9-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-<nav>
-    <a href="index.php">Accueil</a> |
-    <?php if ($utilisateur): ?>
-        <a href="publier.php">Proposer un trajet</a> |
-        <a href="mes-annonces.php">Mes annonces</a> |
-        <a href="profil.php">Mon profil</a> |
-        <a href="php/deconnexion.php">Déconnexion (<?= e($utilisateur['prenom']) ?>)</a>
-    <?php else: ?>
-        <a href="connexion.php">Connexion</a>
-    <?php endif; ?>
-</nav>
-<hr>
+<header>
+  <nav class="navbar navbar-expand-lg header-ud">
+
+    <div class="container-fluid">
+
+      <!-- Logo -->
+      <a class="navbar-brand" href="index.php">
+        <img src="img\Unidrive-Favicon-Noir.svg" alt="Unidrive" class="logo-ud-header">
+        <span class="d-lg-none">UNIDRIVE</span>
+      </a>
+
+      <!-- Brger -->
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu -->
+      <div class="collapse navbar-collapse" id="menu">
+
+        <!-- Barre de recherche à faire -->
+
+        <ul class="navbar-nav">
+          <?php if ($utilisateur): ?>
+            <li class="nav-item"><a class="nav-link" href="profil.php">Mon profil</a></li>
+            <li class="nav-item"><a class="nav-link" href="mes-annonces.php">Mes annonces</a></li>
+            <li class="nav-item"><a class="nav-link" href="php/deconnexion.php">Déconnexion</a></li>
+          <?php else: ?>
+            <li class="nav-item"><a class="nav-link" href="connexion.php">Se connecter</a></li>
+          <?php endif; ?>
+        </ul>
+
+        <a class="btn btn-primary btn-ud" href="<?= $utilisateur ? 'publier.php' : 'connexion.php' ?>">
+          Publier un trajet
+        </a>
+
+      </div>
+    </div>
+  </nav>
+</header>

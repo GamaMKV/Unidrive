@@ -1,0 +1,119 @@
+:root {
+
+  --ud-jaune: #FFDA1F;
+  --ud-bleu: #4FAAFF;
+  --ud-creme: #FFF4CC;
+  --ud-blanc: #FFFFFF;
+  --ud-gris-clair: #a5a5a5;
+  --ud-texte: #1b1b1b;
+
+  --ud-rouge-clair:#FFC9C9;
+  --ud-bleu-clair:#A2D2FF;
+  --ud-vert-clair:#AAE9B6;
+
+
+  --rayon-pillule: 30px;
+
+  --police-titre:"Sailors";
+  --police-sous-titre: "29LT Adir";
+  --police-texte: "Cocomat Pro";
+
+  --hauteur-header: 66px; /*pour le tel*/
+
+
+
+
+}
+
+
+
+
+
+
+/* Contenu */
+
+body {background-color: var(--ud-creme);}
+
+h1 {
+  font-family: var(--police-titre);
+  color: var(--ud-texte);
+  text-transform: uppercase;
+  /*taille à faire */
+}
+
+h2, h3, h4, h5, h6 {
+  font-family: var(--police-sous-titre);
+  color: var(--ud-texte);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/* Composants */
+
+.btn-ud {
+    border-radius: var(--rayon-pillule);
+    font-family: var(--police-texte);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-ud-creme {
+  --bs-btn-bg: var(--ud-creme);
+  --bs-btn-hover-bg: var(--ud-jaune);
+}
+
+.btn-ud-jaune {
+    background-color: var(--ud-jaune);
+}
+
+/* Header à continuer */
+
+.header-ud {
+    min-height: var(--hauteur-header);
+    background-color: var(--ud-jaune);
+}
+
+.header-ud .navbar-collapse{
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    background-color: var(--ud-jaune);
+    border-bottom-left-radius: var(--rayon-pillule);
+    border-bottom-right-radius: var(--rayon-pillule);
+    z-index: 10;
+    padding: 10px;
+
+}
+
+
+.logo-ud-header {
+  height: calc(var(--hauteur-header) + 10px);
+  width: auto;
+  margin-left: 10px;
+}
+
+
+
+/* Breakpoints pour ordi */
+
+@media (min-width: 992px) {
+  :root {
+    --hauteur-header: 80px;
+/* a faire */
+  }
+
+.header-ud .navbar-collapse{
+    position: static;
+    background-color: transparent;
+    border-radius: 0;
+    padding: 0;
+    
+}
+
+}

@@ -1,0 +1,13 @@
+# Unidrive : suivi d'avancement Mathis (front)
+## Séance du 1er décembre 2026
+### Ce qui à été fait en gros
+Poser les normes CSS de base du site à partir de la charte graphique et de la maquette Figma, puis commencer le header.
+
+- `style.css` : variables de couleurs, polices et arrondi ; styles de base (`body`, `h1`–`h6`, `a`) ; boutons `.btn-ud`, `.btn-ud-creme` et `.btn-ud-jaune`...
+- **Header** (`php/entete.php`), commun à toutes les pages :
+  - navbar Bootstrap (`navbar-expand-lg`) avec logo SVG (à remodifier), burger et menu repliable (`collapse`) ;
+  - liens affichés selon la connexion (PHP) ; bouton « Publier un trajet » qui renvoie vers la connexion si on n'est pas connecté ;
+  - sur mobile, le menu s'ouvre par-dessus la page, en jaune, avec les coins arrondis en bas ;
+  - sur PC, le burger disparaît et le contenu passe en ligne dans le header.
+
+---
