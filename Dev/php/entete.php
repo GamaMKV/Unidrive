@@ -44,11 +44,14 @@ $utilisateur = utilisateur_connecte();
           <?php else: ?>
             <li class="nav-item"><a class="nav-link" href="connexion.php">Se connecter</a></li>
           <?php endif; ?>
-        </ul>
 
-        <a class="btn btn-primary btn-ud" href="<?= $utilisateur ? 'publier.php' : 'connexion.php' ?>">
+          <a class="btn btn-primary btn-ud" href="<?= $utilisateur ? 'publier.php' : 'connexion.php' ?>">
           Publier un trajet
         </a>
+
+        </ul>
+
+        
 
         
 

@@ -133,6 +133,10 @@
   margin-right: 0%;
 }
 
+.navbar-nav {
+  align-items: center;
+}
+
 .logo-ud-header {
 
     width: auto;
