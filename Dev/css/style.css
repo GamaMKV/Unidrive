@@ -67,7 +67,7 @@
     --texte: 1rem var(--font-texte);
     --texte-italique: 1rem var(--font-texte-italique);
     --texte-gras: 1rem var(--font-texte-gras);
-    --texte-noir: 1,25rem var(--font-texte-noir);
+    --texte-noir: 1.25rem var(--font-texte-noir);
 
     --bs-btn-padding-x: 20px;
     --bs-btn-padding-y: 10px;
@@ -166,7 +166,7 @@
   .btn-ud-bleu {
     background-color: var(--ud-bleu);
   }
-  
+
   .contour-carte {
     border-top-left-radius: var(--rayon-carte);
     border-top-right-radius: var(--rayon-carte);
