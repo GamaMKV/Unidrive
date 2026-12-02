@@ -9,7 +9,12 @@ class="carte-publier-trajet" -> carte publier un trajet
 class="carte-profil"
 class="carte-information"
 class="carte-preferences"
+
 class="carte-connexion"
-class="valider-connexion"
-class="valider-inscription"
-class="bouton-valider"
+    class="valider-connexion"
+        class="bouton-valider"
+    class="valider-inscription"
+        class="bouton-valider"
+        
+class="zone-h1" -> Zone du haut avec le h1 et le bouton retour
+    class="bouton-retour"

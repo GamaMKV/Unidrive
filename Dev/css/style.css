@@ -40,6 +40,7 @@
 
 
     --rayon-pillule: 30px;
+    --rayon-bouton: 20px;
     --rayon-carte: 15px;
 
     --font-unidrive: "Sailors";
@@ -85,11 +86,30 @@
     margin-right: 10%;
   }
 
+  .zone-h1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px;
+  }
+
   h1 {
     font: var(--h1);
     color: var(--ud-texte);
-    text-align: center;
-    margin: 20px auto;
+    padding-top: 5px;
+  } 
+
+  .bouton-retour {
+    background-color: var(--ud-bleu);
+    font: var(--h2);
+    color: var(--ud-texte);
+    border: none;
+    border-radius: var(--rayon-bouton);
+    padding-bottom: 5px;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-top: 10px;
+    text-decoration: none;
   }
 
   h2 {
@@ -133,28 +153,29 @@
     min-width: 300px;
     max-width: 350px;
     margin: 20px auto;
-    z-index: 5;
+    position: relative;
+    z-index: 2;
   }
 
     .valider-connexion {
     text-align: center;
     font: var(--h2);
     margin-top: -40px;
+    position: relative;
     z-index: 1;
   }
 
   .valider-connexion input[type="submit"] {
   background-color: var(--ud-bleu);
   color: var(--ud-texte);
-  border-radius: var(--rayon-pillule);
-  Padding-bottom: 7px;
-  Padding-left: 50px;
-  Padding-right: 50px;
-  Padding-top: 13px;
-
+  border: none;
+  border-radius: 20px;
+  padding-bottom: 5px;
+  padding-left: 50px;
+  padding-right: 50px;
+  padding-top: 30px;
+  
   }
-
-
   
   .carte-inscription {
     background-color: var(--ud-jaune);
@@ -163,6 +184,8 @@
     min-width: 300px;
     max-width: 350px;
     margin: 20px auto;
+    position: relative;
+    z-index: 2;
   }
 
     .valider-inscription {

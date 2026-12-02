@@ -13,8 +13,9 @@ $st->execute([':id' => $u['id']]);
 $p = $st->fetch();
 require 'php/entete.php';
 ?>
-<div>
-<h1>Mon profil</h1>
+<div class="zone-h1">
+    <h1>Mon profil</h1>
+    <a href="index.php" class="bouton-retour">Retour</a>
 </div>
 <?php if (isset($_GET['ok'])): ?>
     <p>Profil mis à jour.</p>
