@@ -1,75 +1,111 @@
-:root {
-
-  --ud-jaune: #FFDA1F;
-  --ud-bleu: #4FAAFF;
-  --ud-creme: #FFF4CC;
-  --ud-blanc: #FFFFFF;
-  --ud-gris-clair: #a5a5a5;
-  --ud-texte: #1b1b1b;
-
-  --ud-rouge-clair:#FFC9C9;
-  --ud-bleu-clair:#A2D2FF;
-  --ud-vert-clair:#AAE9B6;
-
-
-  --rayon-pillule: 30px;
-
-  --police-titre:"Sailors";
-  --police-sous-titre: "29LT Adir";
-  --police-texte: "Cocomat Pro";
-
-  --hauteur-header: 66px; /*pour le tel*/
-
-
-
-
+  @font-face {
+  font-family: 'Sailors';
+  src: url('../Polices/sailors-slant.ttf') format('truetype');
 }
 
+  @font-face {
+    font-family: 'LEMON MILK';
+    src: url('../Polices/LEMONMILK-medium.ttf') format('opentype');
+  }
+
+  @font-face {
+    font-family: '29LT Adir';
+    src: url('../Polices/29lt-adir-regular.ttf') format('truetype');
+  }
+
+  @font-face {
+    font-family: 'Cocomat Pro';
+    src: url('../Polices/CocomatPro-regular.ttf') format('truetype');
+  }
+
+  :root {
+
+    --ud-jaune: #FFDA1F;
+    --ud-bleu: #4FAAFF;
+    --ud-creme: #FFF4CC;
+    --ud-blanc: #FFFFFF;
+    --ud-gris-clair: #a5a5a5;
+    --ud-texte: #1b1b1b;
+
+    --ud-rouge-clair: #FFC9C9;
+    --ud-bleu-clair: #A2D2FF;
+    --ud-vert-clair: #AAE9B6;
+
+
+    --rayon-pillule: 30px;
+
+    --font-unidrive: "Sailors";
+    --font-H1: "LEMON MILK";
+    --font-H2: "29LT Adir";
+    --font-texte: "Cocomat Pro";
+
+    --unidrive: 2.5rem var(--font-unidrive);
+    --h1: 2rem var(--font-H1);
+    --h2: 1.75rem var(--font-H2);
+    --texte: 1rem var(--font-texte);
+
+    --hauteur-header: 66px;
+    /*pour le tel*/
+
+
+
+
+  }
 
 
 
 
 
-/* Contenu */
 
-body {background-color: var(--ud-creme);}
+  /* Contenu */
 
-h1 {
-  font-family: var(--police-titre);
-  color: var(--ud-texte);
-  text-transform: uppercase;
-  /*taille à faire */
+  body {
+    background-color: var(--ud-creme);
+    font-family: var(--font-texte);
+    color: var(--ud-texte);
+    font-size: var(--texte);
+  }
+
+  .unidrive {
+  font: var(--unidrive);
 }
 
-h2, h3, h4, h5, h6 {
-  font-family: var(--police-sous-titre);
-  color: var(--ud-texte);
-}
+  h1 {
+    font-family: var(--font-H1);
+    color: var(--ud-texte);
+    font-size: var(--h1);
+  }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+  h2 {
+    font-family: var(--font-H2);
+    color: var(--ud-texte);
+    font-size: var(--h2);
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
 
 
-/* Composants */
+  /* Composants */
 
-.btn-ud {
+  .btn-ud {
     border-radius: var(--rayon-pillule);
     font-family: var(--police-texte);
     display: inline-flex;
     align-items: center;
     gap: 5px;
-}
+  }
 
-.btn-ud-creme {
-  --bs-btn-bg: var(--ud-creme);
-  --bs-btn-hover-bg: var(--ud-jaune);
-}
+  .btn-ud-creme {
+    --bs-btn-bg: var(--ud-creme);
+    --bs-btn-hover-bg: var(--ud-jaune);
+  }
 
-.btn-ud-jaune {
+  .btn-ud-jaune {
     background-color: var(--ud-jaune);
-}
+  }
 
 /* Header à continuer */
 
@@ -78,7 +114,7 @@ a {
 }
 
 
-.header-ud {
+  .header-ud {
     min-height: var(--hauteur-header);
     background-color: var(--ud-jaune);
     border-bottom : 3px solid black;
@@ -102,7 +138,7 @@ a {
 
 }
 
-.header-ud .navbar-collapse{
+  .header-ud .navbar-collapse {
     position: absolute;
     top: 100%;
     right: 0;
@@ -113,25 +149,25 @@ a {
     z-index: 10;
     padding: 10px;
 
-}
-
-
-
-
-/* Breakpoints pour ordi */
-
-@media (min-width: 992px) {
-  :root {
-    --hauteur-header: 80px;
-/* a faire */
   }
 
-.header-ud .navbar-collapse{
-    position: static;
-    background-color: transparent;
-    border-radius: 0;
-    padding: 0;
-    
-}
 
-}
+
+
+  /* Breakpoints pour ordi */
+
+  @media (min-width: 992px) {
+    :root {
+      --hauteur-header: 80px;
+      /* a faire */
+    }
+
+    .header-ud .navbar-collapse {
+      position: static;
+      background-color: transparent;
+      border-radius: 0;
+      padding: 0;
+
+    }
+
+  }
