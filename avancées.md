@@ -11,3 +11,9 @@ Poser les normes CSS de base du site à partir de la charte graphique et de la m
   - sur PC, le burger disparaît et le contenu passe en ligne dans le header.
 
 ---
+
+## Séance du 3 décembre 2026
+Mathis : Avancée sur le header mobile avec le logo "coupé"
+Gabriel : Avancée du CSS avec des composants comme la carte trajet, les formulaires de connexion etc.
+Jennifer et Morgane : Inclusion des icones en SVG et du reste des polices
+Gabriel : V1 de la page de connexion quasiment finie, manque seulement l'option de connexion rapide par l'ENT (décorative uniquement)

@@ -116,20 +116,6 @@
     padding-top: 5px;
   }
 
-  .bouton-retour {
-    background-color: var(--ud-bleu);
-    font: var(--texte-gras);
-    color: var(--ud-texte);
-    border: none;
-    border-radius: var(--rayon-bouton);
-    padding-left: 15px;
-    padding-right: 15px;
-    padding-top: 8px;
-    min-width: 105px;
-    height: 44px;
-    text-decoration: none;
-  }
-
   h2 {
     font: var(--h2);
     color: var(--ud-texte);
@@ -167,6 +153,20 @@
     background-color: var(--ud-bleu);
   }
 
+  .bouton-retour {
+  background-color: var(--ud-bleu);
+  font: var(--texte-gras);
+  color: var(--ud-texte);
+  border: none;
+  border-radius: var(--rayon-bouton);
+  padding-left: 15px;
+  padding-right: 15px;
+  padding-top: 8px;
+  min-width: 105px;
+  height: 44px;
+  text-decoration: none;
+  }
+
   .contour-carte {
     border-top-left-radius: var(--rayon-carte);
     border-top-right-radius: var(--rayon-carte);
@@ -190,7 +190,6 @@
     margin-inline: auto;
     margin: 5px;
   }
-
 
   .carte-connexion {
     background-color: var(--ud-beige);
@@ -232,11 +231,6 @@
     margin: 20px auto;
     position: relative;
     z-index: 2;
-  }
-
-    .valider-inscription {
-    text-align: center;
-    background-color: var(--ud-bleu);
   }
 
 /* Header à continuer */

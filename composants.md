@@ -13,10 +13,12 @@ class="carte-information"
 class="carte-preferences"
 
 class="carte-connexion"
-    class="valider-connexion"
-        class="bouton-valider"
-    class="valider-inscription"
-        class="bouton-valider"
+    class="valider-connexion" -> pour gérer la position du bouton
+        input[type="submit"] -> le visuel du bouton en lui-même
+
+class="carte-inscription"
+    class="valider-connexion" -> le même que pour connexion parce que c'est le meme comportement et le meme visuel
+        input[type="submit"]
         
 class="zone-h1" -> Zone du haut avec le h1 et le bouton retour
     class="bouton-retour"
