@@ -23,6 +23,16 @@
     src: url('../Polices/CocomatPro-LightItalic.ttf') format('truetype');
   }
 
+  @font-face {
+    font-family: 'Cocomat Pro bold';
+    src: url('../Polices/CocomatPro-Bold.ttf') format('truetype');
+  }
+
+  @font-face {
+    font-family: 'Cocomat Pro black';
+    src: url('../Polices/CocomatPro-Black.ttf') format('truetype');
+  }
+
   :root {
 
     --ud-jaune: #FFDA1F;
@@ -32,7 +42,7 @@
     --ud-blanc: #FFFFFF;
     --ud-noir: #161616;
     --ud-gris-clair: #a5a5a5;
-    --ud-texte: #1b1b1b;
+    --ud-texte: #161616;
 
     --ud-rouge-clair: #FFC9C9;
     --ud-bleu-clair: #A2D2FF;
@@ -48,18 +58,19 @@
     --font-H2: "29LT Adir";
     --font-texte: "Cocomat Pro Regular";
     --font-texte-italique: "Cocomat Pro Light Italic";
+    --font-texte-gras: "Cocomat Pro Bold";
+    --font-texte-noir: "Cocomat Pro Black";
 
     --unidrive: 2.5rem var(--font-unidrive);
     --h1: 1.5rem var(--font-H1);
     --h2: 2rem var(--font-H2);
     --texte: 1rem var(--font-texte);
     --texte-italique: 1rem var(--font-texte-italique);
+    --texte-gras: 1rem var(--font-texte-gras);
+    --texte-noir: 1rem var(--font-texte-noir);
 
     --hauteur-header: 66px;
     /*pour le tel*/
-
-
-
 
   }
 
@@ -79,6 +90,14 @@
 
   .italique {
     font: var(--texte-italique);
+  }
+
+  .gras {
+    font: var(--texte-gras);
+  }
+
+  .noir {
+    font: var(--texte-noir);
   }
 
   .unidrive {
@@ -101,14 +120,14 @@
 
   .bouton-retour {
     background-color: var(--ud-bleu);
-    font: var(--h2);
+    font: var(--texte-gras);
     color: var(--ud-texte);
     border: none;
     border-radius: var(--rayon-bouton);
-    padding-bottom: 5px;
     padding-left: 15px;
     padding-right: 15px;
-    padding-top: 10px;
+    padding-top: 8px;
+    height: 44px;
     text-decoration: none;
   }
 
@@ -233,7 +252,7 @@
   }
 
 .half-logo {
-    margin-top: -5px;
+    margin-top: 0px;
     margin-left:12px;
 
   }
@@ -248,12 +267,24 @@
     border-bottom-right-radius: var(--rayon-pillule);
     z-index: 10;
     padding-left: 10px;
-    padding-right: 10px;
     padding-bottom: 10px;
-
-
   }
 
+  .menu-header {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .ligne-menu-header {
+    flex: 1;
+    height: 3px;
+    background-color: var(--ud-noir);
+    border-radius: 2px;
+  }
+
+  .contenu-header {
+    padding-right: 10px;
+  }
 
   /* Footer mobile */
 
@@ -287,15 +318,19 @@
   }
 
   .rond-footer {
-    width: 50px;
-    height: 50px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     background-color: var(--ud-bleu);
     justify-content: center;
-
   }
 
-
+  .rond-footer img {
+    width: 40px;
+    height: 40px;
+    margin-top: 0px;
+    margin-left: 0px;
+  }
 
 
 
