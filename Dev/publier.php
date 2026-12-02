@@ -95,11 +95,11 @@ require 'php/entete.php';
 ?>
 
 <div class="zone-h1">
-    <h1>Annonce</h1>
+    <h1>Publier une annonce</h1>
     <a href="index.php" class="bouton-retour">Retour</a>
 </div>
 
-<h1><?= $d['id_annonce'] ? "Modifier l'annonce" : 'Proposer un trajet' ?></h1>
+<h2><?= $d['id_annonce'] ? "Modifier l'annonce" : 'Proposer un trajet' ?></h2>
 
 <?php 
 // Afficher les erreurs
