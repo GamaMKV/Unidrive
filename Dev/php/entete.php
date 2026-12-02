@@ -20,7 +20,7 @@ $utilisateur = utilisateur_connecte();
       <!-- Logo -->
       <a class="navbar-brand" href="index.php">
         <img src="img\Unidrive-Favicon-Noir.svg" alt="Unidrive" class="logo-ud-header">
-        <span class="d-lg-none">UNIDRIVE</span>
+        <span class="unidrive">UNIDRIVE</span>
       </a>
 
       <!-- Brger -->
