@@ -20,13 +20,13 @@ require 'php/entete.php';
 
 
 <h2 style="text-align: center;"> Se connecter </h2>
-<div class="carte-connexion">
     <?php if (!empty($_GET['erreur'])): ?>
         <p>
             <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
         </p>
     <?php endif; ?>
     <form method="post" action="php/validation_connection.php">
+        <div class="carte-connexion">
         <p>
             <label>E-mail(Universitaire)<br><input type="email" name="email" required></label>
         </p>
@@ -57,8 +57,8 @@ require 'php/entete.php';
             <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
         </p>
     <?php endif; ?>
-    <div class="carte-inscription">
     <form method="post" action="php/validation_inscription.php">
+        <div class="carte-inscription">
         <p>
             <label>Email (Universitaire)<br><input type="email" name="email" required></label>
         </p>

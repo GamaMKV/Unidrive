@@ -67,17 +67,12 @@
     --texte: 1rem var(--font-texte);
     --texte-italique: 1rem var(--font-texte-italique);
     --texte-gras: 1rem var(--font-texte-gras);
-    --texte-noir: 1rem var(--font-texte-noir);
+    --texte-noir: 1.25rem var(--font-texte-noir);
 
     --hauteur-header: 66px;
     /*pour le tel*/
 
   }
-
-
-
-
-
 
   /* Contenu */
 
@@ -166,6 +161,30 @@
     background-color: var(--ud-jaune);
   }
 
+  .contour-carte {
+    border-top-left-radius: var(--rayon-carte);
+    border-top-right-radius: var(--rayon-carte);
+    border-bottom-left-radius: var(--rayon-pillule);
+    border-bottom-right-radius: var(--rayon-pillule);
+    background-color: var(--ud-jaune);
+    width: 90%;
+    max-width: 400px;
+    margin-inline: auto;
+    padding-top: 1px;
+  }
+
+  .carte-trouve-ton-trajet {
+    background-color: var(--ud-blanc);
+    border-top-left-radius: var(--rayon-carte);
+    border-top-right-radius: var(--rayon-carte);
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    padding: 20px;
+    max-width: 390px; 
+    margin-inline: auto;
+    margin: 5px;
+  }
+
   .carte-connexion {
     background-color: var(--ud-beige);
     border-radius: var(--rayon-pillule);
@@ -206,11 +225,6 @@
     margin: 20px auto;
     position: relative;
     z-index: 2;
-  }
-
-    .valider-inscription {
-    text-align: center;
-    background-color: var(--ud-bleu);
   }
 
 /* Header à continuer */
