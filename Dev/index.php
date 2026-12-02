@@ -44,7 +44,7 @@ require 'php/entete.php';
     <a href="connexion.php">Se connecter</a>
 <?php endif; ?>
 </p>
-
+<div class="carte-trouves-ton-trajet">
 <h2>Rechercher un trajet</h2>
 <form method="get" action="resultats.php">
     <fieldset>
@@ -75,7 +75,8 @@ require 'php/entete.php';
         <input type="submit" value="Rechercher">
     </p>
 </form>
-
+</div>
+<div class="carte-derniers-trajets">
 <h2>Derniers trajets</h2>
 <?php
 $sql = "SELECT a.*, l1.libelle AS depart_libelle, l2.libelle AS arrivee_libelle, u.prenom, u.formation, u.annee
@@ -120,6 +121,7 @@ foreach ($resultats as $r): ?>
             </p>
         </a>
     </div>
+</div>
     <hr>
 <?php endforeach; ?>
 

@@ -104,7 +104,7 @@ if (isset($_SESSION['erreurs'])) {
     unset($_SESSION['erreurs']);
 }
 ?>
-
+<div class="carte-publier-trajet">
 <form method="post" action="php/validation_publier.php">
     <input type="hidden" name="id_annonce" value="<?= e($d['id_annonce']) ?>">
 
@@ -226,5 +226,6 @@ if (isset($_SESSION['erreurs'])) {
         <input type="submit" value="Publier">
     </p>
 </form>
+</div>
 <script src="js/publier.js"></script>
 <?php require 'php/pied.php'; ?>

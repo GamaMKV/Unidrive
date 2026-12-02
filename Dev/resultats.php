@@ -61,6 +61,7 @@ require 'php/entete.php';
         <strong>Erreur :</strong> <?= e($erreur) ?>
     </p>
 <?php else: ?>
+    <div class="carte-critères">
     <p>
         Critères : <?= e(nom_lieu($pdo, $depart)) ?> → <?= e(nom_lieu($pdo, $arrivee)) ?>,
        le <?= e($_GET['date']) ?><?= $_GET['heure'] !== '' ? ' à partir de ' . e($_GET['heure']) : '' ?>
@@ -69,11 +70,11 @@ require 'php/entete.php';
 <p>
     <a href="index.php?<?= http_build_query($_GET) ?>">Modifier les critères</a>
 </p>
-
+</div>
 <?php if (empty($erreur) && !$resultats): ?>
     <p>Aucune annonce ne correspond à votre recherche.</p>
 <?php endif; ?>
-
+<div class="carte-annonces">
 <?php foreach ($resultats as $r): ?>
     <div>
         <a href="annonce.php?id=<?= $r['id'] ?>">
@@ -110,4 +111,5 @@ require 'php/entete.php';
     </div>
     <hr>
 <?php endforeach; ?>
+</div>
 <?php require 'php/pied.php'; ?>
