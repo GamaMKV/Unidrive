@@ -79,6 +79,11 @@
     color: var(--ud-texte);
   }
 
+  legend {
+    font-family: var(--font-H2);
+    color: var(--ud-texte);
+  }
+
   a {
     text-decoration: none;
     color: inherit;
