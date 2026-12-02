@@ -93,7 +93,13 @@ $noms_jours = [
 
 require 'php/entete.php';
 ?>
-<h1><?= $d['id_annonce'] ? "Modifier l'annonce" : 'Proposer un trajet' ?></h1>
+
+<div class="zone-h1">
+    <h1>Publier une annonce</h1>
+    <a href="index.php" class="bouton-retour">Retour</a>
+</div>
+
+<h2><?= $d['id_annonce'] ? "Modifier l'annonce" : 'Proposer un trajet' ?></h2>
 
 <?php 
 // Afficher les erreurs

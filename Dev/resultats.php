@@ -55,7 +55,10 @@ if (!$erreur) {
 
 require 'php/entete.php';
 ?>
-<h1>Résultats</h1>
+<div class="zone-h1">
+    <h1>Résultats</h1>
+    <a href="index.php" class="bouton-retour">Retour</a>
+</div>
 <?php if ($erreur): ?>
     <p>
         <strong>Erreur :</strong> <?= e($erreur) ?>

@@ -9,7 +9,13 @@ require_once 'config.php';
 $titre = 'Connexion';
 require 'php/entete.php';
 ?>
-<h1>Connexion</h1>
+
+<div class="zone-h1">
+    <h1>Connexion</h1>
+    <a href="index.php" class="bouton-retour">Retour</a>
+</div>
+
+
 <h2 style="text-align: center;"> Se connecter </h2>
 <div class="carte-connexion">
     <?php if (!empty($_GET['erreur'])): ?>
@@ -42,13 +48,13 @@ require 'php/entete.php';
 </p>
 </div>
 <p style="text-align: center; margin-top: 20px;" class="italique">Vous n'avez pas de compte ? </p>
-<div class="carte-inscription">
-    <h2>S'inscrire</h2>
+    <h2 style="text-align: center;">S'inscrire</h2>
     <?php if (!empty($_GET['erreur'])): ?>
         <p>
             <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
         </p>
     <?php endif; ?>
+    <div class="carte-inscription">
     <form method="post" action="php/validation_inscription.php">
         <p>
             <label>Email (Universitaire)<br><input type="email" name="email" required></label>

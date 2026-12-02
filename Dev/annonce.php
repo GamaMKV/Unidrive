@@ -25,7 +25,11 @@ require 'php/entete.php';
 <?php if (!$a): ?>
     <p>Annonce introuvable.</p>
 <?php else: ?>
-    <h1>Trajet <?= e($a['depart_libelle']) ?> → <?= e($a['arrivee_libelle']) ?></h1>
+    <div class="zone-h1">
+    <h1>Annonce</h1>
+    <a href="index.php" class="bouton-retour">Retour</a>
+</div>
+    <h2>Trajet <?= e($a['depart_libelle']) ?> → <?= e($a['arrivee_libelle']) ?></h2>
     
     <?php
     $lieux = [
