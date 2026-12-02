@@ -36,8 +36,15 @@ function get($cle, $defaut="") {
 require 'php/entete.php';
 ?>
 
-<div class="carte-trouves-ton-trajet">
-<h1>Rechercher un trajet</h1>
+<p style="text-align: center; margin-left: 10%; margin-right: 10%; margin-top: 10px; margin-bottom: 10px;">
+    <b>Ne fais pas la route seul jusqu’à l’IUT</b><br>
+    UNIDRIVE connecte les étudiants 
+    de l’IUT d’Arles pour partager les trajets du quotidien. 
+    Propose un covoiturage ou cherche-en un !
+</p>
+
+<div class="carte-trouve-ton-trajet">
+<h1>Trouve ton trajet</h1>
 <form method="get" action="resultats.php">
     <fieldset>
         <legend>Lieu de départ</legend>

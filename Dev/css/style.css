@@ -14,15 +14,21 @@
   }
 
   @font-face {
-    font-family: 'Cocomat Pro';
+    font-family: 'Cocomat Pro regular';
     src: url('../Polices/CocomatPro-regular.ttf') format('truetype');
+  }
+
+  @font-face {
+    font-family: 'Cocomat Pro light italic';
+    src: url('../Polices/CocomatPro-LightItalic.ttf') format('truetype');
   }
 
   :root {
 
     --ud-jaune: #FFDA1F;
     --ud-bleu: #4FAAFF;
-    --ud-creme: #FFF4CC;
+    --ud-beige: #FFF4CC;
+    --ud-creme: #FFFBEB;
     --ud-blanc: #FFFFFF;
     --ud-noir: #161616;
     --ud-gris-clair: #a5a5a5;
@@ -40,11 +46,13 @@
     --font-H1: "LEMON MILK";
     --font-H2: "29LT Adir";
     --font-texte: "Cocomat Pro";
+    --font-texte-italique: "Cocomat Pro light italic";
 
     --unidrive: 2.5rem var(--font-unidrive);
     --h1: 1.5rem var(--font-H1);
     --h2: 2rem var(--font-H2);
     --texte: 1rem var(--font-texte);
+    --texte-italique: 1rem var(--font-texte-italique);
 
     --hauteur-header: 66px;
     /*pour le tel*/
@@ -63,8 +71,13 @@
 
   body {
     background-color: var(--ud-creme);
-    font-family: var(--font-texte);
+    font: var(--texte);
     color: var(--ud-texte);
+    line-height: 1.2;
+  }
+
+  .italique {
+    font: var(--texte-italique);
   }
 
   .unidrive {
@@ -73,17 +86,19 @@
   }
 
   h1 {
-    font-family: var(--font-H1);
+    font: var(--h1);
     color: var(--ud-texte);
+    text-align: center;
+    margin: 20px auto;
   }
 
   h2 {
-    font-family: var(--font-H2);
+    font: var(--h2);
     color: var(--ud-texte);
   }
 
   legend {
-    font-family: var(--font-H2);
+    font: var(--h2);
     color: var(--ud-texte);
   }
 
@@ -91,7 +106,6 @@
     text-decoration: none;
     color: inherit;
   }
-
 
   /* Composants */
 
@@ -112,7 +126,51 @@
     background-color: var(--ud-jaune);
   }
 
-  /* Header mobile */
+  .carte-connexion {
+    background-color: var(--ud-beige);
+    border-radius: var(--rayon-pillule);
+    padding: 20px;
+    min-width: 300px;
+    max-width: 350px;
+    margin: 20px auto;
+    z-index: 5;
+  }
+
+    .valider-connexion {
+    text-align: center;
+    font: var(--h2);
+    margin-top: -40px;
+    z-index: 1;
+  }
+
+  .valider-connexion input[type="submit"] {
+  background-color: var(--ud-bleu);
+  color: var(--ud-texte);
+  border-radius: var(--rayon-pillule);
+  Padding-bottom: 7px;
+  Padding-left: 50px;
+  Padding-right: 50px;
+  Padding-top: 13px;
+
+  }
+
+
+  
+  .carte-inscription {
+    background-color: var(--ud-jaune);
+    border-radius: var(--rayon-pillule);
+    padding: 20px;
+    min-width: 300px;
+    max-width: 350px;
+    margin: 20px auto;
+  }
+
+    .valider-inscription {
+    text-align: center;
+    background-color: var(--ud-bleu);
+  }
+
+/* Header à continuer */
 
   .navbar {
     padding: 0;
@@ -151,9 +209,9 @@
 
   }
 
-  .half-logo {
-    margin-top: -10px;
-    margin-left: 12px;
+.half-logo {
+    margin-top: -5px;
+    margin-left:12px;
 
   }
 
