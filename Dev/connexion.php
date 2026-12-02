@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Page de connexion.
  * 
@@ -8,80 +9,79 @@ require_once 'config.php';
 $titre = 'Connexion';
 require 'php/entete.php';
 ?>
-<div>
 <h1>Connexion</h1>
-<h2> Se connecter <h2>
-</div>
-<?php if (!empty($_GET['erreur'])): ?>
-    <p>
-        <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
-    </p>
-<?php endif; ?>
+<h2 style="text-align: center;"> Se connecter </h2>
 <div class="carte-connexion">
-<form method="post" action="php/validation_connection.php">
-    <p>
-        <label>Email : <input type="email" name="email" required></label>
-    </p>
-    <p>
-        <label>Mot de passe : <input type="password" name="mot_de_passe" required></label>
-    </p>
-    <div class="bouton-valider">
-    <p>
-        <input type="submit" value="Se connecter">
-    </p>
-</div>
-</form>
-</div>
+    <?php if (!empty($_GET['erreur'])): ?>
+        <p>
+            <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
+        </p>
+    <?php endif; ?>
+    <form method="post" action="php/validation_connection.php">
+        <p>
+            <label>E-mail(Universitaire)<br><input type="email" name="email" required></label>
+        </p>
+        <p>
+            <label>Mot de passe<br><input type="password" name="mot_de_passe" required></label>
+        </p>
+</div> <div class="valider-connexion">
+            <p>
+                <input type="submit" value="Valider">
+            </p>
+        </div>
+    </form>
 
-<p>
+
+<p style="text-align: center; border: 1px solid black; padding: 10px; margin: auto; max-width: 250px; background-color: #f8f9fa;">
     <style>
-        .select { user-select: all; }
+        .select {
+            user-select: all;
+        }
     </style>
-    <small>Comptes tests : <span class="select">user1@etu.univ-amu.fr</span>/<span class="select">user111</span>, <span class="select">user2@etu.univ-amu.fr</span>/<span class="select">user222</span></small>
+    <small>Comptes tests : <br><span class="select">user1@etu.univ-amu.fr</span>/<span class="select">user111</span>,<br><span class="select">user2@etu.univ-amu.fr</span>/<span class="select">user222</span></small>
 </p>
-<div>
-Vous n'avez pas de compte ?
-<h2>S'inscrire</h2>
 </div>
-<?php if (!empty($_GET['erreur'])): ?>
-    <p>
-        <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
-    </p>
-<?php endif; ?>
+<p style="text-align: center; margin-top: 20px;" class="italique">Vous n'avez pas de compte ? </p>
 <div class="carte-inscription">
-<form method="post" action="php/validation_inscription.php">
-    <p>
-        <label>Email (@etu.univ-amu.fr) : <input type="email" name="email" required></label>
-    </p>
-    <p>
-        <label>Mot de passe (6 caractères min.) : <input type="password" name="mot_de_passe" required></label>
-    </p>
-    <p>
-        <label>Prénom : <input type="text" name="prenom" required></label>
-    </p>
-    <p>
-        <label>Nom : <input type="text" name="nom" required></label>
-    </p>
-    <p>
-        <label>Diplôme :
-        <select name="formation" required>
-            <option value="MMI">MMI</option>
-            <option value="Info">Info</option>
-        </select></label>
-    </p>
-    <p>
-        <label>Année :
-        <select name="annee" required>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-        </select></label>
-    </p>
-    <div class="bouton-valider">
-    <p>
-        <input type="submit" value="S'inscrire">
-    </p>
-</div>
-</form>
+    <h2>S'inscrire</h2>
+    <?php if (!empty($_GET['erreur'])): ?>
+        <p>
+            <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
+        </p>
+    <?php endif; ?>
+    <form method="post" action="php/validation_inscription.php">
+        <p>
+            <label>Email (Universitaire)<br><input type="email" name="email" required></label>
+        </p>
+        <p>
+            <label>Mot de passe (6 caractères min.)<br><input type="password" name="mot_de_passe" required></label>
+        </p>
+        <p>
+            <label>Prénom<br><input type="text" name="prenom" required></label>
+        </p>
+        <p>
+            <label>Nom<br><input type="text" name="nom" required></label>
+        </p>
+        <p>
+            <label>Diplôme
+                <select name="formation" required>
+                    <option value="MMI">MMI</option>
+                    <option value="Info">Info</option>
+                </select></label>
+        </p>
+        <p>
+            <label>Année
+                <select name="annee" required>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select></label>
+        </p>
+        <div class="valider-inscription">
+            <p>
+                <input type="submit" value="S'inscrire">
+            </p>
+        </div>
+    </form>
 </div>
 <?php require 'php/pied.php'; ?>
