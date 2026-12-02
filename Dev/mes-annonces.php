@@ -24,11 +24,13 @@ $st->execute([':c' => $u['id']]);
 $annonces = $st->fetchAll();
 require 'php/entete.php';
 ?>
+<div>
 <h1>Mes annonces</h1>
+</div>
 <?php if (!$annonces): ?>
     <p>Aucune annonce en cours.</p>
 <?php endif; ?>
-
+<div class="carte-annonces">
 <?php foreach ($annonces as $a): ?>
     <div>
         <p>
@@ -67,6 +69,8 @@ require 'php/entete.php';
             <a href="publier.php?modifier=<?= $a['id'] ?>">Modifier cette annonce</a>
         </p>
     </div>
+
     <hr>
 <?php endforeach; ?>
+</div>
 <?php require 'php/pied.php'; ?>

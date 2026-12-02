@@ -13,7 +13,9 @@ $st->execute([':id' => $u['id']]);
 $p = $st->fetch();
 require 'php/entete.php';
 ?>
+<div>
 <h1>Mon profil</h1>
+</div>
 <?php if (isset($_GET['ok'])): ?>
     <p>Profil mis à jour.</p>
 <?php endif; ?>
@@ -22,7 +24,7 @@ require 'php/entete.php';
         <strong>Erreur :</strong> données invalides.
     </p>
 <?php endif; ?>
-
+<div class="carte-profil">
 <form method="post" action="php/validation_profil.php">
     <p>
         <label>Prénom : <input type="text" name="prenom" value="<?= e($p['prenom']) ?>" required></label>
@@ -45,6 +47,8 @@ require 'php/entete.php';
             <option value="3"<?= selected($p['annee'] == "3") ?>>3</option>
         </select></label>
     </p>
+</div>
+<div class="carte-information">
     <p>
         <label>Téléphone : <input type="tel" name="telephone" value="<?= e($p['telephone']) ?>"></label>
     </p>
@@ -54,7 +58,8 @@ require 'php/entete.php';
     <p>
         <label>Véhicule : <input type="text" name="vehicule" value="<?= e($p['vehicule']) ?>"></label>
     </p>
-
+</div>
+<div class="carte-preferences">
     <fieldset>
         <legend>Préférences</legend>
         <?php foreach (PREFERENCES as $cle => $libelle): ?>
@@ -65,14 +70,14 @@ require 'php/entete.php';
             </p>
         <?php endforeach; ?>
     </fieldset>
-
+</div>
     <fieldset>
         <legend>Avatar</legend>
         <?php foreach (AVATARS as $av): ?>
             <label><input type="radio" name="avatar" value="<?= e($av) ?>"<?= checked($p['avatar'] == $av) ?>> <?= e($av) ?></label>
         <?php endforeach; ?>
     </fieldset>
-
+        
     <p>
         <input type="submit" value="Enregistrer">
     </p>

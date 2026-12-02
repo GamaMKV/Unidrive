@@ -40,8 +40,8 @@
     --font-texte: "Cocomat Pro";
 
     --unidrive: 2.5rem var(--font-unidrive);
-    --h1: 2rem var(--font-H1);
-    --h2: 1.75rem var(--font-H2);
+    --h1: 1.5rem var(--font-H1);
+    --h2: 2rem var(--font-H2);
     --texte: 1rem var(--font-texte);
 
     --hauteur-header: 66px;
@@ -63,7 +63,6 @@
     background-color: var(--ud-creme);
     font-family: var(--font-texte);
     color: var(--ud-texte);
-    font-size: var(--texte);
   }
 
   .unidrive {
@@ -74,13 +73,11 @@
   h1 {
     font-family: var(--font-H1);
     color: var(--ud-texte);
-    font-size: var(--h1);
   }
 
   h2 {
     font-family: var(--font-H2);
     color: var(--ud-texte);
-    font-size: var(--h2);
   }
 
   a {
