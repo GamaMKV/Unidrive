@@ -13,7 +13,7 @@ $st->execute([':id' => $u['id']]);
 $p = $st->fetch();
 require 'php/entete.php';
 ?>
-<div class="titre" >
+<div>
 <h1>Mon profil</h1>
 </div>
 <?php if (isset($_GET['ok'])): ?>

@@ -8,7 +8,7 @@ require_once 'config.php';
 $titre = 'Connexion';
 require 'php/entete.php';
 ?>
-<div class="titre">
+<div>
 <h1>Connexion</h1>
 </div>
 <?php if (!empty($_GET['erreur'])): ?>
@@ -39,7 +39,7 @@ require 'php/entete.php';
     <small>Comptes tests : <span class="select">user1@etu.univ-amu.fr</span>/<span class="select">user111</span>, <span class="select">user2@etu.univ-amu.fr</span>/<span class="select">user222</span></small>
 </p>
 <?php require 'php/pied.php'; ?>
-<div class="titre">
+<div>
 <h1>Inscription</h1>
 </div>
 <?php if (!empty($_GET['erreur'])): ?>

@@ -12,4 +12,3 @@ class="carte-preferences"
 class="carte-connexion"
 class="carte-inscription"
 class="bouton-valider"
-class="titre" ceux qui sont centrés sur mobile 

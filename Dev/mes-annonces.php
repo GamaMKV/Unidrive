@@ -24,7 +24,9 @@ $st->execute([':c' => $u['id']]);
 $annonces = $st->fetchAll();
 require 'php/entete.php';
 ?>
+<div>
 <h1>Mes annonces</h1>
+</div>
 <?php if (!$annonces): ?>
     <p>Aucune annonce en cours.</p>
 <?php endif; ?>
