@@ -96,7 +96,10 @@ require 'php/entete.php';
 
 <div class="zone-h1">
     <h1>Publier une annonce</h1>
-    <a href="index.php" class="bouton-retour">Retour</a>
+    <a href="index.php" class="bouton-retour">
+    <img src="img/icons/retour.svg" style="width: 25px; height: 25px; padding-bottom: 4px; margin-right: -5px; margin-left: -5px;">    
+    Retour
+    </a>
 </div>
 
 <h2><?= $d['id_annonce'] ? "Modifier l'annonce" : 'Proposer un trajet' ?></h2>

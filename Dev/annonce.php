@@ -27,7 +27,10 @@ require 'php/entete.php';
 <?php else: ?>
     <div class="zone-h1">
     <h1>Annonce</h1>
-    <a href="index.php" class="bouton-retour">Retour</a>
+    <a href="index.php" class="bouton-retour">
+    <img src="img/icons/retour.svg" style="width: 25px; height: 25px; padding-bottom: 4px; margin-right: -5px; margin-left: -5px;">    
+    Retour
+    </a>
 </div>
     <h2>Trajet <?= e($a['depart_libelle']) ?> → <?= e($a['arrivee_libelle']) ?></h2>
     
