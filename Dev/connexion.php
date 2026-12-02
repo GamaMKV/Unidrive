@@ -77,11 +77,10 @@ require 'php/entete.php';
                     <option value="3">3</option>
                 </select></label>
         </p>
-        <div class="valider-inscription">
+        </div> <div class="valider-connexion">
             <p>
-                <input type="submit" value="S'inscrire">
+                <input type="submit" value="Valider">
             </p>
         </div>
     </form>
-</div>
 <?php require 'php/pied.php'; ?>
