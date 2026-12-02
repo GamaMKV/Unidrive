@@ -19,7 +19,7 @@ $utilisateur = utilisateur_connecte();
       <div class="container-fluid">
         <!-- Logo -->
         <a class="navbar-brand" href="index.php">
-          <img src="img/Unidrive-Favicon-Noir.svg" alt="Unidrive" class="logo-ud-header">
+          <img src="img/Unidrive-Favicon-Noir.svg" alt="Accueil Unidrive" class="logo-ud-header">
         </a>
         <span class="unidrive">UNIDRIVE</span>
 
@@ -32,8 +32,8 @@ $utilisateur = utilisateur_connecte();
         <!-- Menu -->
         <div class="collapse navbar-collapse" id="menu">
 
-          <div class="menu-header">
-            <img src="img/Unidrive-Half-Favicon-Noir.svg" alt="Unidrive" class="logo-ud-header half-logo">
+          <div class="menu-header d-lg-none">
+            <img src="img/Unidrive-Half-Favicon-Noir.svg" alt="" class="logo-ud-header half-logo">
             <div class="ligne-menu-header"></div>
           </div>
 
@@ -46,10 +46,12 @@ $utilisateur = utilisateur_connecte();
             <?php else: ?>
               <li class="nav-item"><a class="nav-link" href="connexion.php">Se connecter</a></li>
             <?php endif; ?>
-
-            <a class="btn btn-primary btn-ud" href="<?= $utilisateur ? 'publier.php' : 'connexion.php' ?>">
+            
+            <li class="nav-item">
+              <a class="btn btn-ud btn-ud-bleu" href="<?= $utilisateur ? 'publier.php' : 'connexion.php' ?>">
               Publier un trajet
-            </a>
+              </a>
+            </li>
           </ul>
           </div>
 

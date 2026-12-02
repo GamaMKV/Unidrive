@@ -13,8 +13,9 @@ require 'php/entete.php';
 <div class="zone-h1">
     <h1>Connexion</h1>
     <a href="index.php" class="bouton-retour">
-    <img src="img/icons/retour.svg" style="width: 25px; height: 25px; padding-bottom: 4px; margin-right: -5px; margin-left: -5px;">    
-    Retour
+        <img src="img/icons/retour.svg"
+            style="width: 25px; height: 25px; padding-bottom: 4px; margin-right: -5px; margin-left: -5px;">
+        Retour
     </a>
 </div>
 
@@ -33,31 +34,36 @@ require 'php/entete.php';
         <p>
             <label>Mot de passe<br><input type="password" name="mot_de_passe" required></label>
         </p>
-</div> <div class="valider-connexion">
-            <p>
-                <input type="submit" value="Valider">
-            </p>
-        </div>
-    </form>
+</div>
+<div class="valider-connexion">
+    <p>
+        <input type="submit" value="Valider">
+    </p>
+</div>
+</form>
 
 
-<p style="text-align: center; border: 1px solid black; padding: 10px; margin: auto; max-width: 250px; background-color: #f8f9fa;">
+<p
+    style="text-align: center; border: 1px solid black; padding: 10px; margin: auto; max-width: 250px; background-color: #f8f9fa;">
     <style>
         .select {
             user-select: all;
         }
     </style>
-    <small>Comptes tests : <br><span class="select">user1@etu.univ-amu.fr</span>/<span class="select">user111</span>,<br><span class="select">user2@etu.univ-amu.fr</span>/<span class="select">user222</span></small>
+    <small>Comptes tests : <br><span class="select">user1@etu.univ-amu.fr</span>/<span
+            class="select">user111</span>,<br><span class="select">user2@etu.univ-amu.fr</span>/<span
+            class="select">user222</span></small>
 </p>
 </div>
 <p style="text-align: center; margin-top: 20px;" class="italique">Vous n'avez pas de compte ? </p>
-    <h2 style="text-align: center;">S'inscrire</h2>
-    <?php if (!empty($_GET['erreur'])): ?>
-        <p>
-            <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
-        </p>
-    <?php endif; ?>
-    <div class="carte-inscription">
+<h2 style="text-align: center;">S'inscrire</h2>
+<?php if (!empty($_GET['erreur'])): ?>
+    <p>
+        <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
+    </p>
+<?php endif; ?>
+
+<div class="carte-inscription">
     <form method="post" action="php/validation_inscription.php">
         <p>
             <label>Email (Universitaire)<br><input type="email" name="email" required></label>
@@ -86,10 +92,11 @@ require 'php/entete.php';
                     <option value="3">3</option>
                 </select></label>
         </p>
-        </div> <div class="valider-connexion">
-            <p>
-                <input type="submit" value="Valider">
-            </p>
-        </div>
-    </form>
+</div>
+<div class="valider-connexion">
+    <p>
+        <input type="submit" value="Valider">
+    </p>
+</div>
+</form>
 <?php require 'php/pied.php'; ?>
