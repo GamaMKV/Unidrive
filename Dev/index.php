@@ -36,6 +36,7 @@ function get($cle, $defaut="") {
 require 'php/entete.php';
 ?>
 
+    <b><p style="text-align: center;margin-top: 10px;">Bienvenu(e) sur UNIDRIVE !</p></b>
 <p style="text-align: center; margin-left: 10%; margin-right: 10%; margin-top: 10px; margin-bottom: 10px;">
     <b>Ne fais pas la route seul jusqu’à l’IUT</b><br>
     UNIDRIVE connecte les étudiants 
