@@ -1,7 +1,7 @@
   @font-face {
-  font-family: 'Sailors';
-  src: url('../Polices/sailors-slant.ttf') format('truetype');
-}
+    font-family: 'Sailors';
+    src: url('../Polices/sailors-slant.ttf') format('truetype');
+  }
 
   @font-face {
     font-family: 'LEMON MILK';
@@ -24,6 +24,7 @@
     --ud-bleu: #4FAAFF;
     --ud-creme: #FFF4CC;
     --ud-blanc: #FFFFFF;
+    --ud-noir: #161616;
     --ud-gris-clair: #a5a5a5;
     --ud-texte: #1b1b1b;
 
@@ -33,6 +34,7 @@
 
 
     --rayon-pillule: 30px;
+    --rayon-carte: 15px;
 
     --font-unidrive: "Sailors";
     --font-H1: "LEMON MILK";
@@ -66,9 +68,9 @@
   }
 
   .unidrive {
-  font: var(--unidrive);
-  margin-right: 10%;
-}
+    font: var(--unidrive);
+    margin-right: 10%;
+  }
 
   h1 {
     font-family: var(--font-H1);
@@ -110,50 +112,50 @@
     background-color: var(--ud-jaune);
   }
 
-/* Header à continuer */
+  /* Header mobile */
 
-.navbar {
-  padding: 0;
-}
+  .navbar {
+    padding: 0;
+  }
 
 
   .header-ud {
     min-height: var(--hauteur-header);
     background-color: var(--ud-jaune);
-    border-bottom : 3px solid black;
+    border-bottom: 3px solid black;
     align-items: stretch;
-    padding-bottom:0%;
-}
+    padding-bottom: 0%;
+  }
 
-.header-ud .container-fluid {
-    padding-bottom:0%;
-    padding-top:0%;
+  .header-ud .container-fluid {
+    padding-bottom: 0%;
+    padding-top: 0%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-}
+  }
 
-.navbar-brand {
-  padding-bottom: 0;
-  margin-right: 0%;
-}
+  .navbar-brand {
+    padding-bottom: 0;
+    margin-right: 0%;
+  }
 
-.navbar-nav {
-  align-items: center;
-}
+  .navbar-nav {
+    align-items: center;
+  }
 
-.logo-ud-header {
+  .logo-ud-header {
 
     width: auto;
     margin-left: 10px;
 
-}
+  }
 
-.half-logo {
+  .half-logo {
     margin-top: -10px;
-    margin-left:12px;
+    margin-left: 12px;
 
-}
+  }
 
   .header-ud .navbar-collapse {
     position: absolute;
@@ -170,6 +172,48 @@
 
 
   }
+
+
+  /* Footer mobile */
+
+  .footer-ud {
+    background-color: var(--ud-noir);
+    color: var(--ud-blanc);
+    margin-top: 40px;
+
+  }
+
+  .carte-footer-ud {
+    background-color: var(--ud-jaune);
+    border-radius: var(--rayon-carte);
+    color: var(--ud-noir);
+    display: inline-flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    margin-top: -40px;
+  }
+
+  .carte-haut-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .carte-footer-ud p {
+    margin: 0;
+
+  }
+
+  .rond-footer {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--ud-bleu);
+    justify-content: center;
+
+  }
+
 
 
 
