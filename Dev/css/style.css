@@ -45,8 +45,8 @@
     --font-unidrive: "Sailors";
     --font-H1: "LEMON MILK";
     --font-H2: "29LT Adir";
-    --font-texte: "Cocomat Pro";
-    --font-texte-italique: "Cocomat Pro light italic";
+    --font-texte: "Cocomat Pro Regular";
+    --font-texte-italique: "Cocomat Pro Light Italic";
 
     --unidrive: 2.5rem var(--font-unidrive);
     --h1: 1.5rem var(--font-H1);
