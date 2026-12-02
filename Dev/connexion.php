@@ -10,6 +10,7 @@ require 'php/entete.php';
 ?>
 <div>
 <h1>Connexion</h1>
+<h2> Se connecter <h2>
 </div>
 <?php if (!empty($_GET['erreur'])): ?>
     <p>
@@ -38,9 +39,9 @@ require 'php/entete.php';
     </style>
     <small>Comptes tests : <span class="select">user1@etu.univ-amu.fr</span>/<span class="select">user111</span>, <span class="select">user2@etu.univ-amu.fr</span>/<span class="select">user222</span></small>
 </p>
-<?php require 'php/pied.php'; ?>
 <div>
-<h1>Inscription</h1>
+Vous n'avez pas de compte ?
+<h2>S'inscrire</h2>
 </div>
 <?php if (!empty($_GET['erreur'])): ?>
     <p>

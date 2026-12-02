@@ -36,16 +36,8 @@ function get($cle, $defaut="") {
 require 'php/entete.php';
 ?>
 
-<p>
-<?php if ($u): ?>
-    <a href="publier.php">Proposer un trajet</a>
-<?php else: ?>
-    <a href="connexion.php">Proposer un trajet</a>
-    <a href="connexion.php">Se connecter</a>
-<?php endif; ?>
-</p>
 <div class="carte-trouves-ton-trajet">
-<h2>Rechercher un trajet</h2>
+<h1>Rechercher un trajet</h1>
 <form method="get" action="resultats.php">
     <fieldset>
         <legend>Lieu de départ</legend>
