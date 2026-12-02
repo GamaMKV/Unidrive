@@ -36,13 +36,14 @@ function get($cle, $defaut="") {
 require 'php/entete.php';
 ?>
 
-    <b><p style="text-align: center;margin-top: 10px;">Bienvenu(e) sur UNIDRIVE !</p></b>
+    <p>Bienvenue sur UNIDRIVE !</p>
 <p style="text-align: center; margin-left: 10%; margin-right: 10%; margin-top: 10px; margin-bottom: 10px;">
     <b>Ne fais pas la route seul jusqu’à l’IUT</b><br>
     UNIDRIVE connecte les étudiants 
     de l’IUT d’Arles pour partager les trajets du quotidien. 
     Propose un covoiturage ou cherche-en un !
 </p>
+
 
 <div class="carte-trouve-ton-trajet">
 <h1>Trouve ton trajet</h1>
@@ -76,6 +77,7 @@ require 'php/entete.php';
     </p>
 </form>
 </div>
+
 <div class="carte-derniers-trajets">
 <h2>Derniers trajets</h2>
 <?php
