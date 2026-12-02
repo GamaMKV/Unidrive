@@ -16,12 +16,11 @@ $utilisateur = utilisateur_connecte();
   <nav class="navbar navbar-expand-lg header-ud">
 
     <div class="container-fluid">
-
       <!-- Logo -->
       <a class="navbar-brand" href="index.php">
         <img src="img\Unidrive-Favicon-Noir.svg" alt="Unidrive" class="logo-ud-header">
-        <span class="unidrive">UNIDRIVE</span>
       </a>
+      <a class="unidrive">UNIDRIVE</a>
 
       <!-- Brger -->
       <button class="navbar-toggler" type="button"
@@ -32,6 +31,8 @@ $utilisateur = utilisateur_connecte();
 
       <!-- Menu -->
       <div class="collapse navbar-collapse" id="menu">
+
+       <img src="img\Unidrive-Half-Favicon-Noir.svg" alt="Unidrive" class="logo-ud-header half-logo">
 
         <!-- Barre de recherche à faire -->
 
@@ -48,6 +49,8 @@ $utilisateur = utilisateur_connecte();
         <a class="btn btn-primary btn-ud" href="<?= $utilisateur ? 'publier.php' : 'connexion.php' ?>">
           Publier un trajet
         </a>
+
+        
 
       </div>
     </div>
