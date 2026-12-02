@@ -67,6 +67,7 @@
 
   .unidrive {
   font: var(--unidrive);
+  margin-right: 10%;
 }
 
   h1 {
@@ -127,16 +128,26 @@
 .header-ud .container-fluid {
     padding-bottom:0%;
     padding-top:0%;
-    height: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
+}
+
+.navbar-brand {
+  padding-bottom: 0;
+  margin-right: 0%;
 }
 
 .logo-ud-header {
 
     width: auto;
     margin-left: 10px;
+
+}
+
+.half-logo {
+    margin-top: -10px;
+    margin-left:12px;
 
 }
 
@@ -149,7 +160,10 @@
     border-bottom-left-radius: var(--rayon-pillule);
     border-bottom-right-radius: var(--rayon-pillule);
     z-index: 10;
-    padding: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+
 
   }
 
