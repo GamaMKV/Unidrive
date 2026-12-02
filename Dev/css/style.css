@@ -1,3 +1,18 @@
+  @font-face {
+  font-family: 'Sailors';
+  src: url('Polices\sailors-slant.ttf') format('truetype');
+}
+
+  @font-face {
+  font-family: '29LT Adir';
+  src: url('Polices\29lt-adir-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Cocomat Pro';
+  src: url('Polices\CocomatPro-regular.ttf') format('truetype');
+}
+
 :root {
 
   --ud-jaune: #FFDA1F;
@@ -14,9 +29,13 @@
 
   --rayon-pillule: 30px;
 
-  --police-titre:"Sailors";
-  --police-sous-titre: "29LT Adir";
-  --police-texte: "Cocomat Pro";
+  --font-H1:"Sailors";
+  --font-H2: "29LT Adir";
+  --font-texte: "Cocomat Pro";
+
+  --h1: 2.5rem var(--font-H1);
+  --h2: 1.75rem var(--font-H2);
+  --texte: 1rem var(--font-texte);
 
   --hauteur-header: 66px; /*pour le tel*/
 
@@ -32,17 +51,20 @@
 
 /* Contenu */
 
-body {background-color: var(--ud-creme);}
+body {
+  background-color: var(--ud-creme);
+  font-family: var(--font-texte);
+  color: var(--ud-texte);
+}
 
 h1 {
-  font-family: var(--police-titre);
+  font-family: var(--font-H1);
   color: var(--ud-texte);
-  text-transform: uppercase;
   /*taille à faire */
 }
 
 h2, h3, h4, h5, h6 {
-  font-family: var(--police-sous-titre);
+  font-family: var(--font-H2);
   color: var(--ud-texte);
 }
 
