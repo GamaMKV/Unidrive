@@ -124,6 +124,23 @@
     background-color: var(--ud-jaune);
   }
 
+  .carte-connexion {
+    background-color: var(--ud-beige);
+    border-radius: var(--rayon-pillule);
+    padding: 20px;
+    min-width: 300px;
+    max-width: 350px;
+    margin: 20px auto;
+    z-index: 5;
+  }
+
+    .valider-connexion {
+    text-align: center;
+    font: var(--h2);
+    margin-top: -40px;
+    z-index: 1;
+  }
+
   .valider-connexion input[type="submit"] {
   background-color: var(--ud-bleu);
   color: var(--ud-texte);
