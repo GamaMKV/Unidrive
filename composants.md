@@ -4,6 +4,9 @@ Actuellement le break point est à 992px pour le passage de mobile à ordinateur
 
 class "contour-carte" -> contour jaune
     class "carte-trouve-ton-trajet" -> menu de recherche page d'accueil
+        class "choix-depart-arrivee" -> Pour mettre les deux choix de lieux côte à côte
+            class="choix-lieu"->départ
+            class="choix-lieu"->arrivée
 
 class="carte-derniers-trajets" -> carte prochain trajets sur figma
 class="carte-annonces" -> carte mes annonces sur figma
