@@ -144,7 +144,14 @@
 
   /* Composants */
 
-  /* Boutons sans boostrap car c'est insuportable avec */
+  hr {
+  width: 80%;
+  height: 2px;
+  background: var(--ud-gris-clair);
+  border: none;
+  margin: 1rem auto;
+  opacity: 1;
+  }
 
   .btn-ud {
     border-radius: var(--rayon-pillule);
@@ -193,7 +200,63 @@
     height: 40px;
   }
 
-    /* Cartes */
+  .contour-carte {
+    border-top-left-radius: var(--rayon-carte);
+    border-top-right-radius: var(--rayon-carte);
+    border-bottom-left-radius: var(--rayon-pillule);
+    border-bottom-right-radius: var(--rayon-pillule);
+    background-color: var(--ud-jaune);
+    width: 90%;
+    max-width: 400px;
+    margin-inline: auto;
+    padding-top: 1px;
+    margin-top: 15px;
+  }
+
+  .carte-trouve-ton-trajet {
+    background-color: var(--ud-blanc);
+    border-top-left-radius: var(--rayon-carte);
+    border-top-right-radius: var(--rayon-carte);
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    padding: 20px;
+    max-width: 390px; 
+    margin-inline: auto;
+    margin: 5px;
+  }
+
+  .choix-depart-arrivee {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .choix-lieu {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    text-align: center;
+  }
+
+  .choix-date-heure {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .choix-date {
+    display: flex;
+    flex-direction: column;
+    width: 70%;
+    text-align: center;
+  }
+
+  .choix-heure {
+    display: flex;
+    flex-direction: column;
+    width: 30%;
+    text-align: center;
+  }
 
   .carte-connexion {
     background-color: var(--ud-beige);

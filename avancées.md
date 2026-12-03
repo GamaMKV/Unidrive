@@ -14,6 +14,5 @@ Poser les normes CSS de base du site à partir de la charte graphique et de la m
 
 ## Séance du 3 décembre 2026
 Mathis : Avancée sur le header mobile avec le logo "coupé", refonte des boutons sans Boostrap car bug sur bug, base du footer, création de classes pour la suite
-Gabriel : Avancée du CSS avec des composants comme la carte trajet, les formulaires de connexion etc.
 Jennifer et Morgane : Inclusion des icones en SVG et du reste des polices
-Gabriel : V1 de la page de connexion quasiment finie, manque seulement l'option de connexion rapide par l'ENT (décorative uniquement)
+Gabriel : V1 de la page de connexion quasiment finie, manque seulement l'option de connexion rapide par l'ENT (décorative uniquement). Structure de la carte de recherche quasiment finie, reste plus qu'a modifier et styliser le form en lui-même. Puis styliser la carte avec le fond et les icones.

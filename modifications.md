@@ -2,7 +2,7 @@
 
 Modifications à faire :
 
-
+Afficher le VRAI logo dans le header quand on passe au format pc
 
 Bouton interchanger 
 
