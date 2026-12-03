@@ -49,7 +49,7 @@ $utilisateur = utilisateur_connecte();
             
             <li class="nav-item">
               <a class="btn btn-ud btn-ud-bleu" href="<?= $utilisateur ? 'publier.php' : 'connexion.php' ?>">
-              Publier un trajet
+              <span class="texte-centre">Publier un trajet</span>
               </a>
             </li>
           </ul>

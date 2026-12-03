@@ -42,7 +42,6 @@
     --ud-blanc: #FFFFFF;
     --ud-noir: #161616;
     --ud-gris-clair: #a5a5a5;
-    --ud-texte: #161616;
 
     --ud-rouge-clair: #FFC9C9;
     --ud-bleu-clair: #A2D2FF;
@@ -67,22 +66,28 @@
     --texte: 1rem var(--font-texte);
     --texte-italique: 1rem var(--font-texte-italique);
     --texte-gras: 1rem var(--font-texte-gras);
-    --texte-noir: 1.25rem var(--font-texte-noir);
+    --texte-noir: 1rem var(--font-texte-noir);
 
-    --bs-btn-padding-x: 20px;
-    --bs-btn-padding-y: 10px;
+
+
+
 
     --hauteur-header: 66px;
     /*pour le tel*/
 
   }
 
+
+
+
+
+
   /* Contenu */
 
   body {
     background-color: var(--ud-creme);
     font: var(--texte);
-    color: var(--ud-texte);
+    color: var(--ud-noir);
     line-height: 1.2;
   }
 
@@ -110,20 +115,26 @@
     margin: 20px;
   }
 
+  .texte-centre {
+    text-box: trim-both cap alphabetic;
+  }
+
   h1 {
     font: var(--h1);
-    color: var(--ud-texte);
+    color: var(--ud-noir);
     padding-top: 5px;
   }
 
+  
+
   h2 {
     font: var(--h2);
-    color: var(--ud-texte);
+    color: var(--ud-noir);
   }
 
   legend {
     font: var(--h2);
-    color: var(--ud-texte);
+    color: var(--ud-noir);
   }
 
   a {
@@ -133,63 +144,56 @@
 
   /* Composants */
 
+  /* Boutons sans boostrap car c'est insuportable avec */
+
   .btn-ud {
     border-radius: var(--rayon-pillule);
     font: var(--texte-gras);
+    color: var(--ud-noir);
     display: inline-flex;
     align-items: center;
-    padding: var(--bs-btn-padding-y) var(--bs-btn-padding-x);
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 20px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+
+    line-height: 1;
+    text-box: trim-both cap alphabetic;
   }
 
-  .btn-ud-creme {
-    --bs-btn-bg: var(--ud-creme);
-    --bs-btn-hover-bg: var(--ud-jaune);
+  .btn-ud:focus-visible {
+    outline: 3px solid var(--ud-noir);
+    outline-offset: 2px;
   }
 
-  .btn-ud-jaune {
-    background-color: var(--ud-jaune);
-  }
-  .btn-ud-bleu {
-    background-color: var(--ud-bleu);
-  }
-
-  .bouton-retour {
-  background-color: var(--ud-bleu);
-  font: var(--texte-gras);
-  color: var(--ud-texte);
-  border: none;
-  border-radius: var(--rayon-bouton);
-  padding-left: 15px;
-  padding-right: 15px;
-  padding-top: 8px;
-  min-width: 105px;
-  height: 44px;
-  text-decoration: none;
+  .btn-ud img {
+    width: 2rem;
+    height: 2rem;
+    display: block;
   }
 
-  .contour-carte {
-    border-top-left-radius: var(--rayon-carte);
-    border-top-right-radius: var(--rayon-carte);
-    border-bottom-left-radius: var(--rayon-pillule);
-    border-bottom-right-radius: var(--rayon-pillule);
-    background-color: var(--ud-jaune);
-    width: 90%;
-    max-width: 400px;
-    margin-inline: auto;
-    padding-top: 1px;
+  /* Les variations de couleurs (Crème/Jaune/Bleu/Noir/Rouge) */
+  .btn-ud-creme {background-color: var(--ud-creme);}
+  .btn-ud-creme:hover {background-color: var(--ud-jaune);}
+  .btn-ud-jaune {background-color: var(--ud-jaune);}
+  .btn-ud-jaune:hover {background-color: var(--ud-creme);}
+  .btn-ud-bleu {background-color: var(--ud-bleu);}
+  .btn-ud-bleu:hover {background-color: var(--ud-bleu-clair);}
+  .btn-ud-noir {background-color: var(--ud-noir);}
+  .btn-ud-noir:hover {background-color: var(--ud-gris-clair);}
+  .btn-ud-rouge-clair {background-color: var(--ud-rouge-clair);}
+  .btn-ud-rouge-clair:hover {background-color: var(--ud-rouge-clair);}
+
+  /* Boutons spécifiques */
+
+  .btn-ud-retour {
+    min-width: 105px;
+    height: 40px;
   }
 
-  .carte-trouve-ton-trajet {
-    background-color: var(--ud-blanc);
-    border-top-left-radius: var(--rayon-carte);
-    border-top-right-radius: var(--rayon-carte);
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
-    padding: 20px;
-    max-width: 390px; 
-    margin-inline: auto;
-    margin: 5px;
-  }
+    /* Cartes */
 
   .carte-connexion {
     background-color: var(--ud-beige);
@@ -212,7 +216,7 @@
 
   .valider-connexion input[type="submit"] {
     background-color: var(--ud-bleu);
-    color: var(--ud-texte);
+    color: var(--ud-noir);
     border: none;
     border-radius: 20px;
     padding-bottom: 5px;
@@ -233,7 +237,12 @@
     z-index: 2;
   }
 
-/* Header à continuer */
+  .valider-inscription {
+    text-align: center;
+    background-color: var(--ud-bleu);
+  }
+
+  /* Header à continuer */
 
   .navbar {
     padding: 0;
