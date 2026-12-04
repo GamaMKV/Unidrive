@@ -43,8 +43,8 @@ require 'php/entete.php';
 
 <h2 style="text-align: center;">Connexion Rapide</h2>
 <div class="bouton-connexion-rapide">
-<h2 >ENT</h2>
-<img src="img/icons/amu-noir.svg" alt="logo amu" class="ent">
+ENT<br>
+<img src="img/icons/amu-noir.svg" alt="amU" style="scale: 1.25;">
 </div>
 <p
     style="text-align: center; border: 1px solid black; padding: 10px; margin: auto; max-width: 250px; background-color: #f8f9fa;">
@@ -58,7 +58,8 @@ require 'php/entete.php';
             class="select">user222</span></small>
 
 </p>
-<p style="text-align: center; margin-top: 20px;" class="italique">Vous n'avez pas de compte ? </p>
+<hr style="margin-top: 20px;">
+<p style="text-align: center;" class="italique">Vous n'avez pas de compte ? </p>
 <h2 style="text-align: center;">S'inscrire</h2>
 <?php if (!empty($_GET['erreur'])): ?>
     <p>

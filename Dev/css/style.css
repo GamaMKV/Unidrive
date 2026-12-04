@@ -309,6 +309,21 @@
 
   }
 
+  .bouton-connexion-rapide {
+    background-color: var(--ud-blanc);
+    border: 2px solid var(--ud-noir);
+    border-radius: var(--rayon-bouton);
+    text-align: center;
+    width: 175px;
+    margin: 10px auto;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    font: 1.25rem var(--font-H2);
+  }
+
   .carte-inscription {
     background-color: var(--ud-jaune);
     border-radius: var(--rayon-pillule);
@@ -333,6 +348,9 @@
 
 
   .header-ud {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     min-height: var(--hauteur-header);
     background-color: var(--ud-jaune);
     border-bottom: 3px solid black;
