@@ -46,11 +46,12 @@ require 'php/entete.php';
         Propose un covoiturage ou cherche-en un !</p>
 </div>
 
-<div class="contour-carte">
-    <div class="carte-trouve-ton-trajet">
-        <h1 style="text-align: center;">Trouve ton trajet</h1>
-        <hr>
-        <form method="get" action="resultats.php">
+<form method="get" action="resultats.php">
+    <div class="contour-carte">
+        <div class="carte-trouve-ton-trajet">
+            <h1 style="text-align: center;">Trouve ton trajet</h1>
+            <hr>
+
             <div class="choix-depart-arrivee">
                 <div class="choix-lieu">
                     <fieldset>
@@ -82,17 +83,16 @@ require 'php/entete.php';
                 </div>
                 <div class="choix-heure">
                     <p>
-                        Partir à partir de : <input type="time" name="heure" value="<?= $d['heure'] ?>" required>
+                        Heure d'arrivée : <input type="time" name="heure" value="<?= $d['heure'] ?>" required>
                     </p>
                 </div>
             </div>
-            <p>
-                <input type="submit" value="Rechercher">
-            </p>
-        </form>
+        </div>
+        <p style="text-align: center; padding-bottom: 5px;">
+            <input class="bouton-en-route" type="submit" value="En route !">
+        </p>
     </div>
-    <h2 style="text-align: center;"> En Route !</h2>
-</div>
+</form>
 
 <div class="carte-derniers-trajets">
     <h2>Derniers trajets</h2>

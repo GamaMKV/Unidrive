@@ -19,6 +19,8 @@ class="carte-connexion"
     class="valider-connexion" -> pour gérer la position du bouton
         input[type="submit"] -> le visuel du bouton en lui-même
 
+class="bouton-connexion-rapide"
+
 class="carte-inscription"
     class="valider-connexion" -> le même que pour connexion parce que c'est le meme comportement et le meme visuel
         input[type="submit"]
