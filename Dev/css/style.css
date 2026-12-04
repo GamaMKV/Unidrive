@@ -258,6 +258,26 @@
     text-align: center;
   }
 
+  .bouton-en-route {
+    font: var(--h2);
+    text-align: center;
+    background-color: var(--ud-creme);
+    border: solid 1px var(--ud-creme);
+    width: 50%;
+    border-radius: var(--rayon-carte);
+    padding-top: 5px;
+    box-shadow: 4px 8px 10px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease;
+  }
+
+  .bouton-en-route:hover {
+    transform: scale(1.05);
+  }
+
+  .bouton-en-route:active {
+    transform: scale(0.95);
+  }
+
   .carte-connexion {
     background-color: var(--ud-beige);
     border-radius: var(--rayon-pillule);
