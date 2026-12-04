@@ -20,28 +20,32 @@ require 'php/entete.php';
 
 
 <h2 style="text-align: center;"> Se connecter </h2>
-    <?php if (!empty($_GET['erreur'])): ?>
-        <p>
-            <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
-        </p>
-    <?php endif; ?>
-    <form method="post" action="php/validation_connection.php">
-        <div class="carte-connexion">
+<?php if (!empty($_GET['erreur'])): ?>
+    <p>
+        <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
+    </p>
+<?php endif; ?>
+<form method="post" action="php/validation_connection.php">
+    <div class="carte-connexion">
         <p>
             <label>E-mail(Universitaire)<br><input type="email" name="email" required></label>
         </p>
         <p>
             <label>Mot de passe<br><input type="password" name="mot_de_passe" required></label>
         </p>
-</div>
-<div class="valider-connexion">
-    <p>
-        <input type="submit" value="Valider">
-    </p>
-</div>
+    </div>
+    <div class="valider-connexion">
+        <p>
+            <input type="submit" value="Valider">
+        </p>
+    </div>
 </form>
 
-
+<h2 style="text-align: center;">Connexion Rapide</h2>
+<div class="bouton-connexion-rapide">
+<h2 >ENT</h2>
+<img src="img/icons/amu-noir.svg" alt="logo amu" class="ent">
+</div>
 <p
     style="text-align: center; border: 1px solid black; padding: 10px; margin: auto; max-width: 250px; background-color: #f8f9fa;">
     <style>
@@ -52,17 +56,17 @@ require 'php/entete.php';
     <small>Comptes tests : <br><span class="select">user1@etu.univ-amu.fr</span>/<span
             class="select">user111</span>,<br><span class="select">user2@etu.univ-amu.fr</span>/<span
             class="select">user222</span></small>
+
 </p>
-</div>
 <p style="text-align: center; margin-top: 20px;" class="italique">Vous n'avez pas de compte ? </p>
-    <h2 style="text-align: center;">S'inscrire</h2>
-    <?php if (!empty($_GET['erreur'])): ?>
-        <p>
-            <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
-        </p>
-    <?php endif; ?>
-    <form method="post" action="php/validation_inscription.php">
-        <div class="carte-inscription">
+<h2 style="text-align: center;">S'inscrire</h2>
+<?php if (!empty($_GET['erreur'])): ?>
+    <p>
+        <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
+    </p>
+<?php endif; ?>
+<form method="post" action="php/validation_inscription.php">
+    <div class="carte-inscription">
         <p>
             <label>Email (Universitaire)<br><input type="email" name="email" required></label>
         </p>
@@ -90,11 +94,11 @@ require 'php/entete.php';
                     <option value="3">3</option>
                 </select></label>
         </p>
-</div>
-<div class="valider-connexion">
-    <p>
-        <input type="submit" value="Valider">
-    </p>
-</div>
+    </div>
+    <div class="valider-connexion">
+        <p>
+            <input type="submit" value="Valider">
+        </p>
+    </div>
 </form>
 <?php require 'php/pied.php'; ?>
