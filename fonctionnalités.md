@@ -17,3 +17,7 @@ La commune est ajoutée automatiquement. On distingue ainsi les Lidl de chaque v
 Le début du nom suffit : « marseille » trouve aussi « Marseille - Metro Noailles ».
 
 Les critères invalides affichent une erreur.
+
+### Carte
+
+Une petite carte openstreetmap avec deux points sur les coordonnées relié par un trait.
