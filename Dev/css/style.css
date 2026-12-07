@@ -125,7 +125,7 @@
     padding-top: 5px;
   }
 
-  
+
 
   h2 {
     font: var(--h2);
@@ -147,12 +147,12 @@
   /* Composants */
 
   hr {
-  width: 80%;
-  height: 2px;
-  background: var(--ud-gris-clair);
-  border: none;
-  margin: 1rem auto;
-  opacity: 1;
+    width: 80%;
+    height: 2px;
+    background: var(--ud-gris-clair);
+    border: none;
+    margin: 1rem auto;
+    opacity: 1;
   }
 
   .btn-ud {
@@ -178,22 +178,53 @@
   }
 
   .btn-ud img {
-    width: 2rem;
-    height: 2rem;
+    width: 1.5rem;
+    height: 1.5rem;
     display: block;
+    margin-right: -4px;
+    margin-left: -4px;
   }
 
   /* Les variations de couleurs (Crème/Jaune/Bleu/Noir/Rouge) */
-  .btn-ud-creme {background-color: var(--ud-creme);}
-  .btn-ud-creme:hover {background-color: var(--ud-jaune);}
-  .btn-ud-jaune {background-color: var(--ud-jaune);}
-  .btn-ud-jaune:hover {background-color: var(--ud-creme);}
-  .btn-ud-bleu {background-color: var(--ud-bleu);}
-  .btn-ud-bleu:hover {background-color: var(--ud-bleu-clair);}
-  .btn-ud-noir {background-color: var(--ud-noir);}
-  .btn-ud-noir:hover {background-color: var(--ud-gris-clair);}
-  .btn-ud-rouge-clair {background-color: var(--ud-rouge-clair);}
-  .btn-ud-rouge-clair:hover {background-color: var(--ud-rouge-clair);}
+  .btn-ud-creme {
+    background-color: var(--ud-creme);
+  }
+
+  .btn-ud-creme:hover {
+    background-color: var(--ud-jaune);
+  }
+
+  .btn-ud-jaune {
+    background-color: var(--ud-jaune);
+  }
+
+  .btn-ud-jaune:hover {
+    background-color: var(--ud-creme);
+  }
+
+  .btn-ud-bleu {
+    background-color: var(--ud-bleu);
+  }
+
+  .btn-ud-bleu:hover {
+    background-color: var(--ud-bleu-clair);
+  }
+
+  .btn-ud-noir {
+    background-color: var(--ud-noir);
+  }
+
+  .btn-ud-noir:hover {
+    background-color: var(--ud-gris-clair);
+  }
+
+  .btn-ud-rouge-clair {
+    background-color: var(--ud-rouge-clair);
+  }
+
+  .btn-ud-rouge-clair:hover {
+    background-color: var(--ud-rouge-clair);
+  }
 
   /* Boutons spécifiques */
 
@@ -231,7 +262,7 @@
     border-bottom-left-radius: 5px;
     border-bottom-right-radius: 5px;
     padding: 20px;
-    max-width: 390px; 
+    max-width: 390px;
     margin-inline: auto;
     margin: 5px;
   }
@@ -341,6 +372,84 @@
   .valider-inscription {
     text-align: center;
     background-color: var(--ud-bleu);
+  }
+
+  .maj {
+    text-align: center;
+    font: var(--texte-noir);
+    margin-top: -10px;
+  }
+
+  .carte-profil {
+    border: 10px solid var(--ud-jaune);
+    background-color: var(--ud-blanc);
+    border-radius: var(--rayon-carte);
+    padding: 10px;
+    min-width: 300px;
+    max-width: 350px;
+    margin: 20px auto;
+  }
+
+  .banniere {
+    background-color: var(--ud-jaune);
+    border-radius: 10px;
+    height: 100px;
+  }
+
+  .avatar {
+    width: 80px;
+    height: 80px;
+    border: 5px solid var(--ud-blanc);
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--ud-bleu);
+    margin-left: 5%;
+    margin-top: -40px;
+  }
+
+  .zone-nom-bio {
+    margin-left: 5%; 
+    margin-right: 5%;
+    display: flex;
+  }
+
+  .zone-nom {
+    width: 60%;
+  }
+
+  .zone-nom p {
+    margin-top: -10px;
+  }
+
+  .biographie {
+    display: flex;
+    width: 40%;
+    height: 100px;
+    margin-top: -35px;
+    font: var(--texte-italique);
+    align-items: center;
+  }
+
+  .zone-preferences ul {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    margin-left: -30px;
+    justify-content: center;
+  }
+
+  .preference-oui {
+    background-color: var(--ud-vert-clair);
+    padding: 5px;
+    border-radius:5px;
+  }
+
+  .preference-non {
+    background-color: var(--ud-rouge-clair);
+    padding: 5px;
+    border-radius:5px;
   }
 
   /* Header à continuer */

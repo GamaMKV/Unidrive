@@ -41,6 +41,7 @@ $d = [
     'arrivee_lon' => '',
     'date' => '',
     'heure' => '',
+    'duree' => '',
     'date_fin' => '',
     'jours' => ['lun', 'mar', 'mer', 'jeu', 'ven'],
     'aller_retour' => 'non',
@@ -71,6 +72,7 @@ if (isset($_GET['modifier'])) {
     $d['arrivee'] = $annonce['arrivee'];
     $d['date'] = $annonce['date'];
     $d['heure'] = substr($annonce['heure'], 0, 5);
+    $d['duree'] = $annonce['duree'] ?? '';
     $d['date_fin'] = $annonce['date_fin'] ?? '';
     $d['jours'] = $annonce['jours_semaine'] ? explode(',', $annonce['jours_semaine']) : [];
     $d['aller_retour'] = $annonce['aller_retour'] ? 'oui' : 'non';
@@ -114,10 +116,11 @@ require 'php/entete.php';
 <div class="zone-h1">
     <h1>Publier une annonce</h1>
     <a href="index.php" class="btn-ud btn-ud-bleu btn-ud-retour">
-    <img src="img/icons/retour.svg" style="width: 25px; height: 25px; padding-bottom: 4px; margin-right: -5px; margin-left: -5px;">    
-    Retour
+        <img src="img/icons/retour.svg">
+        <span class="texte-centre">Retour</span>
     </a>
 </div>
+
 
 <h2><?= $d['id_annonce'] ? "Modifier l'annonce" : 'Proposer un trajet' ?></h2>
 

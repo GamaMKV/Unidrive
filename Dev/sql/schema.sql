@@ -37,6 +37,7 @@ CREATE TABLE `annonces` (
   `date_fin` date DEFAULT NULL,
   `jours_semaine` varchar(50) DEFAULT NULL,
   `heure` time NOT NULL,
+  `duree` int(11) DEFAULT NULL COMMENT 'durée estimée du trajet, en minutes',
   `aller_retour` tinyint(1) NOT NULL DEFAULT 0,
   `heure_retour` time DEFAULT NULL,
   `places` int(11) NOT NULL DEFAULT 1,

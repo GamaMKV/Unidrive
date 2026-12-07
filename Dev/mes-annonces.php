@@ -27,8 +27,8 @@ require 'php/entete.php';
 <div class="zone-h1">
     <h1>Mes annonces</h1>
     <a href="index.php" class="btn-ud btn-ud-bleu btn-ud-retour">
-    <img src="img/icons/retour.svg" style="width: 25px; height: 25px; padding-bottom: 4px; margin-right: -5px; margin-left: -5px;">    
-    Retour
+        <img src="img/icons/retour.svg">    
+        <span class="texte-centre">Retour</span>
     </a>
 </div>
 <?php if (!$annonces): ?>
