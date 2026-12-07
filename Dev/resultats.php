@@ -62,12 +62,13 @@ require 'php/entete.php';
     Retour
     </a>
 </div>
+    <div class="carte-critères"></div>
 <?php if ($erreur): ?>
     <p>
         <strong>Erreur :</strong> <?= e($erreur) ?>
     </p>
 <?php else: ?>
-    <div class="carte-critères">
+
     <p>
         Critères : <?= e(nom_lieu($pdo, $depart)) ?> → <?= e(nom_lieu($pdo, $arrivee)) ?>,
        le <?= e($_GET['date']) ?><?= $_GET['heure'] !== '' ? ' à partir de ' . e($_GET['heure']) : '' ?>
