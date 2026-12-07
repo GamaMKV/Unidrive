@@ -20,4 +20,5 @@ Gabriel : V1 de la page de connexion quasiment finie, manque seulement l'option 
 ## Séance du 4/7 décembre 2026
 Morgane & Jennifer : Mise à jour du doc sql avec toutes les communes nécessaires, création du bouton "connexion rapide" via ENT
 Gabriel : 
-Mathis
+Mathis :
+Page résulat et annonces urgent !!!

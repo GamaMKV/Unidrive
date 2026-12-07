@@ -23,22 +23,31 @@ $pdo = getPDO();
 $st = $pdo->prepare('SELECT * FROM utilisateurs WHERE id = :id');
 $st->execute([':id' => $u['id']]);
 $profil = $st->fetch();
-$lieux = $pdo->query('SELECT id, libelle FROM lieux ORDER BY id')->fetchAll();
+$lieux = $pdo->query('SELECT id, libelle FROM lieux ORDER BY id > 4, IF(id > 4, libelle, id)')->fetchAll();
 
 // Étape 1 : valeurs par défaut
 $d = [
     'id_annonce' => '',
     'type_trajet' => 'ponctuel',
     'depart' => '',
+    'depart_libelle' => '',
+    'depart_adresse' => '',
+    'depart_lat' => '',
+    'depart_lon' => '',
     'arrivee' => '',
+    'arrivee_libelle' => '',
+    'arrivee_adresse' => '',
+    'arrivee_lat' => '',
+    'arrivee_lon' => '',
     'date' => '',
     'heure' => '',
+    'duree' => '',
     'date_fin' => '',
     'jours' => ['lun', 'mar', 'mer', 'jeu', 'ven'],
     'aller_retour' => 'non',
     'heure_retour' => '',
     'places' => 1,
-    'vehicule' => $profil['vehicule'],
+    'vehicule' => $profil['vehicule'] ?? '',
     'message' => '',
     'afficher_telephone' => 0,
     'afficher_email' => 1,
@@ -49,16 +58,21 @@ foreach (array_keys(PREFERENCES) as $cle) { // TODO simplify this
 
 // Étape 2 : modification d'une annonce existante
 if (isset($_GET['modifier'])) {
-    // TODO Rien n'empêche de modifier l'annonce d'un autre utilisateur
-    $st = $pdo->prepare('SELECT * FROM annonces WHERE id = :id');
-    $st->execute([':id' => (int)$_GET['modifier']]);
+    // On ne peut modifier que ses propres annonces
+    $st = $pdo->prepare('SELECT * FROM annonces WHERE id = :id AND id_conducteur = :c');
+    $st->execute([':id' => (int) $_GET['modifier'], ':c' => $u['id']]);
     $annonce = $st->fetch();
+    if (!$annonce) {
+        header('Location: mes-annonces.php');
+        exit;
+    }
     $d['id_annonce'] = $annonce['id'];
     $d['type_trajet'] = $annonce['regulier'] ? 'regulier' : 'ponctuel';
     $d['depart'] = $annonce['depart'];
     $d['arrivee'] = $annonce['arrivee'];
     $d['date'] = $annonce['date'];
     $d['heure'] = substr($annonce['heure'], 0, 5);
+    $d['duree'] = $annonce['duree'] ?? '';
     $d['date_fin'] = $annonce['date_fin'] ?? '';
     $d['jours'] = $annonce['jours_semaine'] ? explode(',', $annonce['jours_semaine']) : [];
     $d['aller_retour'] = $annonce['aller_retour'] ? 'oui' : 'non';
@@ -87,8 +101,13 @@ if (isset($_SESSION['saisie'])) {
 }
 
 $noms_jours = [
-    'lun' => 'Lundi', 'mar' => 'Mardi', 'mer' => 'Mercredi', 'jeu' => 'Jeudi',
-    'ven' => 'Vendredi', 'sam' => 'Samedi', 'dim' => 'Dimanche',
+    'lun' => 'Lundi',
+    'mar' => 'Mardi',
+    'mer' => 'Mercredi',
+    'jeu' => 'Jeudi',
+    'ven' => 'Vendredi',
+    'sam' => 'Samedi',
+    'dim' => 'Dimanche',
 ];
 
 require 'php/entete.php';
@@ -105,7 +124,7 @@ require 'php/entete.php';
 
 <h2><?= $d['id_annonce'] ? "Modifier l'annonce" : 'Proposer un trajet' ?></h2>
 
-<?php 
+<?php
 // Afficher les erreurs
 if (isset($_SESSION['erreurs'])) {
     foreach ($_SESSION['erreurs'] as $err) {
@@ -115,127 +134,136 @@ if (isset($_SESSION['erreurs'])) {
 }
 ?>
 <div class="carte-publier-trajet">
-<form method="post" action="php/validation_publier.php">
-    <input type="hidden" name="id_annonce" value="<?= e($d['id_annonce']) ?>">
+    <form method="post" action="php/validation_publier.php">
+        <input type="hidden" name="id_annonce" value="<?= e($d['id_annonce']) ?>">
 
-    <fieldset>
-        <legend>Type de trajet</legend>
-        <label><input type="radio" name="type_trajet" value="ponctuel"<?= checked($d['type_trajet'] == 'ponctuel') ?>> Ponctuel</label>
-        <label><input type="radio" name="type_trajet" value="regulier"<?= checked($d['type_trajet'] == 'regulier') ?>> Régulier</label>
-    </fieldset>
-
-    <fieldset>
-        <legend>Lieu de départ</legend>
-        <p>
-            Lieu : <select name="depart">
-            <?php foreach ($lieux as $lieu): ?>
-                <option value="<?= $lieu['id'] ?>"<?= selected($d['depart'] == $lieu['id']) ?>><?= e($lieu['libelle']) ?></option>
-            <?php endforeach; ?>
-            <option value="nouveau"<?= selected($d['depart'] == "nouveau") ?>>+ Nouveau lieu</option>
-            </select>
-        </p>
-        <div id="nouveau-depart">
-            <p>
-                Libellé : <input type="text" name="depart_libelle"> <!-- TODO remplir? -->
-            </p>
-            <p>
-                Latitude : <input type="text" name="depart_lat"> <!-- TODO remplir? -->
-                Longitude : <input type="text" name="depart_lon"> <!-- TODO remplir? -->
-            </p>
-        </div>
-    </fieldset>
-
-    <fieldset>
-        <legend>Lieu d'arrivée</legend>
-        <p>
-            Lieu : <select name="arrivee">
-            <?php foreach ($lieux as $lieu): ?>
-                <option value="<?= $lieu['id'] ?>"<?= selected($d['arrivee'] == $lieu['id']) ?>><?= e($lieu['libelle']) ?></option>
-            <?php endforeach; ?>
-            <option value="nouveau"<?= selected($d['arrivee'] == "nouveau") ?>>+ Nouveau lieu</option>
-            </select>
-
-        </p>
-        <div id="nouveau-arrivee">
-            <p>
-                Libellé : <input type="text" name="arrivee_libelle"> <!-- TODO remplir? -->
-            </p>
-            <p>
-                Latitude : <input type="text" name="arrivee_lat"> <!-- TODO remplir? -->
-                Longitude : <input type="text" name="arrivee_lon"> <!-- TODO remplir? -->
-            </p>
-        </div>
-    </fieldset>
-
-    <p>
-        Date de départ : <input type="date" name="date" value="<?= e($d['date']) ?>" required>
-        Heure de départ : <input type="time" name="heure" value="<?= e($d['heure']) ?>" required>
-    </p>
-
-    <div id="section-regulier">
-        <p>
-            Date de fin : <input type="date" name="date_fin" value="<?= e($d['date_fin']) ?>">
-        </p>
         <fieldset>
-            <legend>Jours de la semaine</legend>
-            <?php foreach ($noms_jours as $code => $nom): ?>
-                <label><input type="checkbox" name="jours[]" value="<?= $code ?>"<?= checked(in_array($code, $d['jours'])) ?>> <?= $nom ?></label>
+            <legend>Type de trajet</legend>
+            <label><input type="radio" name="type_trajet" value="ponctuel" <?= checked($d['type_trajet'] == 'ponctuel') ?>>
+                Ponctuel</label>
+            <label><input type="radio" name="type_trajet" value="regulier" <?= checked($d['type_trajet'] == 'regulier') ?>>
+                Régulier</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Lieu de départ</legend>
+            <p>
+                Lieu : <select name="depart">
+                    <?php foreach ($lieux as $lieu): ?>
+                        <option value="<?= $lieu['id'] ?>" <?= selected($d['depart'] == $lieu['id']) ?>>
+                            <?= e($lieu['libelle']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                    <option value="nouveau" <?= selected($d['depart'] == "nouveau") ?>>+ Nouveau lieu</option>
+                </select>
+            </p>
+            <div id="nouveau-depart">
+                <p>
+                    Nom du lieu : <input type="text" name="depart_libelle" value="<?= e($d['depart_libelle']) ?>">
+                </p>
+                <p>
+                    Adresse : <input type="text" name="depart_adresse" value="<?= e($d['depart_adresse']) ?>">
+                </p>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Lieu d'arrivée</legend>
+            <p>
+                Lieu : <select name="arrivee">
+                    <?php foreach ($lieux as $lieu): ?>
+                        <option value="<?= $lieu['id'] ?>" <?= selected($d['arrivee'] == $lieu['id']) ?>>
+                            <?= e($lieu['libelle']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                    <option value="nouveau" <?= selected($d['arrivee'] == "nouveau") ?>>+ Nouveau lieu</option>
+                </select>
+
+            </p>
+            <div id="nouveau-arrivee">
+                <p>
+                    Nom du lieu : <input type="text" name="arrivee_libelle" value="<?= e($d['arrivee_libelle']) ?>">
+                </p>
+                <p>
+                    Adresse : <input type="text" name="arrivee_adresse" value="<?= e($d['arrivee_adresse']) ?>">
+                </p>
+            </div>
+        </fieldset>
+
+        <p>
+            Date de départ : <input type="date" name="date" value="<?= e($d['date']) ?>" required>
+            Heure de départ : <input type="time" name="heure" value="<?= e($d['heure']) ?>" required>
+        </p>
+
+        <div id="section-regulier">
+            <p>
+                Date de fin : <input type="date" name="date_fin" value="<?= e($d['date_fin']) ?>">
+            </p>
+            <fieldset>
+                <legend>Jours de la semaine</legend>
+                <?php foreach ($noms_jours as $code => $nom): ?>
+                    <label><input type="checkbox" name="jours[]" value="<?= $code ?>" <?= checked(in_array($code, $d['jours'])) ?>> <?= $nom ?></label>
+                <?php endforeach; ?>
+            </fieldset>
+        </div>
+
+        <fieldset>
+            <legend>Trajet retour ?</legend>
+            <label><input type="radio" name="aller_retour" value="oui" <?= checked($d['aller_retour'] == 'oui') ?>>
+                Oui</label>
+            <label><input type="radio" name="aller_retour" value="non" <?= checked($d['aller_retour'] == 'non') ?>>
+                Non</label>
+        </fieldset>
+        <div id="section-retour">
+            <p>
+                Heure de retour : <input type="time" name="heure_retour" value="<?= e($d['heure_retour']) ?>">
+            </p>
+        </div>
+
+        <p>
+            Nombre de places : <input type="number" name="places" min="1" max="8" value="<?= e($d['places']) ?>"
+                required>
+        </p>
+        <p>
+            Véhicule : <input type="text" name="vehicule" value="<?= e($d['vehicule']) ?>">
+        </p>
+
+        <fieldset>
+            <legend>Préférences</legend>
+            <?php foreach (PREFERENCES as $cle => $libelle): ?>
+                <p>
+                    <?= e($libelle) ?> :
+                    <label><input type="radio" name="<?= $cle ?>" value="1" <?= checked($d[$cle] == 1) ?>> Oui</label>
+                    <label><input type="radio" name="<?= $cle ?>" value="0" <?= checked($d[$cle] == 0) ?>> Non</label>
+
+                </p>
             <?php endforeach; ?>
         </fieldset>
-    </div>
 
-    <fieldset>
-        <legend>Trajet retour ?</legend>
-        <label><input type="radio" name="aller_retour" value="oui"<?= checked($d['aller_retour'] == 'oui') ?>> Oui</label>
-        <label><input type="radio" name="aller_retour" value="non"<?= checked($d['aller_retour'] == 'non') ?>> Non</label>
-    </fieldset>
-    <div id="section-retour">
         <p>
-            Heure de retour : <input type="time" name="heure_retour" value="<?= e($d['heure_retour']) ?>">
+            Message : <textarea name="message"><?= e($d['message']) ?></textarea>
         </p>
-    </div>
 
-    <p>
-        Nombre de places : <input type="number" name="places" min="1" max="8" value="<?= e($d['places']) ?>" required>
-    </p>
-    <p>
-        Véhicule : <input type="text" name="vehicule" value="<?= e($d['vehicule']) ?>">
-    </p>
-
-    <fieldset>
-        <legend>Préférences</legend>
-        <?php foreach (PREFERENCES as $cle => $libelle): ?>
+        <fieldset>
+            <legend>Afficher mes coordonnées</legend>
             <p>
-                <?= e($libelle) ?> :
-                <label><input type="radio" name="<?= $cle ?>" value="1"<?= checked($d[$cle] == 1) ?>> Oui</label>
-                <label><input type="radio" name="<?= $cle ?>" value="0"<?= checked($d[$cle] == 0) ?>> Non</label>
-
+                Téléphone :
+                <label><input type="radio" name="afficher_telephone" value="1" <?= checked($d['afficher_telephone'] == 1) ?>> Oui</label>
+                <label><input type="radio" name="afficher_telephone" value="0" <?= checked($d['afficher_telephone'] == 0) ?>> Non</label>
             </p>
-        <?php endforeach; ?>
-    </fieldset>
+            <p>
+                Email :
+                <label><input type="radio" name="afficher_email" value="1" <?= checked($d['afficher_email'] == 1) ?>>
+                    Oui</label>
+                <label><input type="radio" name="afficher_email" value="0" <?= checked($d['afficher_email'] == 0) ?>>
+                    Non</label>
+            </p>
+        </fieldset>
 
-    <p>
-        Message : <textarea name="message"><?= e($d['message']) ?></textarea>
-    </p>
-
-    <fieldset>
-        <legend>Afficher mes coordonnées</legend>
         <p>
-            Téléphone : 
-            <label><input type="radio" name="afficher_telephone" value="1"<?= checked($d['afficher_telephone'] == 1) ?>> Oui</label>
-            <label><input type="radio" name="afficher_telephone" value="0"<?= checked($d['afficher_telephone'] == 0) ?>> Non</label>
+            <input type="submit" value="Publier">
         </p>
-        <p>
-            Email : 
-            <label><input type="radio" name="afficher_email" value="1"<?= checked($d['afficher_email'] == 1) ?>> Oui</label>
-            <label><input type="radio" name="afficher_email" value="0"<?= checked($d['afficher_email'] == 0) ?>> Non</label>
-        </p>
-    </fieldset>
-
-    <p>
-        <input type="submit" value="Publier">
-    </p>
-</form>
+    </form>
 </div>
 <script src="js/publier.js"></script>
 <?php require 'php/pied.php'; ?>

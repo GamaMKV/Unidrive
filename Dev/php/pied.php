@@ -4,7 +4,7 @@
 
         <div class="carte-footer-ud">
             <div class="carte-haut-footer">
-                    <p class="unidrive">UNIDRIVE</p>
+                <p class="unidrive">UNIDRIVE</p>
                 <span class="rond-footer">
                     <img src="img/icons/Cursor.svg" alt="">
                 </span>
@@ -15,17 +15,19 @@
         <div class="row">
             <div class="col-6">
                 <ul>
-                    <li><a href="">lien A</a></li>
-                    <li><a href="">lien B</a></li>
-                    <li><a href="">lien C</a></li>
+                    <li><a href="publier.php">PUBLIER</a></li>
+                    <li><a href="profil.php">PROFIL</a></li>
+                    <li><a href="index.php">RECHERCHE</a></li>
                 </ul>
             </div>
             <div class="col-6">
-                <img>
-                <img>
+                <img src="img/logo-voiture.svg" alt="amU" style="scale: 1;">
+                <img src="img/icons/amu-blanc.svg" alt="amU" style="scale: 1;">
+                
                 <div>
-                    <a><img src="" alt=""></a>
-                    <a><img src="" alt=""></a>
+                    <a><img src="img/icons/Instagram.svg" alt="amU" style="scale: 1;">
+                    </a>
+                    <a><img src="img/icons/X.svg" alt="amU" style="scale: 1;"></a>
                 </div>
             </div>
 
@@ -33,6 +35,7 @@
 
 
         </div>
+</div>
 </footer>
 
 <script src="bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>

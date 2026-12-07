@@ -63,6 +63,11 @@ require 'php/entete.php';
             Heure de retour : <?= e(substr($a['heure_retour'], 0, 5)) ?>
         </p>
     <?php endif; ?>
+
+    <?php if ($a['duree']): ?>
+    Durée : <?= format_duree($a['duree']) ?>, arrivée vers <?= heure_arrivee($a['heure'], $a['duree']) ?>
+<?php endif; ?>
+
     <p>
         Places restantes : <?= (int)$a['places'] ?>
     </p>
