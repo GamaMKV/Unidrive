@@ -7,11 +7,25 @@ class "contour-carte" -> contour jaune
         class "choix-depart-arrivee" -> Pour mettre les deux choix de lieux côte à côte
             class="choix-lieu"->départ
             class="choix-lieu"->arrivée
+        class="choix-date-heure"
+            class="choix-date"
+            class="choix-heure"
+    class="bouton-en-route"
 
 class="carte-derniers-trajets" -> carte prochain trajets sur figma
 class="carte-annonces" -> carte mes annonces sur figma
 class="carte-publier-trajet" -> carte publier un trajet 
+
 class="carte-profil"
+    class="banniere"
+    class="avatar"
+    class="zone-nom-bio"
+        class="zone-nom"
+        class="biographie"
+    class="zone-preferences"
+
+class="modifier-profil"
+
 class="carte-information"
 class="carte-preferences"
 

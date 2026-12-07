@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Page pour afficher la fiche complète d'une annonce
  * 
@@ -26,14 +27,14 @@ require 'php/entete.php';
     <p>Annonce introuvable.</p>
 <?php else: ?>
     <div class="zone-h1">
-    <h1>Annonce</h1>
-    <a href="index.php" class="bouton-retour">
-    <img src="img/icons/retour.svg" style="width: 25px; height: 25px; padding-bottom: 4px; margin-right: -5px; margin-left: -5px;">    
-    Retour
-    </a>
-</div>
+        <h1>Annonce</h1>
+        <a href="index.php" class="btn-ud btn-ud-bleu btn-ud-retour">
+            <img src="img/icons/retour.svg">
+            <span class="texte-centre">Retour</span>
+        </a>
+    </div>
     <h2>Trajet <?= e($a['depart_libelle']) ?> → <?= e($a['arrivee_libelle']) ?></h2>
-    
+
     <?php
     $lieux = [
         ['libelle' => $a['depart_libelle'],  'lat' => $a['depart_lat'],  'lon' => $a['depart_lon']],
@@ -42,7 +43,7 @@ require 'php/entete.php';
     $lieux_json = e(json_encode($lieux, JSON_UNESCAPED_UNICODE));
     ?>
     <div id="carte" style="height: 400px; width: 600px" data-lieux="<?= $lieux_json ?>"></div>
-    
+
     <p>
         Départ : <?= e($a['date']) ?> à <?= e(substr($a['heure'], 0, 5)) ?>
     </p>
