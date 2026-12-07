@@ -2,7 +2,7 @@
 require_once '../config.php';
 
 function retour_erreur($message) {
-    header('Location: ../inscription.php?erreur=' . urlencode($message));
+    header('Location: ../connexion.php?erreur_inscription=' . urlencode($message) . '#inscription');
     exit;
 }
 
