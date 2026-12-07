@@ -88,12 +88,13 @@ require 'php/entete.php';
     Retour
     </a>
 </div>
+    <div class="carte-critères"></div>
 <?php if ($erreur): ?>
     <p>
         <strong>Erreur :</strong> <?= e($erreur) ?>
     </p>
 <?php else: ?>
-    <div class="carte-critères">
+
     <p>
         Critères : <?= e($nom_depart) ?> → <?= e($nom_arrivee) ?>,
        le <?= e($date) ?><?= $heure !== '' ? ' à partir de ' . e($heure) : '' ?>

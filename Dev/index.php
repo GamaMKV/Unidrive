@@ -139,9 +139,10 @@ require 'php/entete.php';
                 </p>
             </a>
         </div>
-</div>
+
 <hr>
 <?php endforeach; ?>
+</div>
 
 <datalist id="lieux">
     <?php foreach ($lieux as $lieu): ?>
