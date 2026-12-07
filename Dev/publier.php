@@ -149,15 +149,18 @@ if (isset($_SESSION['erreurs'])) {
                 Lieu : <select name="depart">
                     <?php foreach ($lieux as $lieu): ?>
                         <option value="<?= $lieu['id'] ?>" <?= selected($d['depart'] == $lieu['id']) ?>>
-                            <?= e($lieu['libelle']) ?></option>
+                            <?= e($lieu['libelle']) ?>
+                        </option>
                     <?php endforeach; ?>
                     <option value="nouveau" <?= selected($d['depart'] == "nouveau") ?>>+ Nouveau lieu</option>
                 </select>
             </p>
             <div id="nouveau-depart">
                 <p>
-                    Adresse ou commune : <input type="text" name="depart_libelle"
-                        value="<?= e($d['depart_libelle']) ?>">
+                    Nom du lieu : <input type="text" name="depart_libelle" value="<?= e($d['depart_libelle']) ?>">
+                </p>
+                <p>
+                    Adresse : <input type="text" name="depart_adresse" value="<?= e($d['depart_adresse']) ?>">
                 </p>
             </div>
         </fieldset>
@@ -168,7 +171,8 @@ if (isset($_SESSION['erreurs'])) {
                 Lieu : <select name="arrivee">
                     <?php foreach ($lieux as $lieu): ?>
                         <option value="<?= $lieu['id'] ?>" <?= selected($d['arrivee'] == $lieu['id']) ?>>
-                            <?= e($lieu['libelle']) ?></option>
+                            <?= e($lieu['libelle']) ?>
+                        </option>
                     <?php endforeach; ?>
                     <option value="nouveau" <?= selected($d['arrivee'] == "nouveau") ?>>+ Nouveau lieu</option>
                 </select>
@@ -176,11 +180,10 @@ if (isset($_SESSION['erreurs'])) {
             </p>
             <div id="nouveau-arrivee">
                 <p>
-                    Libellé : <input type="text" name="arrivee_libelle" value="<?= e($d['arrivee_libelle']) ?>">
+                    Nom du lieu : <input type="text" name="arrivee_libelle" value="<?= e($d['arrivee_libelle']) ?>">
                 </p>
                 <p>
-                    Latitude : <input type="text" name="arrivee_lat" value="<?= e($d['arrivee_lat']) ?>">
-                    Longitude : <input type="text" name="arrivee_lon" value="<?= e($d['arrivee_lon']) ?>">
+                    Adresse : <input type="text" name="arrivee_adresse" value="<?= e($d['arrivee_adresse']) ?>">
                 </p>
             </div>
         </fieldset>
