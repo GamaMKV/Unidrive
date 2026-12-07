@@ -41,6 +41,7 @@ $d = [
     'arrivee_lon' => '',
     'date' => '',
     'heure' => '',
+    'duree' => '',
     'date_fin' => '',
     'jours' => ['lun', 'mar', 'mer', 'jeu', 'ven'],
     'aller_retour' => 'non',
@@ -71,6 +72,7 @@ if (isset($_GET['modifier'])) {
     $d['arrivee'] = $annonce['arrivee'];
     $d['date'] = $annonce['date'];
     $d['heure'] = substr($annonce['heure'], 0, 5);
+    $d['duree'] = $annonce['duree'] ?? '';
     $d['date_fin'] = $annonce['date_fin'] ?? '';
     $d['jours'] = $annonce['jours_semaine'] ? explode(',', $annonce['jours_semaine']) : [];
     $d['aller_retour'] = $annonce['aller_retour'] ? 'oui' : 'non';

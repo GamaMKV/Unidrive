@@ -95,6 +95,22 @@ function heure_valide($heure) {
     return preg_match('/^([01]\d|2[0-3]):[0-5]\d$/D', $heure) === 1;
 }
 
+// Affiche une durée en minutes de façon lisible : 45 donne "45 min", 95 donne "1 h 35".
+function format_duree($minutes) {
+    if ($minutes < 60) {
+        return $minutes . ' min';
+    }
+    $reste = $minutes % 60;
+    return intdiv($minutes, 60) . ' h' . ($reste ? sprintf(' %02d', $reste) : '');
+}
+
+// Calcule l'heure d'arrivée estimée : 06:45 + 75 minutes donne "08:00".
+function heure_arrivee($heure, $minutes) {
+    [$h, $m] = explode(':', $heure);
+    $total = ((int)$h * 60 + (int)$m + $minutes) % (24 * 60);
+    return sprintf('%02d:%02d', intdiv($total, 60), $total % 60);
+}
+
 // Cherche les coordonnées GPS d'une adresse ou d'une commune avec le service public
 // de géocodage de l'IGN (gratuit, sans clé) : https://data.geopf.fr/geocodage
 // Renvoie [latitude, longitude, commune], ou null si le lieu est introuvable ou le service indisponible.
