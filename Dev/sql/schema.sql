@@ -435,7 +435,7 @@ INSERT INTO `lieux` (`id`, `libelle`, `latitude`, `longitude`) VALUES
 (353, 'Vic-le-Fesq', 43.8694, 4.0819),
 (354, 'Villeneuve-lès-Avignon', 43.9661, 4.7964),
 (355, 'Villevieille', 43.7889, 4.0964),
-(356, 'Vissec', 43.9006, 3.4594);
+(356, 'Vissec', 43.9006, 3.4594),
 (357, 'Aix-en-Provence', 43.5297, 5.4474),
 (358, 'Allauch', 43.3361, 5.4822),
 (359, 'Alleins', 43.7039, 5.1628),

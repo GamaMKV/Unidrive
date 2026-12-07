@@ -18,12 +18,12 @@ $pdo = getPDO();
 $lieux = $pdo->query('SELECT libelle FROM lieux ORDER BY libelle')->fetchAll(PDO::FETCH_COLUMN);
 
 $d = [
-    'depart_id' => $_GET['depart_id'] ?? '', // $_GET['depart_id'] s'il est défini ou '' sinon
-    'depart_libelle' => $_GET['depart_libelle'] ?? '',
-    'arrivee_id' => $_GET['arrivee_id'] ?? '',
-    'arrivee_libelle' => $_GET['arrivee_libelle'] ?? '',
-    'date' => $_GET['date'] ?? date('Y-m-d'),
-    'heure' => $_GET['heure'] ?? '07:00',
+    'depart_id' => champ($_GET, 'depart_id'), // $_GET['depart_id'] s'il est défini ou '' sinon
+    'depart_libelle' => champ($_GET, 'depart_libelle'),
+    'arrivee_id' => champ($_GET, 'arrivee_id'),
+    'arrivee_libelle' => champ($_GET, 'arrivee_libelle'),
+    'date' => champ($_GET, 'date') ?: date('Y-m-d'),
+    'heure' => champ($_GET, 'heure') ?: '07:00',
 ];
 
 // Retrouver une valeur dans $_GET ou une valeur par défaut sinon
@@ -60,7 +60,7 @@ require 'php/entete.php';
                         <label><input type="radio" name="depart_id" value="2" <?= checked($d["depart_id"] == "2") ?>> Gare</label>
                         <label><input type="radio" name="depart_id" value="3" <?= checked($d["depart_id"] == "3") ?>> Centre-ville</label>
                         <label><input type="radio" name="depart_id" value="4" <?= checked($d["depart_id"] == "4") ?>> Resto U</label>
-                        <br>Ou autre lieu : <input type="text" name="depart_libelle" list="lieux" value="<?= $d['depart_libelle'] ?>">
+                        <br>Ou autre lieu : <input type="text" name="depart_libelle" list="lieux" value="<?= e($d['depart_libelle']) ?>">
                     </fieldset>
                 </div>
                 <div class="choix-lieu">
@@ -70,7 +70,7 @@ require 'php/entete.php';
                         <label><input type="radio" name="arrivee_id" value="2" <?= checked($d["arrivee_id"] == "2") ?>> Gare</label>
                         <label><input type="radio" name="arrivee_id" value="3" <?= checked($d["arrivee_id"] == "3") ?>> Centre-ville</label>
                         <label><input type="radio" name="arrivee_id" value="4" <?= checked($d["arrivee_id"] == "4") ?>> Resto U</label>
-                        <br>Ou autre lieu : <input type="text" name="arrivee_libelle" list="lieux" value="<?= $d['arrivee_libelle'] ?>">
+                        <br>Ou autre lieu : <input type="text" name="arrivee_libelle" list="lieux" value="<?= e($d['arrivee_libelle']) ?>">
                     </fieldset>
                 </div>
             </div>
@@ -78,12 +78,12 @@ require 'php/entete.php';
             <div class="choix-date-heure">
                 <div class="choix-date">
                     <p>
-                        Date : <input type="date" name="date" value="<?= $d['date'] ?>" required>
+                        Date : <input type="date" name="date" value="<?= e($d['date']) ?>" required>
                     </p>
                 </div>
                 <div class="choix-heure">
                     <p>
-                        Heure d'arrivée : <input type="time" name="heure" value="<?= $d['heure'] ?>" required>
+                        Heure d'arrivée : <input type="time" name="heure" value="<?= e($d['heure']) ?>" required>
                     </p>
                 </div>
             </div>

@@ -2,50 +2,76 @@
 require_once 'config.php';
 $titre = 'Résultats de recherche';
 $pdo = getPDO();
-$jours = JOURS;
 
-// TODO c'est quoi ?
-function lieu_recherche($pdo, $texte, $id) {
-    $texte = trim($texte);
+// Renvoie les identifiants des lieux correspondant à la recherche (tableau vide si aucun).
+// Le texte saisi est prioritaire sur le bouton radio :
+// - si un lieu porte exactement ce nom, on prend ce lieu et ses points précis
+//   ("Marseille" donne "Marseille" et "Marseille - Metro Noailles")
+// - sinon, on prend les lieux dont le nom commence par ce texte
+// MySQL ne tient pas compte des majuscules ni des accents.
+function lieux_recherche($pdo, $texte, $id) {
     if ($texte !== '') {
-        $st = $pdo->prepare('SELECT id FROM lieux WHERE libelle = :l LIMIT 1');
+        $motif = addcslashes($texte, '%_\\');
+        $st = $pdo->prepare('SELECT id FROM lieux WHERE libelle = :l');
         $st->execute([':l' => $texte]);
-        $r = $st->fetch();
-        return $r ? (int)$r['id'] : null;
+        $exact = $st->fetchAll(PDO::FETCH_COLUMN);
+
+        $st = $pdo->prepare('SELECT id FROM lieux WHERE libelle LIKE :m');
+        $st->execute([':m' => $exact ? $motif . ' - %' : $motif . '%']);
+        return array_merge($exact, $st->fetchAll(PDO::FETCH_COLUMN));
     }
-    return ctype_digit($id) ? (int)$id : null;
+    $st = $pdo->prepare('SELECT id FROM lieux WHERE id = :id');
+    $st->execute([':id' => (int)$id]);
+    return $st->fetchAll(PDO::FETCH_COLUMN);
 }
 
-$depart = lieu_recherche($pdo, $_GET['depart_libelle'] ?? '', $_GET['depart_id'] ?? '');
-$arrivee = lieu_recherche($pdo, $_GET['arrivee_libelle'] ?? '', $_GET['arrivee_id'] ?? '');
+$depart_libelle = champ($_GET, 'depart_libelle');
+$arrivee_libelle = champ($_GET, 'arrivee_libelle');
+$date = champ($_GET, 'date');
+$heure = champ($_GET, 'heure');
+
+$departs = lieux_recherche($pdo, $depart_libelle, champ($_GET, 'depart_id'));
+$arrivees = lieux_recherche($pdo, $arrivee_libelle, champ($_GET, 'arrivee_id'));
 
 $erreur = "";
-if (!$depart || !$arrivee) {
+if (!$departs || !$arrivees) {
     $erreur = "Lieu de départ ou d'arrivée introuvable.";
+} elseif ($departs == $arrivees) {
+    $erreur = "Le départ et l'arrivée doivent être différents.";
+} elseif (!date_valide($date)) {
+    $erreur = "Date invalide.";
+} elseif ($heure !== '' && !heure_valide($heure)) {
+    $erreur = "Heure invalide.";
 }
 
 $resultats = [];
 if (!$erreur) {
+    // Noms à afficher dans le rappel des critères
+    $nom_depart = $depart_libelle !== '' ? $depart_libelle : nom_lieu($pdo, $departs[0]);
+    $nom_arrivee = $arrivee_libelle !== '' ? $arrivee_libelle : nom_lieu($pdo, $arrivees[0]);
+
+    // Les identifiants viennent de la base de données : ce sont des entiers, sans risque d'injection
+    $ids_depart = implode(',', array_map('intval', $departs));
+    $ids_arrivee = implode(',', array_map('intval', $arrivees));
+
     $sql = "SELECT a.*, l1.libelle AS depart_libelle, l2.libelle AS arrivee_libelle,
                    u.prenom, u.formation, u.annee
             FROM annonces a
             JOIN lieux l1 ON l1.id = a.depart
             JOIN lieux l2 ON l2.id = a.arrivee
             JOIN utilisateurs u ON u.id = a.id_conducteur
-            WHERE a.depart = :depart AND a.arrivee = :arrivee AND a.places > 0
+            WHERE a.depart IN ($ids_depart) AND a.arrivee IN ($ids_arrivee) AND a.places > 0
               AND ((a.regulier = 0 AND a.date = :date1)
                    OR (a.regulier = 1 AND :date2 BETWEEN a.date AND a.date_fin
                        AND FIND_IN_SET(:jour, a.jours_semaine) > 0))";
     $params = [
-        ':depart' => $depart,
-        ':arrivee' => $arrivee,
-        ':date1' => $_GET['date'],
-        ':date2' => $_GET['date'],
-        ':jour' => $jours[(int)date('N', strtotime($_GET['date'])) - 1],
+        ':date1' => $date,
+        ':date2' => $date,
+        ':jour' => JOURS[(int)date('N', strtotime($date)) - 1],
     ];
-    if ($_GET['heure'] !== '') {
+    if ($heure !== '') {
         $sql .= ' AND a.heure >= :heure';
-        $params[':heure'] = $_GET['heure'];
+        $params[':heure'] = $heure;
     }
     $sql .= ' ORDER BY a.heure';
     $st = $pdo->prepare($sql);
@@ -69,8 +95,8 @@ require 'php/entete.php';
 <?php else: ?>
     <div class="carte-critères">
     <p>
-        Critères : <?= e(nom_lieu($pdo, $depart)) ?> → <?= e(nom_lieu($pdo, $arrivee)) ?>,
-       le <?= e($_GET['date']) ?><?= $_GET['heure'] !== '' ? ' à partir de ' . e($_GET['heure']) : '' ?>
+        Critères : <?= e($nom_depart) ?> → <?= e($nom_arrivee) ?>,
+       le <?= e($date) ?><?= $heure !== '' ? ' à partir de ' . e($heure) : '' ?>
     </p>
 <?php endif; ?>
 <p>
