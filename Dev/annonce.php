@@ -27,7 +27,7 @@ require 'php/entete.php';
 <?php else: ?>
     <div class="zone-h1">
     <h1>Annonce</h1>
-    <a href="index.php" class="bouton-retour">
+    <a href="index.php" class="btn-ud btn-ud-bleu btn-ud-retour">
     <img src="img/icons/retour.svg" style="width: 25px; height: 25px; padding-bottom: 4px; margin-right: -5px; margin-left: -5px;">    
     Retour
     </a>
