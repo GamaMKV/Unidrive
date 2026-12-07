@@ -23,14 +23,20 @@ $pdo = getPDO();
 $st = $pdo->prepare('SELECT * FROM utilisateurs WHERE id = :id');
 $st->execute([':id' => $u['id']]);
 $profil = $st->fetch();
-$lieux = $pdo->query('SELECT id, libelle FROM lieux ORDER BY id')->fetchAll();
+$lieux = $pdo->query('SELECT id, libelle FROM lieux ORDER BY id > 4, IF(id > 4, libelle, id)')->fetchAll();
 
 // Étape 1 : valeurs par défaut
 $d = [
     'id_annonce' => '',
     'type_trajet' => 'ponctuel',
     'depart' => '',
+    'depart_libelle' => '',
+    'depart_lat' => '',
+    'depart_lon' => '',
     'arrivee' => '',
+    'arrivee_libelle' => '',
+    'arrivee_lat' => '',
+    'arrivee_lon' => '',
     'date' => '',
     'heure' => '',
     'date_fin' => '',
@@ -38,7 +44,7 @@ $d = [
     'aller_retour' => 'non',
     'heure_retour' => '',
     'places' => 1,
-    'vehicule' => $profil['vehicule'],
+    'vehicule' => $profil['vehicule'] ?? '',
     'message' => '',
     'afficher_telephone' => 0,
     'afficher_email' => 1,
@@ -49,10 +55,14 @@ foreach (array_keys(PREFERENCES) as $cle) { // TODO simplify this
 
 // Étape 2 : modification d'une annonce existante
 if (isset($_GET['modifier'])) {
-    // TODO Rien n'empêche de modifier l'annonce d'un autre utilisateur
-    $st = $pdo->prepare('SELECT * FROM annonces WHERE id = :id');
-    $st->execute([':id' => (int)$_GET['modifier']]);
+    // On ne peut modifier que ses propres annonces
+    $st = $pdo->prepare('SELECT * FROM annonces WHERE id = :id AND id_conducteur = :c');
+    $st->execute([':id' => (int)$_GET['modifier'], ':c' => $u['id']]);
     $annonce = $st->fetch();
+    if (!$annonce) {
+        header('Location: mes-annonces.php');
+        exit;
+    }
     $d['id_annonce'] = $annonce['id'];
     $d['type_trajet'] = $annonce['regulier'] ? 'regulier' : 'ponctuel';
     $d['depart'] = $annonce['depart'];
@@ -135,11 +145,11 @@ if (isset($_SESSION['erreurs'])) {
         </p>
         <div id="nouveau-depart">
             <p>
-                Libellé : <input type="text" name="depart_libelle"> <!-- TODO remplir? -->
+                Libellé : <input type="text" name="depart_libelle" value="<?= e($d['depart_libelle']) ?>">
             </p>
             <p>
-                Latitude : <input type="text" name="depart_lat"> <!-- TODO remplir? -->
-                Longitude : <input type="text" name="depart_lon"> <!-- TODO remplir? -->
+                Latitude : <input type="text" name="depart_lat" value="<?= e($d['depart_lat']) ?>">
+                Longitude : <input type="text" name="depart_lon" value="<?= e($d['depart_lon']) ?>">
             </p>
         </div>
     </fieldset>
@@ -157,11 +167,11 @@ if (isset($_SESSION['erreurs'])) {
         </p>
         <div id="nouveau-arrivee">
             <p>
-                Libellé : <input type="text" name="arrivee_libelle"> <!-- TODO remplir? -->
+                Libellé : <input type="text" name="arrivee_libelle" value="<?= e($d['arrivee_libelle']) ?>">
             </p>
             <p>
-                Latitude : <input type="text" name="arrivee_lat"> <!-- TODO remplir? -->
-                Longitude : <input type="text" name="arrivee_lon"> <!-- TODO remplir? -->
+                Latitude : <input type="text" name="arrivee_lat" value="<?= e($d['arrivee_lat']) ?>">
+                Longitude : <input type="text" name="arrivee_lon" value="<?= e($d['arrivee_lon']) ?>">
             </p>
         </div>
     </fieldset>
