@@ -88,7 +88,7 @@ require 'php/entete.php';
     Retour
     </a>
 </div>
-    <div class="carte-critères"></div>
+    <div class="carte-critères">
 <?php if ($erreur): ?>
     <p>
         <strong>Erreur :</strong> <?= e($erreur) ?>
