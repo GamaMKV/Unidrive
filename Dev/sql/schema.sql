@@ -85,7 +85,7 @@ INSERT INTO `lieux` (`id`, `libelle`, `latitude`, `longitude`) VALUES
 (3, 'Centre-ville', 43.6749, 4.6268),
 (4, 'Resto U', 43.6736, 4.6279),
 (5, 'Nîmes - Gare SNCF', 43.832664800083, 4.3659850400683),
-(6, 'Marseille - Metro Noailles', 43.297359979891, 5.3810416424084);
+(6, 'Marseille - Metro Noailles', 43.297359979891, 5.3810416424084),
 (7, 'Aigaliers', 44.0592, 4.3197),
 (8, 'Aigremont', 43.9661, 4.1228),
 (9, 'Aigues-Mortes', 43.5667, 4.1917),
@@ -435,7 +435,7 @@ INSERT INTO `lieux` (`id`, `libelle`, `latitude`, `longitude`) VALUES
 (353, 'Vic-le-Fesq', 43.8694, 4.0819),
 (354, 'Villeneuve-lès-Avignon', 43.9661, 4.7964),
 (355, 'Villevieille', 43.7889, 4.0964),
-(356, 'Vissec', 43.9006, 3.4594);
+(356, 'Vissec', 43.9006, 3.4594),
 (357, 'Aix-en-Provence', 43.5297, 5.4474),
 (358, 'Allauch', 43.3361, 5.4822),
 (359, 'Alleins', 43.7039, 5.1628),

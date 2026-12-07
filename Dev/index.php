@@ -10,7 +10,7 @@
 
 require_once 'config.php';
 // Titre de la page, utilisé dans php/entete.php
-$titre = 'Covoiturage - Accueil';
+$titre = 'UNIDRIVE - Accueil';
 // L'utilisateur connecté, ou null
 $u = utilisateur_connecte();
 // Liste de lieux dans la base de données
@@ -18,12 +18,12 @@ $pdo = getPDO();
 $lieux = $pdo->query('SELECT libelle FROM lieux ORDER BY libelle')->fetchAll(PDO::FETCH_COLUMN);
 
 $d = [
-    'depart_id' => $_GET['depart_id'] ?? '', // $_GET['depart_id'] s'il est défini ou '' sinon
-    'depart_libelle' => $_GET['depart_libelle'] ?? '',
-    'arrivee_id' => $_GET['arrivee_id'] ?? '',
-    'arrivee_libelle' => $_GET['arrivee_libelle'] ?? '',
-    'date' => $_GET['date'] ?? date('Y-m-d'),
-    'heure' => $_GET['heure'] ?? '07:00',
+    'depart_id' => champ($_GET, 'depart_id'), // $_GET['depart_id'] s'il est défini ou '' sinon
+    'depart_libelle' => champ($_GET, 'depart_libelle'),
+    'arrivee_id' => champ($_GET, 'arrivee_id'),
+    'arrivee_libelle' => champ($_GET, 'arrivee_libelle'),
+    'date' => champ($_GET, 'date') ?: date('Y-m-d'),
+    'heure' => champ($_GET, 'heure') ?: '07:00',
 ];
 
 // Retrouver une valeur dans $_GET ou une valeur par défaut sinon
@@ -55,12 +55,13 @@ require 'php/entete.php';
             <div class="choix-depart-arrivee">
                 <div class="choix-lieu">
                     <fieldset>
-                        <legend>Départ</legend>
+                        <legend>Départ</legend>   
                         <label><input type="radio" name="depart_id" value="1" <?= checked($d["depart_id"] == "1") ?>> IUT</label>
                         <label><input type="radio" name="depart_id" value="2" <?= checked($d["depart_id"] == "2") ?>> Gare</label>
                         <label><input type="radio" name="depart_id" value="3" <?= checked($d["depart_id"] == "3") ?>> Centre-ville</label>
                         <label><input type="radio" name="depart_id" value="4" <?= checked($d["depart_id"] == "4") ?>> Resto U</label>
-                        <br>Ou autre lieu : <input type="text" name="depart_libelle" list="lieux" value="<?= $d['depart_libelle'] ?>">
+                        <label for="depart_libelle">Rechercher une ville</label>
+                        <input type="search" id="depart_libelle" name="depart_libelle" list="lieux" value="<?= e($d['depart_libelle']) ?>" placeholder="Ex. Marseille">
                     </fieldset>
                 </div>
                 <div class="choix-lieu">
@@ -70,7 +71,8 @@ require 'php/entete.php';
                         <label><input type="radio" name="arrivee_id" value="2" <?= checked($d["arrivee_id"] == "2") ?>> Gare</label>
                         <label><input type="radio" name="arrivee_id" value="3" <?= checked($d["arrivee_id"] == "3") ?>> Centre-ville</label>
                         <label><input type="radio" name="arrivee_id" value="4" <?= checked($d["arrivee_id"] == "4") ?>> Resto U</label>
-                        <br>Ou autre lieu : <input type="text" name="arrivee_libelle" list="lieux" value="<?= $d['arrivee_libelle'] ?>">
+                        <label for="arrivee_libelle">Rechercher une ville</label>
+                        <input type="search" id="arrivee_libelle" name="arrivee_libelle" list="lieux" value="<?= e($d['arrivee_libelle']) ?>" placeholder="Ex. Arles">
                     </fieldset>
                 </div>
             </div>
@@ -78,12 +80,12 @@ require 'php/entete.php';
             <div class="choix-date-heure">
                 <div class="choix-date">
                     <p>
-                        Date : <input type="date" name="date" value="<?= $d['date'] ?>" required>
+                        Date : <input type="date" name="date" value="<?= e($d['date']) ?>" required>
                     </p>
                 </div>
                 <div class="choix-heure">
                     <p>
-                        Heure d'arrivée : <input type="time" name="heure" value="<?= $d['heure'] ?>" required>
+                        Départ à partir de : <input type="time" name="heure" value="<?= e($d['heure']) ?>" required>
                     </p>
                 </div>
             </div>
@@ -139,13 +141,61 @@ require 'php/entete.php';
                 </p>
             </a>
         </div>
-</div>
+
 <hr>
 <?php endforeach; ?>
+</div>
 
 <datalist id="lieux">
     <?php foreach ($lieux as $lieu): ?>
         <option value="<?= e($lieu) ?>">
         <?php endforeach; ?>
 </datalist>
+<script>
+    const lieuxDisponibles = Array.from(document.querySelectorAll('#lieux option'), option => option.value);
+    const groupesLieu = [
+        { radios: document.querySelectorAll('input[name="depart_id"]'), recherche: document.getElementById('depart_libelle') },
+        { radios: document.querySelectorAll('input[name="arrivee_id"]'), recherche: document.getElementById('arrivee_libelle') }
+    ];
+
+    groupesLieu.forEach(groupe => {
+        const actualiserRecherche = () => {
+            const radioSelectionne = Array.from(groupe.radios).some(radio => radio.checked);
+            groupe.recherche.required = !radioSelectionne;
+            groupe.recherche.setCustomValidity('');
+        };
+
+        groupe.radios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                groupe.recherche.value = '';
+                actualiserRecherche();
+            });
+        });
+
+        groupe.recherche.addEventListener('input', () => {
+            if (groupe.recherche.value !== '') {
+                groupe.radios.forEach(radio => radio.checked = false);
+            }
+            actualiserRecherche();
+        });
+
+        actualiserRecherche();
+    });
+
+    document.querySelector('form[action="resultats.php"]').addEventListener('submit', event => {
+        let lieuxValides = true;
+
+        groupesLieu.forEach(groupe => {
+            const radioSelectionne = Array.from(groupe.radios).some(radio => radio.checked);
+            const valeurValide = radioSelectionne || lieuxDisponibles.includes(groupe.recherche.value.trim());
+            groupe.recherche.setCustomValidity(valeurValide ? '' : 'Choisissez une ville dans la liste.');
+            lieuxValides = lieuxValides && valeurValide;
+        });
+
+        if (!lieuxValides) {
+            event.preventDefault();
+            event.currentTarget.reportValidity();
+        }
+    });
+</script>
 <?php require 'php/pied.php'; ?>
