@@ -97,7 +97,7 @@ function heure_valide($heure) {
 
 // Cherche les coordonnées GPS d'une adresse ou d'une commune avec le service public
 // de géocodage de l'IGN (gratuit, sans clé) : https://data.geopf.fr/geocodage
-// Renvoie [latitude, longitude], ou null si le lieu est introuvable ou le service indisponible.
+// Renvoie [latitude, longitude, commune], ou null si le lieu est introuvable ou le service indisponible.
 function geocoder($adresse) {
     $arles = [43.6766, 4.6278];
     $url = 'https://data.geopf.fr/geocodage/search?' . http_build_query([
@@ -123,7 +123,7 @@ function geocoder($adresse) {
     if (sqrt($dx * $dx + $dy * $dy) > 200) {
         return null;
     }
-    return [$lat, $lon];
+    return [$lat, $lon, $lieu['properties']['city'] ?? ''];
 }
 
 // Résout un lieu choisi dans un select (id, "nouveau") et crée le lieu si besoin.
@@ -131,22 +131,46 @@ function geocoder($adresse) {
 function resoudre_lieu($pdo, $champ, $libelle_champ, &$erreurs) {
     $choix = champ($_POST, $champ);
     if ($choix == 'nouveau') {
-        $libelle = champ($_POST, $champ . '_libelle');
+        $libelle = champ($_POST, $champ . '_libelle'); // nom affiché, ex. : Lidl
+        $adresse = champ($_POST, $champ . '_adresse'); // sert seulement à trouver les coordonnées
         // On accepte la virgule décimale : 43,67 devient 43.67
         $lat = str_replace(',', '.', champ($_POST, $champ . '_lat'));
         $lon = str_replace(',', '.', champ($_POST, $champ . '_lon'));
         if ($libelle == '') {
-            $erreurs[] = "Nouveau lieu ($libelle_champ) : indiquez une adresse ou une commune.";
+            // Pas de nom : l'adresse sert de nom
+            $libelle = $adresse;
+            $adresse = '';
+        }
+        if ($libelle == '') {
+            $erreurs[] = "Nouveau lieu ($libelle_champ) : indiquez un nom ou une adresse.";
             return null;
         }
+        // Nom + adresse : on ajoute la commune devant le nom ("Arles - Lidl"),
+        // pour distinguer les Lidl et pour qu'une recherche "Arles" trouve ce lieu
+        if ($adresse != '') {
+            $coordonnees = geocoder($adresse);
+            if (!$coordonnees) {
+                $erreurs[] = "Nouveau lieu ($libelle_champ) : adresse introuvable. Précisez la rue et la commune (ex. : 12 rue de la République, Arles).";
+                return null;
+            }
+            [$lat, $lon, $commune] = $coordonnees;
+            if ($commune != '' && mb_stripos($libelle, $commune) !== 0) {
+                $libelle = $commune . ' - ' . $libelle;
+            }
+        }
         if (mb_strlen($libelle) > 150) {
-            $erreurs[] = "Nouveau lieu ($libelle_champ) : libellé trop long (150 caractères maximum).";
+            $erreurs[] = "Nouveau lieu ($libelle_champ) : nom trop long (150 caractères maximum).";
             return null;
         }
         // Si un lieu porte déjà ce nom, on le réutilise au lieu de créer un doublon
-        $st = $pdo->prepare('SELECT id FROM lieux WHERE libelle = :l ORDER BY id LIMIT 1');
+        $st = $pdo->prepare('SELECT id, latitude, longitude FROM lieux WHERE libelle = :l ORDER BY id LIMIT 1');
         $st->execute([':l' => $libelle]);
         if ($r = $st->fetch()) {
+            // Même nom mais à un autre endroit (plus de 500 m environ) : ce n'est pas le même lieu
+            if ($adresse != '' && (abs($r['latitude'] - $lat) > 0.005 || abs($r['longitude'] - $lon) > 0.005)) {
+                $erreurs[] = "Nouveau lieu ($libelle_champ) : « $libelle » existe déjà à une autre adresse. Choisissez un nom plus précis.";
+                return null;
+            }
             return (int)$r['id'];
         }
         // Coordonnées non saisies : on les cherche à partir du libellé
