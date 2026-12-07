@@ -112,31 +112,39 @@ require 'php/entete.php';
     <div>
         <a href="annonce.php?id=<?= $r['id'] ?>">
             <p>
-                Départ à <?= e(substr($r['heure'], 0, 5)) ?> : <?= e($r['depart_libelle']) ?> → <?= e($r['arrivee_libelle']) ?>
+                <?= $r['regulier'] ? 'Régulier' : 'Ponctuel' ?>
             </p>
             <p>
-                Places restantes : <?= $r['places'] ?>
+                <?= $r['places'] ?> place<?= $r['places'] > 1 ? 's' : '' ?> sur 3
             </p>
             <p>
-                Trajet régulier : <?= $r['regulier'] ? 'oui' : 'non' ?>
+                <?= e(substr($r['heure'], 0, 5)) ?>
             </p>
-            <?php if ($r['regulier']): ?>
-                <p>
-                    Jours : <?= e(str_replace(',', ', ', $r['jours_semaine'])) ?> (jusqu'au <?= e($r['date_fin']) ?>)
-                </p>
-            <?php else: ?>
-                <p>
-                    Date : <?= e($r['date']) ?>
-                </p>
-            <?php endif; ?>
             <p>
-                Aller-retour : <?= $r['aller_retour'] ? 'oui' : 'non' ?>
+                <?= e($r['depart_libelle']) ?> → <?= e($r['arrivee_libelle']) ?>
+            </p>
+            <p>
+                <?= $r['aller_retour'] ? 'Aller simple' : 'Aller-retour' ?>
             </p>
             <?php if ($r['aller_retour']): ?>
                 <p>
                     Retour : <?= $r['regulier'] ? 'les jours indiqués' : e($r['date']) ?> à <?= e(substr($r['heure_retour'], 0, 5)) ?>
                 </p>
             <?php endif; ?>
+            <div class="carte-profil-resultats">
+                <div class="section-gauche">
+                    <div class="infos">
+                    </div>
+                    <div class="preferences">
+                    </div>
+                </div>
+                <div class="section-droite">
+                    <div class="icone-tel">
+                    </div>
+                    <div class="icone-mail">
+                    </div>
+                </div>
+            </div>
             <p>
                 Conducteur : <?= e($r['prenom']) ?> (<?= e($r['formation']) ?>, année <?= $r['annee'] ?>)
             </p>
