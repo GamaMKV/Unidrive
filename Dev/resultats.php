@@ -124,7 +124,7 @@ require 'php/entete.php';
                 <?= e($r['depart_libelle']) ?> → <?= e($r['arrivee_libelle']) ?>
             </p>
             <p>
-                <?= $r['aller_retour'] ? 'Aller simple' : 'Aller-retour' ?>
+                <?= $r['aller_retour'] ? 'Aller-retour' : 'Aller simple' ?>
             </p>
             <?php if ($r['aller_retour']): ?>
                 <p>

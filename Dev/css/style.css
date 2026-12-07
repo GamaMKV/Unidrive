@@ -116,6 +116,7 @@
   }
 
   .texte-centre {
+    display: inline-block;
     text-box: trim-both cap alphabetic;
   }
 
