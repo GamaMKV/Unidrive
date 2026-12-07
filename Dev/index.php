@@ -99,14 +99,26 @@ require 'php/entete.php';
 <div class="carte-derniers-trajets">
     <h2>Derniers trajets</h2>
     <?php
-    $sql = "SELECT a.*, l1.libelle AS depart_libelle, l2.libelle AS arrivee_libelle, u.prenom, u.formation, u.annee
+    // Les 10 dernières annonces publiées, sans les trajets complets ou déjà passés
+    $sql = "SELECT a.id, a.date, a.heure, a.places, a.regulier, a.jours_semaine, a.date_fin,
+               a.aller_retour, a.heure_retour,
+               l1.libelle AS depart_libelle, l2.libelle AS arrivee_libelle,
+               u.prenom, u.formation, u.annee
         FROM annonces a
-        JOIN lieux l1 ON l1.id = a.depart
-        JOIN lieux l2 ON l2.id = a.arrivee
-        JOIN utilisateurs u ON u.id = a.id_conducteur
+        INNER JOIN lieux l1 ON l1.id = a.depart
+        INNER JOIN lieux l2 ON l2.id = a.arrivee
+        INNER JOIN utilisateurs u ON u.id = a.id_conducteur
+        WHERE a.places > 0
+          AND ((a.regulier = 0 AND TIMESTAMP(a.date, a.heure) >= :maintenant)
+               OR (a.regulier = 1 AND a.date_fin >= :aujourdhui))
         ORDER BY a.id DESC
         LIMIT 10";
-    $resultats = $pdo->query($sql)->fetchAll();
+    $st = $pdo->prepare($sql);
+    $st->execute([':maintenant' => date('Y-m-d H:i:s'), ':aujourdhui' => date('Y-m-d')]);
+    $resultats = $st->fetchAll();
+    if (!$resultats): ?>
+        <p>Aucun trajet à venir pour le moment.</p>
+    <?php endif;
     foreach ($resultats as $r): ?>
         <div>
             <a href="annonce.php?id=<?= $r['id'] ?>">

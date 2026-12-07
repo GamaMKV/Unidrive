@@ -50,28 +50,27 @@ if (!$erreur) {
     $nom_depart = $depart_libelle !== '' ? $depart_libelle : nom_lieu($pdo, $departs[0]);
     $nom_arrivee = $arrivee_libelle !== '' ? $arrivee_libelle : nom_lieu($pdo, $arrivees[0]);
 
-    // Les identifiants viennent de la base de données : ce sont des entiers, sans risque d'injection
-    $ids_depart = implode(',', array_map('intval', $departs));
-    $ids_arrivee = implode(',', array_map('intval', $arrivees));
+    // Un marqueur ? par lieu : 3 lieux donnent "?,?,?"
+    $marqueurs_depart = implode(',', array_fill(0, count($departs), '?'));
+    $marqueurs_arrivee = implode(',', array_fill(0, count($arrivees), '?'));
 
-    $sql = "SELECT a.*, l1.libelle AS depart_libelle, l2.libelle AS arrivee_libelle,
+    $sql = "SELECT a.id, a.date, a.heure, a.places, a.regulier, a.aller_retour, a.heure_retour,
+                   l1.libelle AS depart_libelle, l2.libelle AS arrivee_libelle,
                    u.prenom, u.formation, u.annee
             FROM annonces a
-            JOIN lieux l1 ON l1.id = a.depart
-            JOIN lieux l2 ON l2.id = a.arrivee
-            JOIN utilisateurs u ON u.id = a.id_conducteur
-            WHERE a.depart IN ($ids_depart) AND a.arrivee IN ($ids_arrivee) AND a.places > 0
-              AND ((a.regulier = 0 AND a.date = :date1)
-                   OR (a.regulier = 1 AND :date2 BETWEEN a.date AND a.date_fin
-                       AND FIND_IN_SET(:jour, a.jours_semaine) > 0))";
-    $params = [
-        ':date1' => $date,
-        ':date2' => $date,
-        ':jour' => JOURS[(int)date('N', strtotime($date)) - 1],
-    ];
+            INNER JOIN lieux l1 ON l1.id = a.depart
+            INNER JOIN lieux l2 ON l2.id = a.arrivee
+            INNER JOIN utilisateurs u ON u.id = a.id_conducteur
+            WHERE a.depart IN ($marqueurs_depart) AND a.arrivee IN ($marqueurs_arrivee) AND a.places > 0
+              AND ((a.regulier = 0 AND a.date = ?)
+                   OR (a.regulier = 1 AND ? BETWEEN a.date AND a.date_fin
+                       AND FIND_IN_SET(?, a.jours_semaine) > 0))";
+    // Les valeurs, dans le même ordre que les marqueurs ? de la requête
+    $jour = JOURS[(int)date('N', strtotime($date)) - 1];
+    $params = array_merge($departs, $arrivees, [$date, $date, $jour]);
     if ($heure !== '') {
-        $sql .= ' AND a.heure >= :heure';
-        $params[':heure'] = $heure;
+        $sql .= ' AND a.heure >= ?';
+        $params[] = $heure;
     }
     $sql .= ' ORDER BY a.heure';
     $st = $pdo->prepare($sql);
@@ -115,7 +114,7 @@ require 'php/entete.php';
                 <?= $r['regulier'] ? 'Régulier' : 'Ponctuel' ?>
             </p>
             <p>
-                <?= $r['places'] ?> place<?= $r['places'] > 1 ? 's' : '' ?> sur 3
+                <?= $r['places'] ?> place<?= $r['places'] > 1 ? 's' : '' ?> restante<?= $r['places'] > 1 ? 's' : '' ?>
             </p>
             <p>
                 <?= e(substr($r['heure'], 0, 5)) ?>

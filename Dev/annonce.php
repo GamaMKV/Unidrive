@@ -12,14 +12,20 @@ require_once 'config.php';
 $titre = 'Annonce';
 $pdo = getPDO();
 
-$st = $pdo->prepare('SELECT a.*, l1.libelle AS depart_libelle, l2.libelle AS arrivee_libelle, l1.latitude AS depart_lat, l1.longitude AS depart_lon, l2.latitude AS arrivee_lat, l2.longitude AS arrivee_lon, 
+$st = $pdo->prepare('SELECT a.date, a.heure, a.duree, a.regulier, a.jours_semaine, a.date_fin,
+                            a.aller_retour, a.heure_retour, a.places, a.vehicule, a.message,
+                            a.afficher_email, a.afficher_telephone,
+                            a.pref_animaux, a.pref_musique, a.pref_non_fumeur, a.pref_discussion, a.pref_calme,
+                            l1.libelle AS depart_libelle, l1.latitude AS depart_lat, l1.longitude AS depart_lon,
+                            l2.libelle AS arrivee_libelle, l2.latitude AS arrivee_lat, l2.longitude AS arrivee_lon,
                             u.prenom, u.nom, u.formation, u.annee, u.email, u.telephone, u.avatar, u.bio
                      FROM annonces a
-                     JOIN lieux l1 ON l1.id = a.depart
-                     JOIN lieux l2 ON l2.id = a.arrivee
-                     JOIN utilisateurs u ON u.id = a.id_conducteur
+                     INNER JOIN lieux l1 ON l1.id = a.depart
+                     INNER JOIN lieux l2 ON l2.id = a.arrivee
+                     INNER JOIN utilisateurs u ON u.id = a.id_conducteur
                      WHERE a.id = :id');
-$st->execute([':id' => $_GET['id']]);
+// Sans id dans l'URL, on cherche l'annonce 0, qui n'existe pas : "Annonce introuvable"
+$st->execute([':id' => (int) champ($_GET, 'id')]);
 $a = $st->fetch();
 require 'php/entete.php';
 ?>
