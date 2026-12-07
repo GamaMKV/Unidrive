@@ -25,6 +25,10 @@ $d = [
     'date' => champ($_GET, 'date') ?: date('Y-m-d'),
     'heure' => champ($_GET, 'heure') ?: '07:00',
 ];
+// Par défaut, on va à l'IUT
+if ($d['arrivee_id'] === '' && $d['arrivee_libelle'] === '') {
+    $d['arrivee_libelle'] = 'IUT';
+}
 
 // Retrouver une valeur dans $_GET ou une valeur par défaut sinon
 function get($cle, $defaut = "")
@@ -56,22 +60,12 @@ require 'php/entete.php';
                 <div class="choix-lieu">
                     <fieldset>
                         <legend>Départ</legend>   
-                        <label><input type="radio" name="depart_id" value="1" <?= checked($d["depart_id"] == "1") ?>> IUT</label>
-                        <label><input type="radio" name="depart_id" value="2" <?= checked($d["depart_id"] == "2") ?>> Gare</label>
-                        <label><input type="radio" name="depart_id" value="3" <?= checked($d["depart_id"] == "3") ?>> Centre-ville</label>
-                        <label><input type="radio" name="depart_id" value="4" <?= checked($d["depart_id"] == "4") ?>> Resto U</label>
-                        <label for="depart_libelle">Rechercher une ville</label>
                         <input type="search" id="depart_libelle" name="depart_libelle" list="lieux" value="<?= e($d['depart_libelle']) ?>" placeholder="Ex. Marseille">
                     </fieldset>
                 </div>
                 <div class="choix-lieu">
                     <fieldset>
-                        <legend>Arrivée</legend>
-                        <label><input type="radio" name="arrivee_id" value="1" <?= checked($d["arrivee_id"] == "1") ?>> IUT</label>
-                        <label><input type="radio" name="arrivee_id" value="2" <?= checked($d["arrivee_id"] == "2") ?>> Gare</label>
-                        <label><input type="radio" name="arrivee_id" value="3" <?= checked($d["arrivee_id"] == "3") ?>> Centre-ville</label>
-                        <label><input type="radio" name="arrivee_id" value="4" <?= checked($d["arrivee_id"] == "4") ?>> Resto U</label>
-                        <label for="arrivee_libelle">Rechercher une ville</label>
+                            <legend>Arrivée</legend>
                         <input type="search" id="arrivee_libelle" name="arrivee_libelle" list="lieux" value="<?= e($d['arrivee_libelle']) ?>" placeholder="Ex. Arles">
                     </fieldset>
                 </div>
