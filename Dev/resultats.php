@@ -3,13 +3,8 @@ require_once 'config.php';
 $titre = 'Résultats de recherche';
 $pdo = getPDO();
 
-// Renvoie les identifiants des lieux correspondant à la recherche (tableau vide si aucun).
-// Le texte saisi est prioritaire sur le bouton radio :
-// - si un lieu porte exactement ce nom, on prend ce lieu et ses points précis
-//   ("Marseille" donne "Marseille" et "Marseille - Metro Noailles")
-// - sinon, on prend les lieux dont le nom commence par ce texte
-// MySQL ne tient pas compte des majuscules ni des accents.
-function lieux_recherche($pdo, $texte, $id) {
+function lieux_recherche($pdo, $texte, $id)
+{
     if ($texte !== '') {
         $motif = addcslashes($texte, '%_\\');
         $st = $pdo->prepare('SELECT id FROM lieux WHERE libelle = :l');
@@ -21,7 +16,7 @@ function lieux_recherche($pdo, $texte, $id) {
         return array_merge($exact, $st->fetchAll(PDO::FETCH_COLUMN));
     }
     $st = $pdo->prepare('SELECT id FROM lieux WHERE id = :id');
-    $st->execute([':id' => (int)$id]);
+    $st->execute([':id' => (int) $id]);
     return $st->fetchAll(PDO::FETCH_COLUMN);
 }
 
@@ -66,7 +61,7 @@ if (!$erreur) {
                    OR (a.regulier = 1 AND ? BETWEEN a.date AND a.date_fin
                        AND FIND_IN_SET(?, a.jours_semaine) > 0))";
     // Les valeurs, dans le même ordre que les marqueurs ? de la requête
-    $jour = JOURS[(int)date('N', strtotime($date)) - 1];
+    $jour = JOURS[(int) date('N', strtotime($date)) - 1];
     $params = array_merge($departs, $arrivees, [$date, $date, $jour]);
     if ($heure !== '') {
         $sql .= ' AND a.heure >= ?';
@@ -87,69 +82,70 @@ require 'php/entete.php';
         <span class="texte-centre">Retour</span>
     </a>
 </div>
-    <div class="carte-critères">
-<?php if ($erreur): ?>
-    <p>
-        <strong>Erreur :</strong> <?= e($erreur) ?>
-    </p>
-<?php else: ?>
+<div class="carte-critères">
+    <?php if ($erreur): ?>
+        <p>
+            <strong>Erreur :</strong> <?= e($erreur) ?>
+        </p>
+    <?php else: ?>
 
+        <p>
+            Critères : <?= e($nom_depart) ?> → <?= e($nom_arrivee) ?>,
+            le <?= e($date) ?><?= $heure !== '' ? ' à partir de ' . e($heure) : '' ?>
+        </p>
+    <?php endif; ?>
     <p>
-        Critères : <?= e($nom_depart) ?> → <?= e($nom_arrivee) ?>,
-       le <?= e($date) ?><?= $heure !== '' ? ' à partir de ' . e($heure) : '' ?>
+        <a href="index.php?<?= http_build_query($_GET) ?>">Modifier les critères</a>
     </p>
-<?php endif; ?>
-<p>
-    <a href="index.php?<?= http_build_query($_GET) ?>">Modifier les critères</a>
-</p>
 </div>
 <?php if (empty($erreur) && !$resultats): ?>
     <p>Aucune annonce ne correspond à votre recherche.</p>
 <?php endif; ?>
 <div class="carte-annonces">
-<?php foreach ($resultats as $r): ?>
-    <div>
-        <a href="annonce.php?id=<?= $r['id'] ?>">
-            <p>
-                <?= $r['regulier'] ? 'Régulier' : 'Ponctuel' ?>
-            </p>
-            <p>
-                <?= $r['places'] ?> place<?= $r['places'] > 1 ? 's' : '' ?> restante<?= $r['places'] > 1 ? 's' : '' ?>
-            </p>
-            <p>
-                <?= e(substr($r['heure'], 0, 5)) ?>
-            </p>
-            <p>
-                <?= e($r['depart_libelle']) ?> → <?= e($r['arrivee_libelle']) ?>
-            </p>
-            <p>
-                <?= $r['aller_retour'] ? 'Aller-retour' : 'Aller simple' ?>
-            </p>
-            <?php if ($r['aller_retour']): ?>
+    <?php foreach ($resultats as $r): ?>
+        <div>
+            <a href="annonce.php?id=<?= $r['id'] ?>">
                 <p>
-                    Retour : <?= $r['regulier'] ? 'les jours indiqués' : e($r['date']) ?> à <?= e(substr($r['heure_retour'], 0, 5)) ?>
+                    <?= $r['regulier'] ? 'Régulier' : 'Ponctuel' ?>
                 </p>
-            <?php endif; ?>
-            <div class="carte-profil-resultats">
-                <div class="section-gauche">
-                    <div class="infos">
+                <p>
+                    <?= $r['places'] ?> place<?= $r['places'] > 1 ? 's' : '' ?> restante<?= $r['places'] > 1 ? 's' : '' ?>
+                </p>
+                <p>
+                    <?= e(substr($r['heure'], 0, 5)) ?>
+                </p>
+                <p>
+                    <?= e($r['depart_libelle']) ?> → <?= e($r['arrivee_libelle']) ?>
+                </p>
+                <p>
+                    <?= $r['aller_retour'] ? 'Aller-retour' : 'Aller simple' ?>
+                </p>
+                <?php if ($r['aller_retour']): ?>
+                    <p>
+                        Retour : <?= $r['regulier'] ? 'les jours indiqués' : e($r['date']) ?> à
+                        <?= e(substr($r['heure_retour'], 0, 5)) ?>
+                    </p>
+                <?php endif; ?>
+                <div class="carte-profil-resultats">
+                    <div class="section-gauche">
+                        <div class="infos">
+                        </div>
+                        <div class="preferences">
+                        </div>
                     </div>
-                    <div class="preferences">
+                    <div class="section-droite">
+                        <div class="icone-tel">
+                        </div>
+                        <div class="icone-mail">
+                        </div>
                     </div>
                 </div>
-                <div class="section-droite">
-                    <div class="icone-tel">
-                    </div>
-                    <div class="icone-mail">
-                    </div>
-                </div>
-            </div>
-            <p>
-                Conducteur : <?= e($r['prenom']) ?> (<?= e($r['formation']) ?>, année <?= $r['annee'] ?>)
-            </p>
-        </a>
-    </div>
-    <hr>
-<?php endforeach; ?>
+                <p>
+                    Conducteur : <?= e($r['prenom']) ?> (<?= e($r['formation']) ?>, année <?= $r['annee'] ?>)
+                </p>
+            </a>
+        </div>
+        <hr>
+    <?php endforeach; ?>
 </div>
 <?php require 'php/pied.php'; ?>
