@@ -42,53 +42,66 @@ function get($cle, $defaut = "")
 require 'php/entete.php';
 ?>
 
-<div style="text-align: center; margin-left: 10%; margin-right: 10%; margin-top: 10px; margin-bottom: 10px;">
-    <p class="noir">Bienvenue sur UNIDRIVE !</p>
-    <p><b>Ne fais pas la route seul jusqu’à l’IUT</b><br>
-        UNIDRIVE connecte les étudiants
-        de l’IUT d’Arles pour partager les trajets du quotidien.
-        Propose un covoiturage ou cherche-en un !</p>
-</div>
-
-<form method="get" action="resultats.php">
-    <div class="contour-carte">
-        <div class="carte-trouve-ton-trajet">
-            <h1 style="text-align: center;">Trouve ton trajet</h1>
-            <hr>
-
-            <div class="choix-depart-arrivee">
-                <div class="choix-lieu">
-                    <fieldset>
-                        <legend>Départ</legend>   
-                        <input type="search" id="depart_libelle" name="depart_libelle" list="lieux" value="<?= e($d['depart_libelle']) ?>" placeholder="Ex. Marseille">
-                    </fieldset>
-                </div>
-                <div class="choix-lieu">
-                    <fieldset>
-                            <legend>Arrivée</legend>
-                        <input type="search" id="arrivee_libelle" name="arrivee_libelle" list="lieux" value="<?= e($d['arrivee_libelle']) ?>" placeholder="Ex. Arles">
-                    </fieldset>
-                </div>
-            </div>
-            <hr>
-            <div class="choix-date-heure">
-                <div class="choix-date">
-                    <p>
-                        Date : <input type="date" name="date" value="<?= e($d['date']) ?>" required>
-                    </p>
-                </div>
-                <div class="choix-heure">
-                    <p>
-                        Départ à partir de : <input type="time" name="heure" value="<?= e($d['heure']) ?>" required>
-                    </p>
-                </div>
+<div class="container">
+    <div class="row align-items-center">
+        <div class="col-12 col-lg-6 order-lg-2">
+            <div
+                style="text-align: center; margin-left: 10%; margin-right: 10%; margin-top: 10px; margin-bottom: 10px;">
+                <h2 class="noir">Bienvenue sur UNIDRIVE !</h2>
+                <p><b>Ne fais pas la route seul jusqu’à l’IUT</b><br>
+                    UNIDRIVE connecte les étudiants
+                    de l’IUT d’Arles pour partager les trajets du quotidien.
+                    Propose un covoiturage ou cherche-en un !</p>
             </div>
         </div>
-        <p style="text-align: center; padding-bottom: 5px;">
-            <input class="bouton-en-route" type="submit" value="En route !">
-        </p>
+
+        <div class="col-12 col-lg-6 order-lg-1">
+            <form method="get" action="resultats.php">
+                <div class="contour-carte">
+                    <div class="carte-trouve-ton-trajet">
+                        <h1 style="text-align: center;">Trouve ton trajet</h1>
+                        <hr>
+
+                        <div class="choix-depart-arrivee">
+                            <div class="choix-lieu">
+                                <fieldset>
+                                    <legend>Départ</legend>
+                                    <input type="search" id="depart_libelle" name="depart_libelle" list="lieux"
+                                        value="<?= e($d['depart_libelle']) ?>" placeholder="Ex. Marseille">
+                                </fieldset>
+                            </div>
+                            <div class="choix-lieu">
+                                <fieldset>
+                                    <legend>Arrivée</legend>
+                                    <input type="search" id="arrivee_libelle" name="arrivee_libelle" list="lieux"
+                                        value="<?= e($d['arrivee_libelle']) ?>" placeholder="Ex. Arles">
+                                </fieldset>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="choix-date-heure">
+                            <div class="choix-date">
+                                <p>
+                                    Date : <input type="date" name="date" value="<?= e($d['date']) ?>" required>
+                                </p>
+                            </div>
+                            <div class="choix-heure">
+                                <p>
+                                    Départ à partir de : <input type="time" name="heure" value="<?= e($d['heure']) ?>"
+                                        required>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="text-align: center; padding-bottom: 5px;">
+                        <input class="bouton-en-route" type="submit" value="En route !">
+                    </p>
+                </div>
+            </form>
+        </div>
     </div>
-</form>
+</div>
+
 <hr>
 <div class="carte-derniers-trajets">
     <h2 style="text-align:center;">Derniers trajets</h2>
@@ -115,63 +128,73 @@ require 'php/entete.php';
         <p>Aucun trajet à venir pour le moment.</p>
     <?php endif; ?>
 
-    <?php foreach ($resultats as $r): ?>
-    <div class="carte-annonce">
-        <a href="annonce.php?id=<?= $r['id'] ?>">
-            <div class="regularite-places">
-                <div class="regularite">
-                    <?= $r['regulier'] ? 'Régulier' : 'Ponctuel' ?>
-                </div>
-                <div class="places">
-                    <?= $r['places'] ?> place<?= $r['places'] > 1 ? 's' : '' ?> restante<?= $r['places'] > 1 ? 's' : '' ?>
-                </div>
-            </div>
-            <div class="heure-arrivee">
-                Arrivée à <?= e(substr($r['heure'], 0, 5)) ?>
-            </div>
-            <div class="trajet">
-                <?= e($r['depart_libelle']) ?> → <?= e($r['arrivee_libelle']) ?>
-            </div>
-            <div class="carte-profil-annonce">
-                <div class="section-gauche">
-                    <div class="zone-conducteur">
-                        <div class="avatar-conducteur">
-
-                        </div>
-                        <div class="infos-conducteur">
-                            <div class="nom-conducteur">
-                                <?= e($r['prenom']) ?>
+    <div class="container-fluid">
+        <div class="row">
+            <?php foreach ($resultats as $r): ?>
+                <div class="col-12 col-md-6 col-lg-4 col-xxl-3">
+                    <div class="carte-annonce">
+                        <a href="annonce.php?id=<?= $r['id'] ?>">
+                            <div class="regularite-places">
+                                <div class="regularite">
+                                    <?= $r['regulier'] ? 'Régulier' : 'Ponctuel' ?>
+                                </div>
+                                <div class="places">
+                                    <?= $r['places'] ?> place<?= $r['places'] > 1 ? 's' : '' ?>
+                                    restante<?= $r['places'] > 1 ? 's' : '' ?>
+                                </div>
                             </div>
-                            <div class="annee">
-                                <?= e($r['formation']) ?>, année <?= $r['annee'] ?>
+                            <div class="heure-arrivee">
+                                Arrivée à <?= e(substr($r['heure'], 0, 5)) ?>
                             </div>
-                            <div class="adresse">
-                                Adresse (add php)
+                            <div class="trajet">
+                                <?= e($r['depart_libelle']) ?> → <?= e($r['arrivee_libelle']) ?>
                             </div>
-                        </div>
-                    </div>
-                    <div class="preferences">
-                        <ul>
-                            <?php foreach (PREFERENCES as $cle => $libelle): ?>
-                                <?php if (!empty($r[$cle])): ?>
-                                    <li class="preference-oui"><?= e($libelle) ?></li>
-                                <?php endif; ?>
-                            <?php endforeach; ?>
-                        </ul>
-                    </div>
-                </div>
-                <div class="section-droite">
-                    <div class="icone-tel">
+                            <div class="carte-profil-annonce">
+                                <div class="section-gauche">
+                                    <div class="zone-conducteur">
+                                        <div class="avatar-conducteur">
 
-                    </div>
-                    <div class="icone-email">
+                                        </div>
+                                        <div class="infos-conducteur">
+                                            <div class="nom-conducteur">
+                                                <?= e($r['prenom']) ?>
+                                            </div>
+                                            <div class="annee">
+                                                <?= e($r['formation']) ?>, année <?= $r['annee'] ?>
+                                            </div>
+                                            <div class="adresse">
+                                                Adresse (add php)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="preferences">
+                                        <ul>
+                                            <?php foreach (PREFERENCES as $cle => $libelle): ?>
+                                                <?php if (!empty($r[$cle])): ?>
+                                                    <li class="preference-oui"><?= e($libelle) ?></li>
+                                                <?php endif; ?>
+                                            <?php endforeach; ?>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="section-droite">
+                                    <div class="icone-tel">
 
+                                    </div>
+                                    <div class="icone-email">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
                     </div>
+
                 </div>
-            </div>
-        </a>
+            <?php endforeach; ?>
+        </div>
     </div>
-    <?php endforeach; ?>
+</div>
+
 
 
 <datalist id="lieux">
