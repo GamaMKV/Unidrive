@@ -12,8 +12,26 @@ class "contour-carte" -> contour jaune
             class="choix-heure"
     class="bouton-en-route"
 
-class="carte-derniers-trajets" -> carte prochain trajets sur figma
-class="carte-annonces" -> carte mes annonces sur figma
+class="carte-annonce" -> pour afficher dans résultats ou les derniers trajets dans inde
+    class="infos-trajet"
+        class="regularite-places"
+            class="regularite"
+            class="places"
+        class="heure-arrivee"
+        class="trajet"
+    class="carte-profil-annonce"
+        class="section gauche"
+            class="zone-conducteur"
+                class="avatar-conducteur"
+                class="infos"
+                    class="nom-conducteur"
+                    class="annee"
+                    class="adresse"
+            class="preferences"
+        class="section-droite"
+            class="icone-tel"
+            class=icone-email"
+
 class="carte-publier-trajet" -> carte publier un trajet 
 
 class="carte-profil"

@@ -311,6 +311,142 @@
     padding-top: 5px;
   }
 
+  .carte-annonce  {
+    width: 90%;
+    margin-inline: auto;
+    padding: 5px;
+    border: solid 5px var(--ud-jaune);
+    background-color: var(--ud-blanc);
+    border-radius: var(--rayon-carte);
+  }
+
+  .regularite-places {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    font: 1rem var(--font-H2);
+  }
+
+  .regularite {
+    border-radius: var(--rayon-pillule);
+    padding-top: 8px;
+    padding-bottom: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+    background-color: var(--ud-bleu-clair);
+  }
+
+  .places {
+    border-radius: var(--rayon-pillule);
+    padding-top: 8px;
+    padding-bottom: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+    background-color: var(--ud-vert-clair);
+  }
+
+  .heure-arrivee {
+    margin-top: 5px;
+    font: 1.5rem var(--font-H2);
+  }
+
+  .trajet {
+    margin-top: -5px;
+    margin-bottom: 5px;
+  }
+
+  .carte-profil-annonce {
+    background-color: var(--ud-beige);
+    border-radius: var(--rayon-carte);
+    padding: 5px;
+    display: flex;
+    flex-direction: row;
+  }
+
+  .section-gauche {
+    display: flex;
+    flex-direction: column;
+    width: 85%;
+  }
+
+  .zone-conducteur {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 5px;
+  }
+
+  .avatar-conducteur {
+    border-radius: var(--rayon-carte);
+    width: 80px;
+    height: 80px;
+    background-color: var(--ud-bleu);
+  }
+
+  .infos-conducteur {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 75%;
+    padding-bottom: 5px;
+  }
+
+  .nom-conducteur {
+    font: 1.75rem var(--font-H2);
+    margin-bottom: -5px;
+  }
+
+  .annee {
+    
+  }
+
+  .section-droite {
+    width: 15%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-right:10px;
+    gap:10px;
+  }
+
+  .icone-tel {
+    background-color: var(--ud-blanc);
+    border-radius: 100%;
+    height: 60px;
+    width: 60px;
+  }
+
+  .icone-email {
+    background-color: var(--ud-jaune);
+    border-radius: 100%;
+    height: 60px;
+    width: 60px;
+  }
+
+  .preferences {
+    display: flex;
+    flex-direction: row;
+    margin-top: auto;
+  }
+
+  .preferences ul {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    list-style: none;
+    margin-left: -10%;
+    margin-bottom: 5px;
+  }
+
+  .preferences .preference-oui {
+    border-radius: var(--rayon-pillule);
+    background-color: var(--ud-bleu);
+    text-align: center;
+    padding-top: 6px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
 
   .carte-connexion {
     background-color: var(--ud-beige);
