@@ -41,7 +41,7 @@
     --ud-creme: #FFFBEB;
     --ud-blanc: #FFFFFF;
     --ud-noir: #161616;
-    --ud-gris-clair: #a5a5a5;
+    --ud-gris-clair: #bebebe;
 
     --ud-rouge-clair: #FFC9C9;
     --ud-bleu-clair: #A2D2FF;
@@ -288,7 +288,7 @@
   .choix-lieu {
     display: flex;
     flex-direction: column;
-    width: 50%;
+    width: 45%;
     text-align: center;
   }
 
@@ -301,14 +301,14 @@
   .choix-date {
     display: flex;
     flex-direction: column;
-    width: 70%;
+    width: 60%;
     text-align: center;
   }
 
   .choix-heure {
     display: flex;
     flex-direction: column;
-    width: 30%;
+    width: 35%;
     text-align: center;
   }
 
@@ -609,18 +609,89 @@
 
   /* Mes annonces */
 
-  .bouton-places {
+  .carte-annonce .regularite-places {
+    margin: 5px;
+  }
 
+  .infos-annonce {
+    padding:5px;
+  }
+
+  .jours {
+    background-color: var(--ud-beige);
+    margin-top: -5px;
+    padding-top: 3px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: var(--rayon-carte);
+    width: fit-content;
+  }
+  
+  .bouton-places {
+    text-align: center;
+    margin-top: -5px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .bouton-places button {
+    border-radius: var(--rayon-pillule);
+    background-color: var(--ud-gris-clair);
+    border: 0px solid var(--ud-gris-clair);
+    width:44px;
+    height:44px;
+    padding-bottom: 2px;
+    font: 1.25rem var(--font-H1);
+  }
+
+  .liste-boutons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .liste-boutons button[value="complet"], .liste-boutons button[value="pas_cette_semaine"], .liste-boutons .modifier-annonce {
+    display: flex;
+    background-color: var(--ud-beige);
+    border: 0px solid;
+    border-radius: var(--rayon-pillule);
+    padding: 5px;
+    font: 1rem var(--font-H2);
+    width: 150px;
+    height: 50px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+
+
+  .liste-boutons button[value="supprimer"] {
+    display: flex;
+    background-color: var(--ud-rouge-clair);
+    border: 0px solid;
+    border-radius: var(--rayon-pillule);
+    padding: 5px;
+    font: 1rem var(--font-H2);
+    width: 150px;
+    height: 50px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
   }
 
   .bouton-complet,
   .bouton-suspendre,
   .bouton-supprimer {
 
-  }
-
-  .modifier-annonce{
-    
   }
 
   /* Header à continuer */

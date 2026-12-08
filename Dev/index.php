@@ -87,7 +87,7 @@ require 'php/entete.php';
                             </div>
                             <div class="choix-heure">
                                 <p>
-                                    Départ à partir de : <input type="time" name="heure" value="<?= e($d['heure']) ?>"
+                                    Heure : <input type="time" name="heure" value="<?= e($d['heure']) ?>"
                                         required>
                                 </p>
                             </div>

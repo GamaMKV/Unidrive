@@ -47,6 +47,7 @@ require 'php/entete.php';
                 <?= $a['places'] ?> place<?= $a['places'] > 1 ? 's' : '' ?> restante<?= $a['places'] > 1 ? 's' : '' ?>
             </div>
         </div>
+        <div class="infos-annonce">
         <h2 style="font: 1.75rem var(--font-H2);"><?= e($a['depart_libelle']) ?> → <?= e($a['arrivee_libelle']) ?></h2>
         <?php if (!$a['aller_retour']): ?>
             <p>
@@ -63,39 +64,44 @@ require 'php/entete.php';
         <?php endif; ?>
         <?php if ($a['regulier']): ?>
             <p> <img src="img/icons/Calendar.svg"> Du <?= e($a['date']) ?> au <?= e($a['date_fin']) ?> </p>
-            <p> <?= e(str_replace(',', ', ', $a['jours_semaine'])) ?> </p>
+            <div class="jours"> Tous les : <?= e(str_replace(',', ', ', $a['jours_semaine'])) ?> </div>
         <?php else: ?>
             <p> <img src="img/icons/Calendar.svg"> Le <?= e($a['date']) ?></p>
         <?php endif; ?>
-
-
+        </div>
+        <hr>
         <form method="post" action="php/actions_annonce.php">
             <input type="hidden" name="id" value="<?= $a['id'] ?>">
             <div class="bouton-places">
                 <img src="img/icons/Person.svg">
-                Places restantes : <?= $a['places'] ?>
+                <p style="margin-bottom:5px;">Places restantes : <?= $a['places'] ?> </p>
                 <button type="submit" name="action" value="moins">-</button>
                 <button type="submit" name="action" value="plus">+</button>
             </div>
-            <div class="bouton-complet">
-                <button type="submit" name="action" value="complet">Complet</button>
-            </div>
-            <?php if ($a['regulier']): ?>
-                <div class="bouton-suspendre">
-                    
-                    <button type="submit" name="action" value="pas_cette_semaine"><img src="img/icons/Pause.svg">Suspendre</button>
+            <div class="liste-boutons">
+                <div class="modifier-annonce">
+                    <a href="publier.php?modifier=<?= $a['id'] ?>"> <img src="img/icons/Edit.svg"> Modifier</a>
                 </div>
-            <?php endif; ?>
-            <div class="bouton-supprimer">
-                <button type="submit" name="action" value="supprimer"><img src="img/icons/poubelle.svg">Supprimer</button>
+                <div>
+                    <button type="submit" name="action" value="complet"><img src="img/icons/Done.svg"> Complet</button>
+                </div>
+                <?php if ($a['regulier']): ?>
+                    <div>
+                        <button type="submit" name="action" value="pas_cette_semaine"><img src="img/icons/Pause.svg"> Suspendre</button>
+                    </div>
+                <?php endif; ?>
+                <div>
+                    <button type="submit" name="action" value="supprimer"><img src="img/icons/poubelle.svg"> Supprimer</button>
+                </div>
             </div>
         </form>
-        <div class="modifier-annonce">
-            <a href="publier.php?modifier=<?= $a['id'] ?>"> <img src="img/icons/Edit.svg">Modifier</a>
-            </div>
     <?php endforeach; ?>
 </div>
 
-<button>Publier une annoce</button>
+<div style="text-align: center";>
+    <a class="btn btn-ud btn-ud-bleu" href="<?= $u ? 'publier.php' : 'connexion.php' ?>">
+        <span class="texte-centre">Publier une annonce</span>
+    </a>
+</div>
 
 <?php require 'php/pied.php'; ?>
