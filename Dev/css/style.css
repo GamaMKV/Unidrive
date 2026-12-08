@@ -60,7 +60,7 @@
     --font-texte-gras: "Cocomat Pro Bold";
     --font-texte-noir: "Cocomat Pro Black";
 
-    --unidrive: 3rem var(--font-unidrive);
+    --unidrive: 2.5rem var(--font-unidrive);
     --h1: 1.5rem var(--font-H1);
     --h2: 2.5rem var(--font-H2);
     --texte: 1.25rem var(--font-texte);
