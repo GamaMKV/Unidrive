@@ -71,22 +71,31 @@ require 'php/entete.php';
 
         <form method="post" action="php/actions_annonce.php">
             <input type="hidden" name="id" value="<?= $a['id'] ?>">
-            <p>
+            <div class="bouton-places">
+                <img src="img/icons/Person.svg">
                 Places restantes : <?= $a['places'] ?>
                 <button type="submit" name="action" value="moins">-</button>
                 <button type="submit" name="action" value="plus">+</button>
-            </p>
-            <p>
-                <button type="submit" name="action" value="complet">Marquer complet</button>
-                <?php if ($a['regulier']): ?>
-                    <button type="submit" name="action" value="pas_cette_semaine">Pas cette semaine</button>
-                <?php endif; ?>
-                <button type="submit" name="action" value="supprimer">Supprimer</button>
-            </p>
+            </div>
+            <div class="bouton-complet">
+                <button type="submit" name="action" value="complet">Complet</button>
+            </div>
+            <?php if ($a['regulier']): ?>
+                <div class="bouton-suspendre">
+                    
+                    <button type="submit" name="action" value="pas_cette_semaine"><img src="img/icons/Pause.svg">Suspendre</button>
+                </div>
+            <?php endif; ?>
+            <div class="bouton-supprimer">
+                <button type="submit" name="action" value="supprimer"><img src="img/icons/poubelle.svg">Supprimer</button>
+            </div>
         </form>
-        <p>
-            <a href="publier.php?modifier=<?= $a['id'] ?>">Modifier cette annonce</a>
-        </p>
+        <div class="modifier-annonce">
+            <a href="publier.php?modifier=<?= $a['id'] ?>"> <img src="img/icons/Edit.svg">Modifier</a>
+            </div>
     <?php endforeach; ?>
 </div>
+
+<button>Publier une annoce</button>
+
 <?php require 'php/pied.php'; ?>
