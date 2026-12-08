@@ -60,7 +60,7 @@
     --font-texte-gras: "Cocomat Pro Bold";
     --font-texte-noir: "Cocomat Pro Black";
 
-    --unidrive: 2.5rem var(--font-unidrive);
+    --unidrive: 3rem var(--font-unidrive);
     --h1: 1.5rem var(--font-H1);
     --h2: 2.5rem var(--font-H2);
     --texte: 1.25rem var(--font-texte);
@@ -301,14 +301,14 @@
   .choix-date {
     display: flex;
     flex-direction: column;
-    width: 70%;
+    width: 55%;
     text-align: center;
   }
 
   .choix-heure {
     display: flex;
     flex-direction: column;
-    width: 30%;
+    width: 45%;
     text-align: center;
   }
 
@@ -324,7 +324,7 @@
 
   /* Résultats et cartes annonce index*/
 
-  .carte-annonce  {
+  .carte-annonce {
     width: 90%;
     margin-inline: auto;
     margin-bottom: 10px;
@@ -696,6 +696,31 @@
 
   }
 
+  .liens-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+  }
+
+  .logos-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .logos-footer div {
+    display: flex;
+    gap: 10px;
+  }
+
+  .logos-footer img {
+    max-width: 100%;
+  }
+
   .carte-footer-ud {
     background-color: var(--ud-jaune);
     border-radius: var(--rayon-carte);
@@ -769,6 +794,11 @@
 
     }
 
+    .liens-footer {
+      flex-direction: row;
+      justify-content: center;
+      gap: 10px;
+    }
 
 
   }
