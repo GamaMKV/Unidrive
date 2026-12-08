@@ -301,14 +301,14 @@
   .choix-date {
     display: flex;
     flex-direction: column;
-    width: 55%;
+    width: 60%;
     text-align: center;
   }
 
   .choix-heure {
     display: flex;
     flex-direction: column;
-    width: 45%;
+    width: 40%;
     text-align: center;
   }
 
@@ -671,8 +671,6 @@
     gap: 5px;
   }
 
-
-
   .liste-boutons button[value="supprimer"] {
     display: flex;
     background-color: var(--ud-rouge-clair);
@@ -686,12 +684,6 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-  }
-
-  .bouton-complet,
-  .bouton-suspendre,
-  .bouton-supprimer {
-
   }
 
   /* Header à continuer */
