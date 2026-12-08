@@ -60,10 +60,10 @@ ENT<br>
 </p>
 <hr style="margin-top: 20px;">
 <p style="text-align: center;" class="italique">Vous n'avez pas de compte ? </p>
-<h2 style="text-align: center;">S'inscrire</h2>
-<?php if (!empty($_GET['erreur'])): ?>
+<h2 id="inscription" style="text-align: center;">S'inscrire</h2>
+<?php if (!empty($_GET['erreur_inscription'])): ?>
     <p>
-        <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
+        <strong>Erreur :</strong> <?= e($_GET['erreur_inscription']) ?>
     </p>
 <?php endif; ?>
 <form method="post" action="php/validation_inscription.php">

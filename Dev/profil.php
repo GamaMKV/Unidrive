@@ -9,7 +9,9 @@
 require_once 'config.php';
 $titre = 'Mon profil';
 $u = exiger_connexion();
-$st = getPDO()->prepare('SELECT * FROM utilisateurs WHERE id = :id');
+$st = getPDO()->prepare('SELECT prenom, nom, formation, annee, telephone, bio, vehicule, avatar,
+                              pref_animaux, pref_musique, pref_non_fumeur, pref_discussion, pref_calme
+                       FROM utilisateurs WHERE id = :id');
 $st->execute([':id' => $u['id']]);
 $p = $st->fetch();
 require 'php/entete.php';

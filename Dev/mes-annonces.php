@@ -12,10 +12,12 @@ $titre = 'Mes annonces';
 $u = exiger_connexion();
 $pdo = getPDO();
 
-$st = $pdo->prepare('SELECT a.*, l1.libelle AS depart_libelle, l2.libelle AS arrivee_libelle
+$st = $pdo->prepare('SELECT a.id, a.date, a.heure, a.aller_retour, a.heure_retour, a.regulier,
+                            a.jours_semaine, a.date_fin, a.places,
+                            l1.libelle AS depart_libelle, l2.libelle AS arrivee_libelle
                      FROM annonces a
-                     JOIN lieux l1 ON l1.id = a.depart
-                     JOIN lieux l2 ON l2.id = a.arrivee
+                     INNER JOIN lieux l1 ON l1.id = a.depart
+                     INNER JOIN lieux l2 ON l2.id = a.arrivee
                      WHERE a.id_conducteur = :c
                        AND ((a.regulier = 0 AND a.date >= CURDATE())
                             OR (a.regulier = 1 AND a.date_fin >= CURDATE()))

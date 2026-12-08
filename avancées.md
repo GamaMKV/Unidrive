@@ -18,7 +18,7 @@ Jennifer et Morgane : Inclusion des icones en SVG et du reste des polices
 Gabriel : V1 de la page de connexion quasiment finie, manque seulement l'option de connexion rapide par l'ENT (décorative uniquement). Structure de la carte de recherche quasiment finie, reste plus qu'a modifier et styliser le form en lui-même. Puis styliser la carte avec le fond et les icones.
 
 ## Séance du 4/7 décembre 2026
-Morgane & Jennifer : Mise à jour du doc sql avec toutes les communes nécessaires, création du bouton "connexion rapide" via ENT
-Gabriel : 
-Mathis :
+Morgane & Jennifer : Mise à jour du doc sql avec toutes les communes nécessaires, création du bouton "connexion rapide" via ENT + class bouton retour, css carte trouve ton trajet, photo de profil
+Gabriel : carte profil
+Mathis : php suite
 Page résulat et annonces urgent !!!
