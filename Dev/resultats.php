@@ -50,6 +50,7 @@ if (!$erreur) {
     $marqueurs_arrivee = implode(',', array_fill(0, count($arrivees), '?'));
 
     $sql = "SELECT a.id, a.date, a.heure, a.places, a.regulier, a.aller_retour, a.heure_retour,
+                   a.pref_animaux, a.pref_musique, a.pref_non_fumeur, a.pref_discussion, a.pref_calme,
                    l1.libelle AS depart_libelle, l2.libelle AS arrivee_libelle,
                    u.prenom, u.formation, u.annee
             FROM annonces a
@@ -101,8 +102,8 @@ require 'php/entete.php';
 <?php if (empty($erreur) && !$resultats): ?>
     <p>Aucune annonce ne correspond à votre recherche.</p>
 <?php endif; ?>
-<div class="carte-annonce">
-    <?php foreach ($resultats as $r): ?>
+<?php foreach ($resultats as $r): ?>
+    <div class="carte-annonce">
         <a href="annonce.php?id=<?= $r['id'] ?>">
             <div class="regularite-places">
                 <div class="regularite">
@@ -156,6 +157,6 @@ require 'php/entete.php';
                 </div>
             </div>
         </a>
-    <?php endforeach; ?>
-</div>
+    </div>
+<?php endforeach; ?>
 <?php require 'php/pied.php'; ?>

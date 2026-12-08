@@ -95,6 +95,7 @@ require 'php/entete.php';
     <?php
     // Les 10 dernières annonces publiées, sans les trajets complets ou déjà passés
     $sql = "SELECT a.id, a.date, a.heure, a.places, a.regulier, a.jours_semaine, a.date_fin,
+               a.pref_animaux, a.pref_musique, a.pref_non_fumeur, a.pref_discussion, a.pref_calme,
                a.aller_retour, a.heure_retour,
                l1.libelle AS depart_libelle, l2.libelle AS arrivee_libelle,
                u.prenom, u.formation, u.annee
@@ -112,45 +113,66 @@ require 'php/entete.php';
     $resultats = $st->fetchAll();
     if (!$resultats): ?>
         <p>Aucun trajet à venir pour le moment.</p>
-    <?php endif;
-    foreach ($resultats as $r): ?>
-        <div>
-            <a href="annonce.php?id=<?= $r['id'] ?>">
-                <p>
-                    Départ à <?= e(substr($r['heure'], 0, 5)) ?> : <?= e($r['depart_libelle']) ?> → <?= e($r['arrivee_libelle']) ?>
-                </p>
-                <p>
-                    Places restantes : <?= $r['places'] ?>
-                </p>
-                <p>
-                    Trajet régulier : <?= $r['regulier'] ? 'oui' : 'non' ?>
-                </p>
-                <?php if ($r['regulier']): ?>
-                    <p>
-                        Jours : <?= e(str_replace(',', ', ', $r['jours_semaine'])) ?> (jusqu'au <?= e($r['date_fin']) ?>)
-                    </p>
-                <?php else: ?>
-                    <p>
-                        Date : <?= e($r['date']) ?>
-                    </p>
-                <?php endif; ?>
-                <p>
-                    Aller-retour : <?= $r['aller_retour'] ? 'oui' : 'non' ?>
-                </p>
-                <?php if ($r['aller_retour']): ?>
-                    <p>
-                        Retour : <?= $r['regulier'] ? 'les jours indiqués' : e($r['date']) ?> à <?= e(substr($r['heure_retour'], 0, 5)) ?>
-                    </p>
-                <?php endif; ?>
-                <p>
-                    Conducteur : <?= e($r['prenom']) ?> (<?= e($r['formation']) ?>, année <?= $r['annee'] ?>)
-                </p>
-            </a>
-        </div>
+    <?php endif; ?>
 
-<hr>
-<?php endforeach; ?>
-</div>
+    <?php foreach ($resultats as $r): ?>
+    <div class="carte-annonce">
+        <a href="annonce.php?id=<?= $r['id'] ?>">
+            <div class="regularite-places">
+                <div class="regularite">
+                    <?= $r['regulier'] ? 'Régulier' : 'Ponctuel' ?>
+                </div>
+                <div class="places">
+                    <?= $r['places'] ?> place<?= $r['places'] > 1 ? 's' : '' ?> sur 3
+                </div>
+            </div>
+            <div class="heure-arrivee">
+                Arrivée à <?= e(substr($r['heure'], 0, 5)) ?>
+            </div>
+            <div class="trajet">
+                <?= e($r['depart_libelle']) ?> → <?= e($r['arrivee_libelle']) ?>
+            </div>
+            <div class="carte-profil-annonce">
+                <div class="section-gauche">
+                    <div class="zone-conducteur">
+                        <div class="avatar-conducteur">
+
+                        </div>
+                        <div class="infos-conducteur">
+                            <div class="nom-conducteur">
+                                <?= e($r['prenom']) ?>
+                            </div>
+                            <div class="annee">
+                                <?= e($r['formation']) ?>, année <?= $r['annee'] ?>
+                            </div>
+                            <div class="adresse">
+                                Adresse (add php)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="preferences">
+                        <ul>
+                            <?php foreach (PREFERENCES as $cle => $libelle): ?>
+                                <?php if (!empty($r[$cle])): ?>
+                                    <li class="preference-oui"><?= e($libelle) ?></li>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                </div>
+                <div class="section-droite">
+                    <div class="icone-tel">
+
+                    </div>
+                    <div class="icone-email">
+
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <?php endforeach; ?>
+
 
 <datalist id="lieux">
     <?php foreach ($lieux as $lieu): ?>

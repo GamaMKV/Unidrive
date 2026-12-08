@@ -315,6 +315,7 @@
   .carte-annonce  {
     width: 90%;
     margin-inline: auto;
+    margin-bottom:10px;
     padding: 5px;
     border: solid 5px var(--ud-jaune);
     background-color: var(--ud-blanc);
@@ -433,9 +434,12 @@
   .preferences ul {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    box-sizing: border-box;
     gap: 10px;
     list-style: none;
-    margin-left: -10%;
+    padding: 0;
     margin-bottom: 5px;
   }
 
