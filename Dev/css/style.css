@@ -234,6 +234,8 @@
     height: 40px;
   }
 
+  /*index*/
+
   .contour-carte {
     border-top-left-radius: var(--rayon-carte);
     border-top-right-radius: var(--rayon-carte);
@@ -311,6 +313,8 @@
     border-radius: var(--rayon-carte);
     padding-top: 5px;
   }
+
+  /* Résultats et cartes annonce index*/
 
   .carte-annonce  {
     width: 90%;
@@ -454,6 +458,8 @@
     padding-right: 10px;
   }
 
+  /* Connexion */
+
   .carte-connexion {
     background-color: var(--ud-beige);
     border-radius: var(--rayon-pillule);
@@ -521,6 +527,8 @@
     font: var(--texte-noir);
     margin-top: -10px;
   }
+
+  /* Profil */
 
   .carte-profil {
     border: 10px solid var(--ud-jaune);
@@ -593,6 +601,9 @@
     padding: 5px;
     border-radius:5px;
   }
+
+  /* Mes annonces */
+
 
   /* Header à continuer */
 
