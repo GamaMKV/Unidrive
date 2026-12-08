@@ -62,11 +62,11 @@
 
     --unidrive: 2.5rem var(--font-unidrive);
     --h1: 1.5rem var(--font-H1);
-    --h2: 2rem var(--font-H2);
-    --texte: 1rem var(--font-texte);
-    --texte-italique: 1rem var(--font-texte-italique);
-    --texte-gras: 1rem var(--font-texte-gras);
-    --texte-noir: 1rem var(--font-texte-noir);
+    --h2: 2.5rem var(--font-H2);
+    --texte: 1.25rem var(--font-texte);
+    --texte-italique: 1.25rem var(--font-texte-italique);
+    --texte-gras: 1.5rem var(--font-texte-gras);
+    --texte-noir: 1.75rem var(--font-texte-noir);
 
 
 
@@ -142,9 +142,11 @@
     text-decoration: none;
     color: inherit;
   }
+
   ul {
-  list-style-type: none;
+    list-style-type: none;
   }
+
   /* Composants */
 
   hr {
@@ -250,7 +252,8 @@
     box-shadow: 4px 8px 10px rgba(0, 0, 0, 0.25);
     transition: transform 0.2s ease;
   }
-   .contour-carte:hover {
+
+  .contour-carte:hover {
     transform: scale(1.05);
   }
 
@@ -269,7 +272,12 @@
     margin-inline: auto;
     margin: 5px;
   }
- 
+
+  .carte-trouve-ton-trajet input {
+    width: 100%;
+    border-radius: var(--rayon-pillule);
+  }
+
 
   .choix-depart-arrivee {
     display: flex;
@@ -319,7 +327,7 @@
   .carte-annonce  {
     width: 90%;
     margin-inline: auto;
-    margin-bottom:10px;
+    margin-bottom: 10px;
     padding: 5px;
     border: solid 5px var(--ud-jaune);
     background-color: var(--ud-blanc);
@@ -332,6 +340,7 @@
     flex-direction: row;
     justify-content: space-between;
     font: 1rem var(--font-H2);
+    text-box: trim-both cap alphabetic;
   }
 
   .regularite {
@@ -403,17 +412,13 @@
     margin-bottom: -5px;
   }
 
-  .annee {
-    
-  }
-
   .section-droite {
     width: 15%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-right:10px;
-    gap:10px;
+    padding-right: 10px;
+    gap: 10px;
   }
 
   .icone-tel {
@@ -558,7 +563,7 @@
   }
 
   .zone-nom-bio {
-    margin-left: 5%; 
+    margin-left: 5%;
     margin-right: 5%;
     display: flex;
   }
@@ -593,13 +598,13 @@
   .preference-oui {
     background-color: var(--ud-vert-clair);
     padding: 5px;
-    border-radius:5px;
+    border-radius: 5px;
   }
 
   .preference-non {
     background-color: var(--ud-rouge-clair);
     padding: 5px;
-    border-radius:5px;
+    border-radius: 5px;
   }
 
   /* Mes annonces */
@@ -742,12 +747,30 @@
   }
 
 
+  /* Header Version PC */
+
+  .logo-ud-pc {
+    width: 200px;
+    margin-left: 15px;
+  }
+
 
   /* Breakpoints pour ordi */
 
   @media (min-width: 992px) {
     :root {
       --hauteur-header: 80px;
+
+      --unidrive: 4rem var(--font-unidrive);
+      --h1: 2rem var(--font-H1);
+      --h2: 2rem var(--font-H2);
+      --texte: 1.25rem var(--font-texte);
+      --texte-italique: 1.5rem var(--font-texte-italique);
+      --texte-gras: 1.25rem var(--font-texte-gras);
+      --texte-noir: 1.75rem var(--font-texte-noir);
+
+
+
       /* a faire */
     }
 
@@ -758,5 +781,7 @@
       padding: 0;
 
     }
+
+
 
   }

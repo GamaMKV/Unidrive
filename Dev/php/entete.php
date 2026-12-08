@@ -12,16 +12,18 @@ $utilisateur = utilisateur_connecte();
   <link rel="stylesheet" href="css/style.css?v=<?= filemtime(__DIR__ . '/../css/style.css') ?>">
 </head>
 
-<body>
+<body class="d-flex flex-column min-vh-100">
   <header>
     <nav class="navbar navbar-expand-lg header-ud">
 
       <div class="container-fluid">
         <!-- Logo -->
         <a class="navbar-brand" href="index.php">
-          <img src="img/Unidrive-Favicon-Noir.svg" alt="Accueil Unidrive" class="logo-ud-header">
+          <img src="img/Unidrive-Favicon-Noir.svg" alt="Accueil Unidrive" class="logo-ud-header d-lg-none">
+          <img src="img/Logo-betn.png" alt="Accueil Unidrive" class="logo-ud-pc d-none d-lg-block">
         </a>
-        <span class="unidrive">UNIDRIVE</span>
+
+        <a class="unidrive" href="index.php">UNIDRIVE</a>
 
         <!-- Brger -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
@@ -38,21 +40,21 @@ $utilisateur = utilisateur_connecte();
           </div>
 
           <div class="contenu-header">
-          <ul class="navbar-nav">
-            <?php if ($utilisateur): ?>
-              <li class="nav-item"><a class="nav-link" href="profil.php">Mon profil</a></li>
-              <li class="nav-item"><a class="nav-link" href="mes-annonces.php">Mes annonces</a></li>
-              <li class="nav-item"><a class="nav-link" href="php/deconnexion.php">Déconnexion</a></li>
-            <?php else: ?>
-              <li class="nav-item"><a class="nav-link" href="connexion.php">Se connecter</a></li>
-            <?php endif; ?>
-            
-            <li class="nav-item">
-              <a class="btn btn-ud btn-ud-bleu" href="<?= $utilisateur ? 'publier.php' : 'connexion.php' ?>">
-              <span class="texte-centre">Publier un trajet</span>
-              </a>
-            </li>
-          </ul>
+            <ul class="navbar-nav">
+              <?php if ($utilisateur): ?>
+                <li class="nav-item"><a class="nav-link" href="profil.php">Mon profil</a></li>
+                <li class="nav-item"><a class="nav-link" href="mes-annonces.php">Mes annonces</a></li>
+                <li class="nav-item"><a class="nav-link" href="php/deconnexion.php">Déconnexion</a></li>
+              <?php else: ?>
+                <li class="nav-item"><a class="nav-link" href="connexion.php">Se connecter</a></li>
+              <?php endif; ?>
+
+              <li class="nav-item">
+                <a class="btn btn-ud btn-ud-bleu" href="<?= $utilisateur ? 'publier.php' : 'connexion.php' ?>">
+                  <span class="texte-centre">Publier un trajet</span>
+                </a>
+              </li>
+            </ul>
           </div>
 
 
@@ -65,3 +67,4 @@ $utilisateur = utilisateur_connecte();
       </div>
     </nav>
   </header>
+  <main class="flex-grow-1">
