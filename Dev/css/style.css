@@ -320,6 +320,7 @@
     border: solid 5px var(--ud-jaune);
     background-color: var(--ud-blanc);
     border-radius: var(--rayon-carte);
+    max-width: 400px;
   }
 
   .regularite-places {

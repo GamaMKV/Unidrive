@@ -110,7 +110,7 @@ require 'php/entete.php';
                     <?= $r['regulier'] ? 'Régulier' : 'Ponctuel' ?>
                 </div>
                 <div class="places">
-                    <?= $r['places'] ?> place<?= $r['places'] > 1 ? 's' : '' ?> sur 3
+                    <?= $r['places'] ?> place<?= $r['places'] > 1 ? 's' : '' ?> restante<?= $r['places'] > 1 ? 's' : '' ?>
                 </div>
             </div>
             <div class="heure-arrivee">

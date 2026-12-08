@@ -89,9 +89,9 @@ require 'php/entete.php';
         </p>
     </div>
 </form>
-
+<hr>
 <div class="carte-derniers-trajets">
-    <h2>Derniers trajets</h2>
+    <h2 style="text-align:center;">Derniers trajets</h2>
     <?php
     // Les 10 dernières annonces publiées, sans les trajets complets ou déjà passés
     $sql = "SELECT a.id, a.date, a.heure, a.places, a.regulier, a.jours_semaine, a.date_fin,
@@ -123,7 +123,7 @@ require 'php/entete.php';
                     <?= $r['regulier'] ? 'Régulier' : 'Ponctuel' ?>
                 </div>
                 <div class="places">
-                    <?= $r['places'] ?> place<?= $r['places'] > 1 ? 's' : '' ?> sur 3
+                    <?= $r['places'] ?> place<?= $r['places'] > 1 ? 's' : '' ?> restante<?= $r['places'] > 1 ? 's' : '' ?>
                 </div>
             </div>
             <div class="heure-arrivee">

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Page d'affichage des annonces d'un utilisateur connecté.
  * 
@@ -29,32 +30,44 @@ require 'php/entete.php';
 <div class="zone-h1">
     <h1>Mes annonces</h1>
     <a href="index.php" class="btn-ud btn-ud-bleu btn-ud-retour">
-        <img src="img/icons/retour.svg">    
+        <img src="img/icons/retour.svg">
         <span class="texte-centre">Retour</span>
     </a>
 </div>
 <?php if (!$annonces): ?>
     <p>Aucune annonce en cours.</p>
 <?php endif; ?>
-<div class="carte-annonces">
-<?php foreach ($annonces as $a): ?>
-    <div>
-        <p>
-            <strong><?= e($a['depart_libelle']) ?> → <?= e($a['arrivee_libelle']) ?></strong>
-        </p>
-        <p>
-            Départ : <?= e($a['date']) ?> à <?= e(substr($a['heure'], 0, 5)) ?>
-        </p>
+<div class="carte-annonce">
+    <?php foreach ($annonces as $a): ?>
+        <div class="regularite-places">
+            <div class="regularite">
+                <?= $a['regulier'] ? 'Régulier' : 'Ponctuel' ?>
+            </div>
+            <div class="places">
+                <?= $a['places'] ?> place<?= $a['places'] > 1 ? 's' : '' ?> restante<?= $a['places'] > 1 ? 's' : '' ?>
+            </div>
+        </div>
+        <h2 style="font: 1.75rem var(--font-H2);"><?= e($a['depart_libelle']) ?> → <?= e($a['arrivee_libelle']) ?></h2>
+        <?php if (!$a['aller_retour']): ?>
+            <p>
+                <img src="img/icons/horloge.svg">
+                Arrivée : <?= e(substr($a['heure'], 0, 5)) ?>
+            </p>
+        <?php endif; ?>
         <?php if ($a['aller_retour']): ?>
             <p>
-                Retour à <?= e(substr($a['heure_retour'], 0, 5)) ?>
+                <img src="img/icons/horloge.svg">
+                Aller : <?= e(substr($a['heure'], 0, 5)) ?>
+                | Retour : <?= e(substr($a['heure_retour'], 0, 5)) ?>
             </p>
         <?php endif; ?>
         <?php if ($a['regulier']): ?>
-            <p>
-                Trajet régulier (<?= e(str_replace(',', ', ', $a['jours_semaine'])) ?>) jusqu'au <?= e($a['date_fin']) ?>
-            </p>
+            <p> <img src="img/icons/Calendar.svg"> Du <?= e($a['date']) ?> au <?= e($a['date_fin']) ?> </p>
+            <p> <?= e(str_replace(',', ', ', $a['jours_semaine'])) ?> </p>
+        <?php else: ?>
+            <p> <img src="img/icons/Calendar.svg"> Le <?= e($a['date']) ?></p>
         <?php endif; ?>
+
 
         <form method="post" action="php/actions_annonce.php">
             <input type="hidden" name="id" value="<?= $a['id'] ?>">
@@ -74,9 +87,6 @@ require 'php/entete.php';
         <p>
             <a href="publier.php?modifier=<?= $a['id'] ?>">Modifier cette annonce</a>
         </p>
-    </div>
-
-    <hr>
-<?php endforeach; ?>
+    <?php endforeach; ?>
 </div>
 <?php require 'php/pied.php'; ?>

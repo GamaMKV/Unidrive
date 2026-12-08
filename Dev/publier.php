@@ -60,7 +60,7 @@ foreach (array_keys(PREFERENCES) as $cle) { // TODO simplify this
 // Étape 2 : modification d'une annonce existante
 if (isset($_GET['modifier'])) {
     // On ne peut modifier que ses propres annonces
-    $st = $pdo->prepare('SELECT id, regulier, depart, arrivee, date, heure, duree, date_fin, jours_semaine,
+    $st = $pdo->prepare('SELECT id, regulier, depart, arrivee, date, heure, date_fin, jours_semaine,
                                 aller_retour, heure_retour, places, vehicule, message,
                                 afficher_telephone, afficher_email,
                                 pref_animaux, pref_musique, pref_non_fumeur, pref_discussion, pref_calme
