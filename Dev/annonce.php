@@ -81,41 +81,42 @@ require 'php/entete.php';
     <p>
         Message : <?= e($a['message'] ?: '-') ?>
     </p>
-
-    <div class="carte-profil-annonce">
-        <div class="section-gauche">
-            <div class="zone-conducteur">
-                <div class="avatar-conducteur">
-
+    <div style="display:flex; justify-content: center; margin:0% 5%;">
+        <div class="carte-profil-annonce">
+            <div class="section-gauche">
+                <div class="zone-conducteur">
+                    <div class="avatar-conducteur">
+                        <img src="img/pdp/<?= e($a['avatar']) ?>">
+                    </div>
+                    <div class="infos-conducteur">
+                        <div class="nom-conducteur">
+                            <?= e($a['prenom']) ?>
+                        </div>
+                        <div class="annee">
+                            <?= e($a['formation']) ?>, année <?= $a['annee'] ?>
+                        </div>
+                        <div class="adresse">
+                            Adresse (add php)
+                        </div>
+                    </div>
                 </div>
-                <div class="infos-conducteur">
-                    <div class="nom-conducteur">
-                        <?= e($a['prenom']) ?>
-                    </div>
-                    <div class="annee">
-                        <?= e($a['formation']) ?>, année <?= $a['annee'] ?>
-                    </div>
-                    <div class="adresse">
-                        Adresse (add php)
-                    </div>
+                <div class="preferences">
+                    <ul>
+                        <?php foreach (PREFERENCES as $cle => $libelle): ?>
+                            <?php if (!empty($a[$cle])): ?>
+                                <li class="preference-oui"><?= e($libelle) ?></li>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    </ul>
                 </div>
             </div>
-            <div class="preferences">
-                <ul>
-                    <?php foreach (PREFERENCES as $cle => $libelle): ?>
-                        <?php if (!empty($a[$cle])): ?>
-                            <li class="preference-oui"><?= e($libelle) ?></li>
-                        <?php endif; ?>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-        </div>
-        <div class="section-droite">
-            <div class="icone-tel">
-                <img src="img/icons/telephone.svg">
-            </div>
-            <div class="icone-email">
-                <img src="img/icons/arobase.png">
+            <div class="section-droite">
+                <div class="icone-tel">
+                    <img src="img/icons/telephone.svg">
+                </div>
+                <div class="icone-email">
+                    <img src="img/icons/arobase.png">
+                </div>
             </div>
         </div>
     </div>
