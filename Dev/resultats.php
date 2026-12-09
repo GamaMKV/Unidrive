@@ -113,6 +113,9 @@ require 'php/entete.php';
                     <?= $r['places'] ?> place<?= $r['places'] > 1 ? 's' : '' ?> restante<?= $r['places'] > 1 ? 's' : '' ?>
                 </div>
             </div>
+            <div class="jour">
+                <?= e($r['date']) ?>
+            </div>
             <div class="heure-arrivee">
                 Arrivée à <?= e(substr($r['heure'], 0, 5)) ?>
             </div>
@@ -149,10 +152,10 @@ require 'php/entete.php';
                 </div>
                 <div class="section-droite">
                     <div class="icone-tel">
-
+                        <img src="img/icons/telephone.svg">
                     </div>
                     <div class="icone-email">
-
+                        <img src="img/icons/arobase.png">
                     </div>
                 </div>
             </div>

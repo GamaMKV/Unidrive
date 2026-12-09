@@ -12,7 +12,7 @@ require_once 'config.php';
 $titre = 'Annonce';
 $pdo = getPDO();
 
-$st = $pdo->prepare('SELECT a.date, a.heure, a.duree, a.regulier, a.jours_semaine, a.date_fin,
+$st = $pdo->prepare('SELECT a.date, a.heure, a.regulier, a.jours_semaine, a.date_fin,
                             a.aller_retour, a.heure_retour, a.places, a.vehicule, a.message,
                             a.afficher_email, a.afficher_telephone,
                             a.pref_animaux, a.pref_musique, a.pref_non_fumeur, a.pref_discussion, a.pref_calme,
@@ -39,24 +39,26 @@ require 'php/entete.php';
             <span class="texte-centre">Retour</span>
         </a>
     </div>
-    <h2>Trajet <?= e($a['depart_libelle']) ?> → <?= e($a['arrivee_libelle']) ?></h2>
-
-    <?php
-    $lieux = [
-        ['libelle' => $a['depart_libelle'],  'lat' => $a['depart_lat'],  'lon' => $a['depart_lon']],
-        ['libelle' => $a['arrivee_libelle'], 'lat' => $a['arrivee_lat'], 'lon' => $a['arrivee_lon']],
-    ];
-    $lieux_json = e(json_encode($lieux, JSON_UNESCAPED_UNICODE));
-    ?>
-    <div id="carte" style="height: 400px; width: 600px" data-lieux="<?= $lieux_json ?>"></div>
-
-    <p>
-        Départ : <?= e($a['date']) ?> à <?= e(substr($a['heure'], 0, 5)) ?>
-    </p>
-    <p>
-        Trajet régulier : <?= $a['regulier'] ? 'oui' : 'non' ?>
-    </p>
-    <?php if ($a['regulier']): ?>
+    <div class="carte-trajet-annonce">
+        <div class="trajet-annonce"><?= e($a['depart_libelle']) ?> → <?= e($a['arrivee_libelle']) ?></div>
+        <div class="date-regularite">
+            <div class="date-annonce">
+                Arrivée : le <?= e($a['date']) ?> à <?= e(substr($a['heure'], 0, 5)) ?>
+            </div>
+            <div class="regularite">
+                <?= $a['regulier'] ? 'Régulier' : 'Ponctuel' ?>
+            </div>
+        </div>
+        <?php
+        $lieux = [
+            ['libelle' => $a['depart_libelle'],  'lat' => $a['depart_lat'],  'lon' => $a['depart_lon']],
+            ['libelle' => $a['arrivee_libelle'], 'lat' => $a['arrivee_lat'], 'lon' => $a['arrivee_lon']],
+        ];
+        $lieux_json = e(json_encode($lieux, JSON_UNESCAPED_UNICODE));
+        ?>
+        <div id="carte" style="height: 300px; width: 100%; max-width:500px; margin-inline: auto; border-radius:var(--rayon-carte); margin-bottom: 10px;" data-lieux="<?= $lieux_json ?>"></div>
+        </div>
+        <?php if ($a['regulier']): ?>
         <p>
             Jours : <?= e(str_replace(',', ', ', $a['jours_semaine'])) ?> (jusqu'au <?= e($a['date_fin']) ?>)
         </p>
@@ -70,10 +72,6 @@ require 'php/entete.php';
         </p>
     <?php endif; ?>
 
-    <?php if ($a['duree']): ?>
-    Durée : <?= format_duree($a['duree']) ?>, arrivée vers <?= heure_arrivee($a['heure'], $a['duree']) ?>
-<?php endif; ?>
-
     <p>
         Places restantes : <?= (int)$a['places'] ?>
     </p>
@@ -84,30 +82,43 @@ require 'php/entete.php';
         Message : <?= e($a['message'] ?: '-') ?>
     </p>
 
-    <h2>Préférences</h2>
-    <?php foreach (PREFERENCES as $cle => $libelle): ?>
-        <p>
-            <?= e($libelle) ?> : <?= $a[$cle] ? 'oui' : 'non' ?>
-        </p>
-    <?php endforeach; ?>
+    <div class="carte-profil-annonce">
+        <div class="section-gauche">
+            <div class="zone-conducteur">
+                <div class="avatar-conducteur">
 
-    <h2>Conducteur</h2>
-    <img src="img/<?= e($a['avatar']) ?>" alt="Avatar" width="80">
-    <p>
-        <?= e($a['prenom']) ?> <?= e($a['nom']) ?>
-    </p>
-    <p>
-        Formation : <?= e($a['formation']) ?>, année <?= (int)$a['annee'] ?>
-    </p>
-    <p>
-        Email : <?= $a['afficher_email'] ? e($a['email']) : 'non communiqué' ?>
-    </p>
-    <p>
-        Téléphone : <?= $a['afficher_telephone'] ? e($a['telephone'] ?: 'non renseigné') : 'non communiqué' ?>
-    </p>
-    <p>
-        Bio : <?= e($a['bio'] ?: '-') ?>
-    </p>
+                </div>
+                <div class="infos-conducteur">
+                    <div class="nom-conducteur">
+                        <?= e($a['prenom']) ?>
+                    </div>
+                    <div class="annee">
+                        <?= e($a['formation']) ?>, année <?= $a['annee'] ?>
+                    </div>
+                    <div class="adresse">
+                        Adresse (add php)
+                    </div>
+                </div>
+            </div>
+            <div class="preferences">
+                <ul>
+                    <?php foreach (PREFERENCES as $cle => $libelle): ?>
+                        <?php if (!empty($a[$cle])): ?>
+                            <li class="preference-oui"><?= e($libelle) ?></li>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        </div>
+        <div class="section-droite">
+            <div class="icone-tel">
+                <img src="img/icons/telephone.svg">
+            </div>
+            <div class="icone-email">
+                <img src="img/icons/arobase.png">
+            </div>
+        </div>
+    </div>
 <?php endif; ?>
 <p>
     <a href="index.php">Retour à l'accueil</a>
