@@ -335,6 +335,16 @@
     max-width: 400px;
   }
 
+  .carte-criteres {
+    width: 90%;
+    max-width: 400px;
+    margin-inline: auto;
+    margin-bottom: 10px; 
+    background-color: var(--ud-blanc);
+    border-radius: var(--rayon-carte);
+    padding: 10px;
+  }
+
   .regularite-places {
     display: flex;
     flex-direction: row;
