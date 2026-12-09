@@ -37,7 +37,6 @@ CREATE TABLE `annonces` (
   `date_fin` date DEFAULT NULL,
   `jours_semaine` varchar(50) DEFAULT NULL,
   `heure` time NOT NULL,
-  `duree` int(11) DEFAULT NULL COMMENT 'durée estimée du trajet, en minutes',
   `aller_retour` tinyint(1) NOT NULL DEFAULT 0,
   `heure_retour` time DEFAULT NULL,
   `places` int(11) NOT NULL DEFAULT 1,
@@ -58,11 +57,44 @@ CREATE TABLE `annonces` (
 --
 
 INSERT INTO `annonces` (`id`, `id_conducteur`, `depart`, `arrivee`, `date`, `regulier`, `date_fin`, `jours_semaine`, `heure`, `aller_retour`, `heure_retour`, `places`, `pref_animaux`, `pref_musique`, `pref_non_fumeur`, `pref_discussion`, `pref_calme`, `vehicule`, `message`, `afficher_telephone`, `afficher_email`, `date_creation`) VALUES
-(1, 1, 1, 3, '2026-12-01', 0, NULL, NULL, '12:10:00', 0, NULL, 1, 0, 1, 0, 1, 0, 'Renault Twingo jaune', NULL, 1, 1, '2026-11-25 13:19:17'),
-(2, 1, 2, 1, '2026-12-02', 0, NULL, NULL, '07:45:00', 0, NULL, 1, 0, 1, 0, 1, 0, 'Renault Twingo jaune', 'Arrivée avant 8h', 0, 1, '2026-11-25 13:21:28'),
-(3, 1, 1, 5, '2026-12-01', 1, '2026-12-18', 'lun,mar,mer,jeu,ven', '17:30:00', 0, NULL, 2, 0, 1, 0, 1, 0, 'Renault Twingo jaune', NULL, 1, 1, '2026-11-25 13:30:13'),
-(4, 2, 6, 1, '2026-11-23', 1, '2027-04-02', 'lun,mar,jeu,ven', '06:45:00', 1, '17:30:00', 3, 0, 0, 1, 1, 1, 'Citroën C3', NULL, 0, 0, '2026-11-25 13:47:42');
-
+(1, 1, 1, 3, '2026-12-10', 0, NULL, NULL, '12:10:00', 0, NULL, 1, 0, 1, 0, 1, 0, 'Renault Twingo jaune', NULL, 1, 1, '2026-11-25 13:19:17'),
+(2, 1, 2, 1, '2026-12-09', 0, NULL, NULL, '07:45:00', 0, NULL, 1, 0, 1, 0, 1, 0, 'Renault Twingo jaune', 'Arrivée avant 8h', 0, 1, '2026-11-25 13:21:28'),
+(3, 1, 1, 5, '2026-12-16', 1, '2026-12-31', 'lun,mar,mer,jeu,ven', '17:30:00', 0, NULL, 2, 0, 1, 0, 1, 0, 'Renault Twingo jaune', NULL, 1, 1, '2026-11-25 13:30:13'),
+(4, 2, 6, 1, '2026-11-23', 1, '2027-04-02', 'lun,mar,jeu,ven', '06:45:00', 1, '17:30:00', 3, 0, 0, 1, 1, 1, 'Citroën C3', NULL, 0, 0, '2026-11-25 13:47:42'),
+(5, 3, 3, 1, '2026-12-14', 1, '2027-01-15', 'lun,mar,mer,jeu,ven', '08:00:00', 1, '17:00:00', 3, 1, 1, 1, 1, 0, 'Peugeot 208 grise', 'Je passe aussi devant la gare si besoin.', 1, 1, '2026-11-26 13:40:51'),
+(6, 3, 1, 2, '2026-12-11', 0, NULL, NULL, '17:45:00', 0, NULL, 2, 1, 1, 1, 1, 0, 'Peugeot 208 grise', 'Je rentre après mon dernier cours.', 1, 1, '2026-11-26 21:31:34'),
+(7, 4, 5, 1, '2026-12-14', 1, '2027-03-26', 'lun,mar,jeu,ven', '07:30:00', 1, '18:00:00', 3, 1, 1, 1, 0, 1, 'Volkswagen Polo blanche', 'Merci d''être ponctuel, je ne peux pas attendre.', 0, 1, '2026-11-26 14:41:15'),
+(8, 4, 1, 5, '2026-12-18', 0, NULL, NULL, '12:30:00', 0, NULL, 2, 1, 1, 1, 0, 1, 'Volkswagen Polo blanche', 'Retour exceptionnel le vendredi midi.', 0, 1, '2026-11-27 17:39:16'),
+(9, 5, 260, 1, '2026-12-14', 1, '2027-01-15', 'lun,mar,mer,jeu', '08:15:00', 1, '16:45:00', 3, 0, 1, 0, 1, 0, 'Dacia Sandero bleue', 'Petite voiture mais il y a de la place pour les sacs !', 1, 1, '2026-11-27 08:58:15'),
+(10, 5, 260, 2, '2026-12-10', 0, NULL, NULL, '06:50:00', 0, NULL, 1, 0, 1, 0, 1, 0, 'Dacia Sandero bleue', NULL, 1, 0, '2026-11-27 15:08:06'),
+(11, 6, 390, 1, '2027-01-04', 1, '2027-04-02', 'lun,mar,mer,jeu,ven', '07:50:00', 1, '17:15:00', 3, 1, 1, 1, 1, 1, 'Renault Clio noire', 'Passage par le centre d''Arles possible.', 1, 1, '2026-11-28 20:28:35'),
+(12, 6, 1, 390, '2026-12-16', 0, NULL, NULL, '13:00:00', 0, NULL, 3, 1, 1, 1, 1, 1, 'Renault Clio noire', NULL, 1, 1, '2026-11-28 18:40:54'),
+(13, 7, 462, 1, '2026-12-14', 1, '2027-01-15', 'lun,mar,jeu', '07:15:00', 1, '18:30:00', 2, 0, 1, 1, 0, 1, 'Toyota Yaris verte', 'Trajet par l''autoroute, café offert le lundi !', 1, 1, '2026-11-28 20:19:02'),
+(14, 7, 1, 462, '2026-12-17', 0, NULL, NULL, '17:30:00', 0, NULL, 3, 0, 1, 1, 0, 1, 'Toyota Yaris verte', NULL, 1, 0, '2026-11-29 17:42:54'),
+(15, 8, 36, 1, '2026-12-14', 1, '2027-03-26', 'lun,mar,mer,jeu,ven', '08:00:00', 1, '17:30:00', 2, 1, 1, 0, 1, 0, 'Fiat 500 rouge', 'Je m''arrête à Tarascon si quelqu''un monte.', 1, 1, '2026-11-29 18:11:18'),
+(16, 8, 467, 2, '2026-12-15', 0, NULL, NULL, '07:30:00', 0, NULL, 1, 1, 1, 0, 1, 0, 'Fiat 500 rouge', 'Une seule place dans la 500 !', 1, 0, '2026-11-29 20:35:51'),
+(17, 9, 458, 1, '2027-01-05', 1, '2027-04-02', 'mar,mer,jeu', '08:30:00', 1, '17:45:00', 3, 1, 1, 1, 1, 0, 'Mini Cooper blanche', NULL, 1, 1, '2026-11-30 12:30:14'),
+(18, 9, 1, 458, '2026-12-11', 0, NULL, NULL, '18:00:00', 0, NULL, 2, 1, 1, 1, 1, 0, 'Mini Cooper blanche', 'Retour du vendredi soir.', 1, 1, '2026-11-30 16:47:49'),
+(19, 10, 346, 1, '2026-12-14', 1, '2027-01-15', 'lun,mar,mer,jeu,ven', '07:40:00', 1, '17:00:00', 3, 1, 0, 1, 0, 1, 'Ford Fiesta grise', 'Ambiance calme le matin, merci !', 1, 1, '2026-11-30 14:58:01'),
+(20, 10, 1, 346, '2026-12-18', 0, NULL, NULL, '12:15:00', 0, NULL, 3, 1, 0, 1, 0, 1, 'Ford Fiesta grise', 'Retour après le dernier cours du vendredi.', 1, 1, '2026-12-01 19:01:55'),
+(21, 11, 381, 1, '2026-12-14', 1, '2027-01-15', 'lun,mar,mer,jeu', '07:45:00', 1, '17:30:00', 3, 0, 1, 1, 1, 0, 'Peugeot 308 bleue', 'Je peux prendre trois personnes avec leurs sacs.', 1, 1, '2026-12-01 08:52:28'),
+(22, 11, 381, 2, '2026-12-10', 0, NULL, NULL, '06:55:00', 0, NULL, 2, 0, 1, 1, 1, 0, 'Peugeot 308 bleue', 'Pour attraper le train de 7h45.', 1, 0, '2026-12-02 11:12:21'),
+(23, 12, 5, 1, '2026-12-14', 1, '2027-01-15', 'lun,mar,mer,jeu,ven', '07:20:00', 1, '17:45:00', 2, 1, 1, 1, 1, 1, 'Seat Ibiza orange', 'Playlist libre, tout le monde peut choisir !', 1, 1, '2026-12-02 09:48:36'),
+(24, 12, 1, 5, '2026-12-11', 0, NULL, NULL, '12:20:00', 0, NULL, 3, 1, 1, 1, 1, 1, 'Seat Ibiza orange', 'Je rentre après la matinée.', 1, 1, '2026-12-02 16:38:01'),
+(25, 12, 199, 6, '2026-12-12', 0, NULL, NULL, '09:00:00', 0, NULL, 3, 1, 1, 1, 1, 1, 'Seat Ibiza orange', 'Week-end à Marseille, retour possible dimanche soir.', 1, 1, '2026-12-03 21:51:39'),
+(26, 12, 6, 5, '2026-12-13', 0, NULL, NULL, '18:00:00', 0, NULL, 3, 1, 1, 1, 1, 1, 'Seat Ibiza orange', 'Retour du week-end.', 1, 1, '2026-12-03 12:02:04'),
+(27, 13, 6, 1, '2026-12-14', 1, '2027-01-15', 'lun,mar,jeu,ven', '06:30:00', 1, '18:30:00', 3, 1, 1, 1, 1, 0, 'Opel Corsa jaune', 'Départ tôt depuis Noailles, pause café possible à mi-chemin.', 1, 1, '2026-12-03 12:10:24'),
+(28, 13, 1, 6, '2026-12-18', 0, NULL, NULL, '17:00:00', 0, NULL, 2, 1, 1, 1, 1, 0, 'Opel Corsa jaune', 'Retour pour le week-end.', 1, 1, '2026-12-04 08:02:28'),
+(29, 14, 399, 1, '2027-01-04', 1, '2027-04-02', 'lun,mar,mer,jeu,ven', '07:45:00', 1, '17:15:00', 3, 0, 1, 1, 0, 1, 'Renault Captur blanche', 'Pas de souci pour un arrêt à Miramas.', 1, 1, '2026-12-04 18:18:48'),
+(30, 14, 399, 2, '2026-12-10', 0, NULL, NULL, '08:30:00', 0, NULL, 3, 0, 1, 1, 0, 1, 'Renault Captur blanche', NULL, 0, 1, '2026-12-04 21:24:49'),
+(31, 15, 426, 1, '2026-12-14', 1, '2027-01-15', 'mar,mer,jeu', '08:10:00', 1, '16:30:00', 3, 1, 1, 1, 1, 1, 'Skoda Fabia noire', 'Grand coffre pour vos affaires de sport.', 1, 1, '2026-12-05 08:43:00'),
+(32, 15, 1, 426, '2026-12-16', 0, NULL, NULL, '18:00:00', 0, NULL, 3, 1, 1, 1, 1, 1, 'Skoda Fabia noire', 'Retour après le TP.', 1, 1, '2026-12-05 20:45:51'),
+(33, 16, 461, 1, '2026-12-15', 0, NULL, NULL, '07:30:00', 1, '17:00:00', 3, 1, 1, 1, 1, 0, 'Citroën Berlingo verte', 'Je passe par Arles centre, arrêt possible.', 1, 1, '2026-12-05 08:18:27'),
+(34, 16, 461, 1, '2027-01-04', 1, '2027-04-02', 'lun,mer,ven', '07:45:00', 1, '17:30:00', 3, 1, 1, 1, 1, 0, 'Citroën Berlingo verte', 'Chiens bienvenus, j''ai le mien !', 1, 1, '2026-12-06 19:05:36'),
+(35, 3, 2, 5, '2026-12-19', 0, NULL, NULL, '10:00:00', 0, NULL, 2, 1, 1, 1, 1, 0, 'Peugeot 208 grise', 'Samedi, je vais à Nîmes pour faire des courses.', 1, 1, '2026-12-06 11:36:13'),
+(36, 4, 5, 6, '2026-12-20', 0, NULL, NULL, '09:30:00', 0, NULL, 3, 1, 1, 1, 0, 1, 'Volkswagen Polo blanche', 'Dimanche à Marseille, retour possible en fin de journée.', 0, 1, '2026-12-06 11:33:57'),
+(37, 7, 462, 357, '2026-12-12', 0, NULL, NULL, '10:00:00', 0, NULL, 3, 0, 1, 1, 0, 1, 'Toyota Yaris verte', 'Sortie à Aix, retour vers 18h.', 1, 1, '2026-12-07 13:19:41'),
+(38, 9, 3, 6, '2026-12-19', 0, NULL, NULL, '14:00:00', 0, NULL, 2, 1, 1, 1, 1, 0, 'Mini Cooper blanche', 'Shopping à Marseille, retour le soir.', 1, 1, '2026-12-07 09:57:37');
 -- --------------------------------------------------------
 
 --
@@ -574,7 +606,8 @@ CREATE TABLE `utilisateurs` (
   `telephone` varchar(20) DEFAULT NULL,
   `formation` varchar(20) NOT NULL,
   `annee` tinyint(4) NOT NULL CHECK (`annee` between 1 and 3),
-  `avatar` varchar(100) NOT NULL DEFAULT 'avatar1.png',
+  `adresse` varchar(50) NOT NULL,
+  `avatar` varchar(100) NOT NULL DEFAULT '1.jpg',
   `bio` text DEFAULT NULL,
   `vehicule` varchar(100) DEFAULT NULL,
   `pref_animaux` tinyint(1) NOT NULL DEFAULT 1,
@@ -589,11 +622,24 @@ CREATE TABLE `utilisateurs` (
 -- Dumping data for table `utilisateurs`
 --
 
-INSERT INTO `utilisateurs` (`id`, `prenom`, `nom`, `email`, `mot_de_passe`, `telephone`, `formation`, `annee`, `avatar`, `bio`, `vehicule`, `pref_animaux`, `pref_musique`, `pref_non_fumeur`, `pref_discussion`, `pref_calme`, `date_inscription`) VALUES
-(1, 'Emma', 'User1', 'user1@etu.univ-amu.fr', '$2y$10$jsNlQhuD4ALQOXpQCpX.DuOkqNpT9z0YocYW9C2l23Juan4UBMkHm', '06 11 11 11 11', 'MMI', 1, 'avatar1.png', 'Exemple de profil', 'Renault Twingo jaune', 0, 1, 0, 1, 0, '2026-11-25 12:12:24'),
-(2, 'Enzo', 'User2', 'user2@etu.univ-amu.fr', '$2y$10$sEM14.rIAEQAAT6y80mJDOPxQ/cXl.LHr4RwR4wSqj/6SVg426ff.', NULL, 'Info', 2, 'avatar2.png', NULL, 'Citroën C3', 1, 1, 1, 1, 1, '2026-11-25 12:13:16');
+INSERT INTO `utilisateurs` (`id`, `prenom`, `nom`, `email`, `mot_de_passe`, `telephone`, `formation`, `annee`,`adresse`, `avatar`, `bio`, `vehicule`, `pref_animaux`, `pref_musique`, `pref_non_fumeur`, `pref_discussion`, `pref_calme`, `date_inscription`) VALUES
+(1, 'Emma', 'User1', 'user1@etu.univ-amu.fr', '$2y$10$jsNlQhuD4ALQOXpQCpX.DuOkqNpT9z0YocYW9C2l23Juan4UBMkHm', '06 11 11 11 11', 'MMI', 1, 'Nîmes','1.jpg', 'Exemple de profil', 'Renault Twingo jaune', 0, 1, 0, 1, 0, '2026-11-25 12:12:24'),
+(2, 'Enzo', 'User2', 'user2@etu.univ-amu.fr', '$2y$10$sEM14.rIAEQAAT6y80mJDOPxQ/cXl.LHr4RwR4wSqj/6SVg426ff.', NULL, 'Info', 2, 'Marseille','2.jpg', NULL, 'Citroën C3', 1, 1, 1, 1, 1, '2026-11-25 12:13:16'),
+(3, 'Léa', 'Martin', 'lea.martin@etu.univ-amu.fr', '$2y$10$RfCeuIFHlHEVE.uSyRa3kuHHE8UxzFsVoY8RpiV4SFa3I4j13B0kW', '06 12 34 56 01', 'MMI', 1, 'Arles', '1.jpg', 'Étudiante en MMI, je fais le trajet tous les jours depuis Arles. Toujours partante pour covoiturer !', 'Peugeot 208 grise', 1, 1, 1, 1, 0, '2026-11-26 08:41:10'),
+(4, 'Hugo', 'Bernard', 'hugo.bernard@etu.univ-amu.fr', '$2y$10$GDR4FBPLRe6E5dMnmVlOmuZ60amEOIkDGeKurMSPAy3JybQsNbDdm', '06 12 34 56 02', 'Info', 3, 'Nîmes', '2.jpg', 'En 3e année d''informatique, j''habite à Nîmes et je descends sur Arles quatre jours par semaine.', 'Volkswagen Polo blanche', 1, 1, 1, 0, 1, '2026-11-26 09:12:45'),
+(5, 'Nathan', 'Robert', 'nathan.robert@etu.univ-amu.fr', '$2y$10$KqC3s746VgCKsyTLhVMqJe3QC6Z0I.KI1hqbt8jkM7com9VZFhhsG', '06 12 34 56 04', 'Info', 1, 'Saint-Gilles', '3.jpg', 'Première année en Info. Je prends ma Sandero pour aller à l''IUT, il reste des places.', 'Dacia Sandero bleue', 0, 1, 0, 1, 0, '2026-11-27 07:55:03'),
+(6, 'Inès', 'Petit', 'ines.petit@etu.univ-amu.fr', '$2y$10$7Hc8DixJCxTN23wVXp4/AubumsdlQhOIPjDjdT28MH/IHMU1Ohwvm', '06 12 34 56 05', 'MMI', 2, 'Fontvieille', '4.jpg', 'Fan de photo et de montage vidéo. Conductrice tranquille, la musique est toujours en fond.', 'Renault Clio noire', 1, 1, 1, 1, 1, '2026-11-27 10:30:48'),
+(7, 'Manon', 'Leroy', 'manon.leroy@etu.univ-amu.fr', '$2y$10$gXMPAuq.Fs0Qh0XUGqpW2OBGy8JYEZzzXGKKIeneYfjlBwc/h3j.a', '06 12 34 56 07', 'MMI', 3, 'Salon-de-Provence', '5.jpg', 'Dernière année en MMI. Je fais Salon - Arles par l''autoroute, trajet sans stress.', 'Toyota Yaris verte', 0, 1, 1, 0, 1, '2026-11-28 11:05:33'),
+(8, 'Théo', 'Moreau', 'theo.moreau@etu.univ-amu.fr', '$2y$10$xen/jlGQxHE9FuciY/p/quRUNiAKOEswrjkgPNgLPW8jwUj.99.Y6', '06 12 34 56 08', 'MMI', 2, 'Beaucaire', '6.jpg', 'Je ne parle pas beaucoup le matin, mais je deviens bavard après 9h !', 'Fiat 500 rouge', 1, 1, 0, 1, 0, '2026-11-28 15:44:51'),
+(9, 'Chloé', 'Simon', 'chloe.simon@etu.univ-amu.fr', '$2y$10$V2Iz4sx4CRoCdD21ZiujMusHzdfkv5mjt0gSxXLdC9RYni0x1OjO2', '06 12 34 56 09', 'MMI', 3, 'Saint-Rémy-de-Provence', '7.jpg', 'Troisième année MMI, spécialité design. Je covoiture pour réduire les frais d''essence.', 'Mini Cooper blanche', 1, 1, 1, 1, 0, '2026-11-29 09:20:14'),
+(10, 'Maxime', 'Laurent', 'maxime.laurent@etu.univ-amu.fr', '$2y$10$eZNOKXEOb7kQQ4iS7bAfXeT4CanXXVHf1cG5KuvlYLkSWRBFw7fa.', '06 12 34 56 10', 'Info', 2, 'Vauvert', '8.jpg', 'Je préfère les trajets calmes pour réviser dans la voiture (en tant que passager, hein).', 'Ford Fiesta grise', 1, 0, 1, 0, 1, '2026-11-29 20:08:37'),
+(11, 'Antoine', 'Garcia', 'antoine.garcia@etu.univ-amu.fr', '$2y$10$7Sqp10mvohFZxwGcz4NSyuOoRh59I.kmz/Gj6Np0BVaxL.5fLffyq', '06 12 34 56 12', 'Info', 3, 'Châteaurenard', '9.jpg', 'En alternance, donc mes horaires sont réguliers. Je peux prendre trois personnes.', 'Peugeot 308 bleue', 0, 1, 1, 1, 0, '2026-11-30 12:50:02'),
+(12, 'Louis', 'Fournier', 'louis.fournier@etu.univ-amu.fr', '$2y$10$yhrRmvou/csbt.06DTGeH./4Ovng9qoGI.NHdDed.PTDD/vtfU36m', '06 12 34 56 14', 'Info', 3, 'Nîmes', '1.jpg', 'Étudiant en dev web, la playlist de la voiture est collaborative.', 'Seat Ibiza orange', 1, 1, 1, 1, 1, '2026-12-01 13:27:55'),
+(13, 'Zoé', 'Girard', 'zoe.girard@etu.univ-amu.fr', '$2y$10$VSMhZgzTq6/Nf3YCCHmjNO2ixQOzEkU5fzVMm0Wsv0hDXEvimgB62', '06 12 34 56 15', 'Info', 2, 'Marseille', '2.jpg', 'Je pars tôt de Marseille, donc petit café offert à qui m''accompagne !', 'Opel Corsa jaune', 1, 1, 1, 1, 0, '2026-12-02 06:58:31'),
+(14, 'Clara', 'Lambert', 'clara.lambert@etu.univ-amu.fr', '$2y$10$YHRJCr4SOVzWNSEmy9lHneYF0aR4DcrrV.zZD7n0mju/1ynezmhne', '06 12 34 56 17', 'MMI', 2, 'Istres', '3.jpg', 'Je fais Istres - Arles chaque jour. Mon coffre est grand, pratique pour les valises du lundi.', 'Renault Captur blanche', 0, 1, 1, 0, 1, '2026-12-03 08:09:12'),
+(15, 'Adam', 'Fontaine', 'adam.fontaine@etu.univ-amu.fr', '$2y$10$R7rxrCoBkzPOcOOVKGy20enYzi5nDa6qSL0i5UxVF8Wknmq.3rrta', '06 12 34 56 18', 'Info', 1, 'Miramas', '4.jpg', 'Passionné de jeux vidéo et de sport, toujours partant pour discuter.', 'Skoda Fabia noire', 1, 1, 1, 1, 1, '2026-12-03 19:22:47'),
+(16, 'Eva', 'Rousseau', 'eva.rousseau@etu.univ-amu.fr', '$2y$10$eHk2iKvT29jgbp83TseY7.qr.xQ8ZAkXq74/GzX9daJkHM5uT9xG.', '06 12 34 56 19', 'MMI', 3, 'Saintes-Maries-de-la-Mer', '5.jpg', 'Je viens de Camargue avec mon chien, qui adore les passagers !', 'Citroën Berlingo verte', 1, 1, 1, 1, 0, '2026-12-04 10:14:08');
 
---
 -- Indexes for dumped tables
 --
 

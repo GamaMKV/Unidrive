@@ -11,7 +11,7 @@ define('DB_PASS', ''); // mettre "root" pour MAMP
 date_default_timezone_set('Europe/Paris');
 
 define('JOURS', ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim']);
-define('AVATARS', ['avatar1.png', 'avatar2.png', 'avatar3.png', 'avatar4.png']);
+define('AVATARS', ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg', '8.jpg', '9.jpg']);
 define('PREFERENCES', [
     'pref_animaux' => 'Animaux',
     'pref_musique' => 'Musique',

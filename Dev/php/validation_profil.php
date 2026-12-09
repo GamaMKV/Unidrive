@@ -12,7 +12,7 @@ if ($prenom == '' || $nom == '' || !in_array($formation, ['MMI', 'Info']) || $an
     exit;
 }
 
-$avatar = in_array($_POST['avatar'] ?? '', AVATARS) ? $_POST['avatar'] : 'avatar1.png';
+$avatar = in_array($_POST['avatar'] ?? '', AVATARS) ? $_POST['avatar'] : '1.jpg';
 $telephone = trim($_POST['telephone'] ?? '') ?: null;
 $bio = trim($_POST['bio'] ?? '') ?: null;
 $vehicule = trim($_POST['vehicule'] ?? '') ?: null;

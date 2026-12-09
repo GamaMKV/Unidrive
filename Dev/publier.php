@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Page de création ou de modification d'une annonce.
  *
@@ -117,15 +118,12 @@ require 'php/entete.php';
 ?>
 
 <div class="zone-h1">
-    <h1>Publier une annonce</h1>
+    <h1><?= $d['id_annonce'] ? "Modifier l'annonce" : 'Proposer un trajet' ?></h1>
     <a href="index.php" class="btn-ud btn-ud-bleu btn-ud-retour">
         <img src="img/icons/retour.svg">
         <span class="texte-centre">Retour</span>
     </a>
 </div>
-
-
-<h2><?= $d['id_annonce'] ? "Modifier l'annonce" : 'Proposer un trajet' ?></h2>
 
 <?php
 // Afficher les erreurs
@@ -141,11 +139,14 @@ if (isset($_SESSION['erreurs'])) {
         <input type="hidden" name="id_annonce" value="<?= e($d['id_annonce']) ?>">
 
         <fieldset>
-            <legend>Type de trajet</legend>
-            <label><input type="radio" name="type_trajet" value="ponctuel" <?= checked($d['type_trajet'] == 'ponctuel') ?>>
-                Ponctuel</label>
-            <label><input type="radio" name="type_trajet" value="regulier" <?= checked($d['type_trajet'] == 'regulier') ?>>
-                Régulier</label>
+            <div class="slider">
+                <input type="radio" id="ponctuel" name="type_trajet" value="ponctuel"
+                    <?= checked($d['type_trajet'] == 'ponctuel') ?>>
+                <label for="ponctuel">Ponctuel</label>
+                <input type="radio" id="regulier" name="type_trajet" value="regulier"
+                    <?= checked($d['type_trajet'] == 'regulier') ?>>
+                <label for="regulier">Régulier</label>
+            </div>
         </fieldset>
 
         <fieldset>

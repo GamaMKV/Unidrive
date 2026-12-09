@@ -37,8 +37,9 @@ require 'php/entete.php';
 <?php if (!$annonces): ?>
     <p>Aucune annonce en cours.</p>
 <?php endif; ?>
-<div class="carte-annonce">
+
     <?php foreach ($annonces as $a): ?>
+        <div class="carte-annonce">
         <div class="regularite-places">
             <div class="regularite">
                 <?= $a['regulier'] ? 'Régulier' : 'Ponctuel' ?>
@@ -79,9 +80,11 @@ require 'php/entete.php';
                 <button type="submit" name="action" value="plus">+</button>
             </div>
             <div class="liste-boutons">
-                <div class="modifier-annonce">
-                    <a href="publier.php?modifier=<?= $a['id'] ?>"> <img src="img/icons/Edit.svg"> Modifier</a>
-                </div>
+                <a href="publier.php?modifier=<?= $a['id'] ?>">
+                    <div class="modifier-annonce">
+                        <img src="img/icons/Edit.svg"> Modifier
+                    </div>
+                </a>
                 <div>
                     <button type="submit" name="action" value="complet"><img src="img/icons/Done.svg"> Complet</button>
                 </div>
@@ -95,8 +98,9 @@ require 'php/entete.php';
                 </div>
             </div>
         </form>
+        </div>
     <?php endforeach; ?>
-</div>
+
 
 <div style="text-align: center";>
     <a class="btn btn-ud btn-ud-bleu" href="<?= $u ? 'publier.php' : 'connexion.php' ?>">
