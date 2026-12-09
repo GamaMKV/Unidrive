@@ -148,126 +148,89 @@ if (isset($_SESSION['erreurs'])) {
                 <label for="regulier">Régulier</label>
             </div>
         </fieldset>
+        <div class="carte-modif-trajet">
+            <input type="date" name="date" value="<?= e($d['date']) ?>" required>
 
-        <fieldset>
-            <legend>Lieu de départ</legend>
-            <p>
-                Lieu : <select name="depart">
-                    <?php foreach ($lieux as $lieu): ?>
-                        <option value="<?= $lieu['id'] ?>" <?= selected($d['depart'] == $lieu['id']) ?>>
-                            <?= e($lieu['libelle']) ?>
-                        </option>
-                    <?php endforeach; ?>
-                    <option value="nouveau" <?= selected($d['depart'] == "nouveau") ?>>+ Nouveau lieu</option>
-                </select>
-            </p>
-            <div id="nouveau-depart">
-                <p>
-                    Nom du lieu : <input type="text" name="depart_libelle" value="<?= e($d['depart_libelle']) ?>">
-                </p>
-                <p>
-                    Adresse : <input type="text" name="depart_adresse" value="<?= e($d['depart_adresse']) ?>">
-                </p>
+            <div class="modif-depart">
+                <label>Départ</label>
+                <input type="search" id="depart_libelle" name="depart_libelle" list="lieux"
+                    value="<?= e($d['depart_libelle']) ?>" placeholder="Ex. Marseille">
             </div>
-        </fieldset>
 
-        <fieldset>
-            <legend>Lieu d'arrivée</legend>
-            <p>
-                Lieu : <select name="arrivee">
-                    <?php foreach ($lieux as $lieu): ?>
-                        <option value="<?= $lieu['id'] ?>" <?= selected($d['arrivee'] == $lieu['id']) ?>>
-                            <?= e($lieu['libelle']) ?>
-                        </option>
-                    <?php endforeach; ?>
-                    <option value="nouveau" <?= selected($d['arrivee'] == "nouveau") ?>>+ Nouveau lieu</option>
-                </select>
-
-            </p>
-            <div id="nouveau-arrivee">
-                <p>
-                    Nom du lieu : <input type="text" name="arrivee_libelle" value="<?= e($d['arrivee_libelle']) ?>">
-                </p>
-                <p>
-                    Adresse : <input type="text" name="arrivee_adresse" value="<?= e($d['arrivee_adresse']) ?>">
-                </p>
+            <div class="modif-depart">
+                <label>Arrivée</label>
+                <input type="search" id="arrivee_libelle" name="arrivee_libelle" list="lieux"
+                    value="<?= e($d['arrivee_libelle']) ?>" placeholder="Ex. Arles">
             </div>
-        </fieldset>
 
-        <p>
-            Date de départ : <input type="date" name="date" value="<?= e($d['date']) ?>" required>
-            Heure de départ : <input type="time" name="heure" value="<?= e($d['heure']) ?>" required>
-        </p>
-
-        <div id="section-regulier">
-            <p>
-                Date de fin : <input type="date" name="date_fin" value="<?= e($d['date_fin']) ?>">
-            </p>
+            <div class="modif-arrivee-retour">
+                <div class="modif-heure-arrivee">
+                <label>Arrivée</label><input type="time" name="heure" value="<?= e($d['heure']) ?>" required>
+                </div>
+                <div id="section-retour">
+                    <div class="modif-heure-arrivee">
+                        <label>Retour</label><input type="time" name="heure_retour" value="<?= e($d['heure_retour']) ?>">
+                    </div>
+                </div>  
+            </div>
             <fieldset>
-                <legend>Jours de la semaine</legend>
-                <?php foreach ($noms_jours as $code => $nom): ?>
-                    <label><input type="checkbox" name="jours[]" value="<?= $code ?>" <?= checked(in_array($code, $d['jours'])) ?>> <?= $nom ?></label>
-                <?php endforeach; ?>
-            </fieldset>
-        </div>
-
-        <fieldset>
-            <legend>Trajet retour ?</legend>
-            <label><input type="radio" name="aller_retour" value="oui" <?= checked($d['aller_retour'] == 'oui') ?>>
-                Oui</label>
-            <label><input type="radio" name="aller_retour" value="non" <?= checked($d['aller_retour'] == 'non') ?>>
-                Non</label>
-        </fieldset>
-        <div id="section-retour">
-            <p>
-                Heure de retour : <input type="time" name="heure_retour" value="<?= e($d['heure_retour']) ?>">
-            </p>
-        </div>
-
-        <p>
-            Nombre de places : <input type="number" name="places" min="1" max="8" value="<?= e($d['places']) ?>"
-                required>
-        </p>
-        <p>
-            Véhicule : <input type="text" name="vehicule" value="<?= e($d['vehicule']) ?>">
-        </p>
-
-        <fieldset>
-            <legend>Préférences</legend>
-            <?php foreach (PREFERENCES as $cle => $libelle): ?>
-                <p>
-                    <?= e($libelle) ?> :
-                    <label><input type="radio" name="<?= $cle ?>" value="1" <?= checked($d[$cle] == 1) ?>> Oui</label>
-                    <label><input type="radio" name="<?= $cle ?>" value="0" <?= checked($d[$cle] == 0) ?>> Non</label>
-
-                </p>
-            <?php endforeach; ?>
-        </fieldset>
-
-        <p>
-            Message : <textarea name="message"><?= e($d['message']) ?></textarea>
-        </p>
-
-        <fieldset>
-            <legend>Afficher mes coordonnées</legend>
-            <p>
-                Téléphone :
-                <label><input type="radio" name="afficher_telephone" value="1" <?= checked($d['afficher_telephone'] == 1) ?>> Oui</label>
-                <label><input type="radio" name="afficher_telephone" value="0" <?= checked($d['afficher_telephone'] == 0) ?>> Non</label>
-            </p>
-            <p>
-                Email :
-                <label><input type="radio" name="afficher_email" value="1" <?= checked($d['afficher_email'] == 1) ?>>
+                Trajet retour ?
+                <label><input type="radio" name="aller_retour" value="oui" <?= checked($d['aller_retour'] == 'oui') ?>>
                     Oui</label>
-                <label><input type="radio" name="afficher_email" value="0" <?= checked($d['afficher_email'] == 0) ?>>
+                <label><input type="radio" name="aller_retour" value="non" <?= checked($d['aller_retour'] == 'non') ?>>
                     Non</label>
-            </p>
-        </fieldset>
+            </fieldset>
 
-        <p>
-            <input type="submit" value="Publier">
-        </p>
+
+
+            <div id="section-regulier" style="<?= $d['type_trajet'] === 'regulier' ? '' : 'display:none' ?>">
+                <fieldset>
+                    <?php foreach ($noms_jours as $code => $nom): ?>
+                        <label><input type="checkbox" name="jours[]" value="<?= $code ?>" <?= checked(in_array($code, $d['jours'])) ?>> <?= $nom ?></label>
+                    <?php endforeach; ?>
+                </fieldset>
+                <p>
+                    Date de fin : <input type="date" name="date_fin" value="<?= e($d['date_fin']) ?>">
+                </p>
+            </div>
+
+
+            <p>
+                Nombre de places : <input type="number" name="places" min="1" max="8" value="<?= e($d['places']) ?>"
+                    required>
+            </p>
+
+            <p>
+                Message : <textarea name="message"><?= e($d['message']) ?></textarea>
+            </p>
+
+            <fieldset>
+                <legend>Afficher mes coordonnées</legend>
+                <p>
+                    Téléphone :
+                    <label><input type="radio" name="afficher_telephone" value="1" <?= checked($d['afficher_telephone'] == 1) ?>> Oui</label>
+                    <label><input type="radio" name="afficher_telephone" value="0" <?= checked($d['afficher_telephone'] == 0) ?>> Non</label>
+                </p>
+                <p>
+                    Email :
+                    <label><input type="radio" name="afficher_email" value="1" <?= checked($d['afficher_email'] == 1) ?>>
+                        Oui</label>
+                    <label><input type="radio" name="afficher_email" value="0" <?= checked($d['afficher_email'] == 0) ?>>
+                        Non</label>
+                </p>
+            </fieldset>
+
+            <p>
+                <input type="submit" value="Publier">
+            </p>
+
+            <datalist id="lieux">
+                <?php foreach ($lieux as $lieu): ?>
+                    <option value="<?= e($lieu['libelle']) ?>">
+                    <?php endforeach; ?>
+            </datalist>
     </form>
 </div>
-<script src="js/publier.js"></script>
+</div>
+<script src="js/publier.js?v=<?= filemtime(__DIR__ . '/js/publier.js') ?>"></script>
 <?php require 'php/pied.php'; ?>

@@ -14,12 +14,4 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('input[name="aller_retour"]').forEach(r => r.addEventListener('change', majRetour));
     majRegulier();
     majRetour();
-
-    ['depart', 'arrivee'].forEach(champ => {
-        const select = document.querySelector(`select[name="${champ}"]`);
-        const bloc = document.getElementById('nouveau-' + champ);
-        const maj = () => { bloc.style.display = select.value === 'nouveau' ? '' : 'none'; };
-        select.addEventListener('change', maj);
-        maj();
-    });
 });

@@ -75,8 +75,9 @@ require 'php/entete.php';
             <input type="hidden" name="id" value="<?= $a['id'] ?>">
             <div class="bouton-places">
                 <img src="img/icons/Person.svg">
-                <p style="margin-bottom:5px;">Places restantes : <?= $a['places'] ?> </p>
+                <p style="margin-bottom:5px;">Places restantes</p>
                 <button type="submit" name="action" value="moins">-</button>
+                <?= $a['places'] ?>
                 <button type="submit" name="action" value="plus">+</button>
             </div>
             <div class="liste-boutons">
