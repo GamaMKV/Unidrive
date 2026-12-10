@@ -114,11 +114,11 @@ CREATE TABLE `lieux` (
 
 INSERT INTO `lieux` (`id`, `libelle`, `latitude`, `longitude`) VALUES
 (1, 'IUT', 43.6723, 4.6397),
-(2, 'Arles - Gare', 43.6847, 4.6318),
-(3, 'Arles - Centre-ville', 43.6749, 4.6268),
-(4, 'Arles - Resto U', 43.6736, 4.6279),
-(5, 'Nîmes - Gare SNCF', 43.832664800083, 4.3659850400683),
-(6, 'Marseille - Metro Noailles', 43.297359979891, 5.3810416424084),
+(2, 'Gare (Arles)', 43.6847, 4.6318),
+(3, 'Centre-ville (Arles)', 43.6749, 4.6268),
+(4, 'Resto U (Arles)', 43.6736, 4.6279),
+(5, 'Gare SNCF (Nîmes)', 43.832664800083, 4.3659850400683),
+(6, 'Metro Noailles (Marseille)', 43.297359979891, 5.3810416424084),
 (7, 'Aigaliers', 44.0592, 4.3197),
 (8, 'Aigremont', 43.9661, 4.1228),
 (9, 'Aigues-Mortes', 43.5667, 4.1917),

@@ -346,6 +346,11 @@
     min-width: 330px;
   }
 
+  .carte-derniers-trajets .carte-annonce {
+    margin: 20px auto;
+    min-width: 0;
+  }
+
   .carte-criteres {
     width: 90%;
     max-width: 400px;
@@ -396,14 +401,6 @@
     margin-top: 5px;
     margin-bottom: 5px;
     font: 1.25rem var(--font-texte);
-  }
-
-  .carte-profil-annonce {
-    background-color: var(--ud-beige);
-    border-radius: var(--rayon-carte);
-    padding: 5px;
-    display: flex;
-    flex-direction: row;
   }
 
   .section-gauche {
@@ -542,12 +539,11 @@
 
   .date-regularite {
     display: flex;
-    align-items: center;
-    justify-content: start;
     flex-direction: row;
-    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     margin-bottom: 10px;
-    gap: 10px;
+    width: 100%;
   }
 
   .date-annonce {
@@ -559,9 +555,70 @@
     font: 1rem var(--font-H2);
   }
 
-  .carte {
-    height: 300px;
+  .horaires-annonce {
     width: 90%;
+    max-width: 500px;
+    margin-inline: auto;
+    background-color: var(--ud-beige);
+    border-radius: var(--rayon-carte);
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom:10px;
+
+  }
+
+  .aller-retour {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .jours-annonce {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .jours-semaine-statique {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid;
+    border-radius: var(--rayon-carte);
+  }
+
+  .jours-semaine-statique li {
+    margin: 0;
+    padding: 8px 12px 15px;
+    background: var(--ud-blanc);
+    white-space: nowrap;
+  }
+
+  .jours-semaine-statique li + li {
+    margin-left: -1px;
+  }
+
+  .jours-semaine-statique li:first-child {
+    border-radius: var(--rayon-carte) 0 0 var(--rayon-carte);
+  }
+
+  .jours-semaine-statique li:last-child {
+    border-radius: 0 var(--rayon-carte) var(--rayon-carte) 0;
+  }
+
+  .jours-semaine-statique .jour-actif {
+    background: var(--ud-bleu);
+  }
+
+  .carte-profil-annonce {
+    background-color: var(--ud-beige);
+    border-radius: var(--rayon-carte);
+    padding: 5px;
+    display: flex;
+    flex-direction: row;
+    width:100%;
     max-width: 500px;
     margin-inline: auto;
   }

@@ -148,7 +148,7 @@ require 'php/entete.php';
                                 Arrivée à <?= e(substr($r['heure'], 0, 5)) ?>
                             </div>
                             <div class="trajet">
-                                <?= e($r['depart_libelle']) ?> → <?= e($r['arrivee_libelle']) ?>
+                                <?= e($r['depart_libelle']) ?> <img src="img/icons/Arrow.svg"> <?= e($r['arrivee_libelle']) ?>
                             </div>
                             <div class="carte-profil-annonce">
                                 <div class="section-gauche">
