@@ -141,15 +141,30 @@ require 'php/entete.php';
                     </ul>
                 </div>
             </div>
-            <div class="section-droite">
-                <div class="icone-tel">
-                    <img src="img/icons/telephone.svg">
+            <?php if (!empty($a['afficher_telephone']) && !empty($a['telephone'])
+                || !empty($a['afficher_email']) && !empty($a['email'])): ?>
+                <div class="section-droite">
+                    <?php if (!empty($a['afficher_telephone']) && !empty($a['telephone'])): ?>
+                        <button type="button" class="icone-tel" aria-label="Afficher le téléphone"
+                            data-bs-toggle="modal" data-bs-target="#contactModal-annonce">
+                            <img src="img/icons/telephone.svg" alt="">
+                        </button>
+                    <?php endif; ?>
+                    <?php if (!empty($a['afficher_email']) && !empty($a['email'])): ?>
+                        <button type="button" class="icone-email" aria-label="Afficher l'adresse e-mail"
+                            data-bs-toggle="modal" data-bs-target="#contactModal-annonce">
+                            <img src="img/icons/arobase.png" alt="">
+                        </button>
+                    <?php endif; ?>
                 </div>
-                <div class="icone-email">
-                    <img src="img/icons/arobase.png">
-                </div>
-            </div>
+            <?php endif; ?>
         </div>
+        <?php if (!empty($a['afficher_telephone']) && !empty($a['telephone'])
+            || !empty($a['afficher_email']) && !empty($a['email'])): ?>
+            <?php $contact = $a; ?>
+            <?php $contactModalId = 'contactModal-annonce'; ?>
+            <?php require 'php/modal_contact.php'; ?>
+        <?php endif; ?>
     </div>
 <?php endif; ?>
 

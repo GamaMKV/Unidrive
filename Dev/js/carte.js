@@ -17,8 +17,25 @@ if (div) {
         points.push(point);
     });
 
-    L.polyline(points, { color: 'blue', weight: 2 }).addTo(carte);
+    const depart = lieux[0];
+    const arrivee = lieux[1];
+    const url = `https://data.geopf.fr/navigation/itineraire?resource=bdtopo-osrm&start=${depart.lon},${depart.lat}&end=${arrivee.lon},${arrivee.lat}`;
 
-    // Position de la map
+    fetch(url)
+        .then(reponse => {
+            if (!reponse.ok) {
+                throw new Error(`Erreur HTTP ${reponse.status}`);
+            }
+            return reponse.json();
+        })
+        .then(donnees => {
+            const itineraire = L.geoJSON(donnees.geometry, {
+                style: { color: 'blue', weight: 4 }
+            }).addTo(carte);
+            carte.fitBounds(itineraire.getBounds(), { padding: [40, 40] });
+        })
+        .catch(erreur => console.error('Impossible de charger l’itinéraire.', erreur));
+
+    // Modif le pading si ca bug encore
     carte.fitBounds(points, { padding: [40, 40] });
 }
