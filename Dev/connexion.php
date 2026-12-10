@@ -28,10 +28,10 @@ require 'php/entete.php';
 <form method="post" action="php/validation_connection.php">
     <div class="carte-connexion">
         <p>
-            <label>E-mail(Universitaire)<br><input type="email" name="email" required></label>
+            <div class="ligne-fomulaire">E-mail(Universitaire)<br><input type="email" name="email" required></div>
         </p>
         <p>
-            <label>Mot de passe<br><input type="password" name="mot_de_passe" required></label>
+            <div class="ligne-fomulaire">Mot de passe<br><input type="password" name="mot_de_passe" required></div>
         </p>
     </div>
     <div class="valider-connexion">
@@ -69,32 +69,38 @@ ENT<br>
 <form method="post" action="php/validation_inscription.php">
     <div class="carte-inscription">
         <p>
-            <label>Email (Universitaire)<br><input type="email" name="email" required></label>
+            <div class="ligne-fomulaire">Email (Universitaire)<br><input type="email" name="email" required></div>
         </p>
+
         <p>
-            <label>Mot de passe (6 caractères min.)<br><input type="password" name="mot_de_passe" required></label>
+            <div class="ligne-fomulaire">Mot de passe (6 caractères min.)<br><input type="password" name="mot_de_passe" required></div>
         </p>
+
         <p>
-            <label>Prénom<br><input type="text" name="prenom" required></label>
+            <div class="ligne-fomulaire">Prénom<br><input type="text" name="prenom" required></div>
         </p>
+
         <p>
-            <label>Nom<br><input type="text" name="nom" required></label>
+            <div class="ligne-fomulaire">Nom<br><input type="text" name="nom" required></div>
         </p>
+
         <p>
-            <label>Diplôme
+            <div class="ligne-fomulaire">Diplôme
                 <select name="formation" required>
                     <option value="MMI">MMI</option>
                     <option value="Info">Info</option>
-                </select></label>
+                </select></div>
         </p>
+
         <p>
-            <label>Année
+            <div class="ligne-fomulaire">Année
                 <select name="annee" required>
                     <option value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>
-                </select></label>
+                </select></div>
         </p>
+</div>
     </div>
     <div class="valider-connexion">
         <p>
