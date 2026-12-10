@@ -52,9 +52,11 @@ $utilisateur = utilisateur_connecte();
               <?php endif; ?>
 
               <li class="nav-item">
+              <div style="margin-top:5px;">
                 <a class="btn btn-ud btn-ud-bleu" href="<?= $utilisateur ? 'publier.php' : 'connexion.php' ?>">
                   <span class="texte-centre">Publier un trajet</span>
                 </a>
+              </div>
               </li>
               <?php if ($utilisateur): ?>
                 <li class="nav-item d-none d-lg-flex">

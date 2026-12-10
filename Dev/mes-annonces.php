@@ -41,77 +41,77 @@ require 'php/entete.php';
 <div class="container-fluid">
     <div class="row justify-content-center">
 
-    <?php foreach ($annonces as $a): ?>
-        <div class="col-12 col-md-6 col-lg-4 col-xxl-3">
-        <div class="carte-annonce">
-        <div class="regularite-places">
-            <div class="regularite">
-                <?= $a['regulier'] ? 'Régulier' : 'Ponctuel' ?>
-            </div>
-            <div class="places">
-                <?= $a['places'] ?> place<?= $a['places'] > 1 ? 's' : '' ?> restante<?= $a['places'] > 1 ? 's' : '' ?>
-            </div>
-        </div>
-        <div class="infos-annonce">
-        <h2 style="font: 1.75rem var(--font-H2);"><?= e($a['depart_libelle']) ?> → <?= e($a['arrivee_libelle']) ?></h2>
-        <?php if (!$a['aller_retour']): ?>
-            <p>
-                <img src="img/icons/horloge.svg">
-                Arrivée : <?= e(substr($a['heure'], 0, 5)) ?>
-            </p>
-        <?php endif; ?>
-        <?php if ($a['aller_retour']): ?>
-            <p>
-                <img src="img/icons/horloge.svg">
-                Aller : <?= e(substr($a['heure'], 0, 5)) ?>
-                | Retour : <?= e(substr($a['heure_retour'], 0, 5)) ?>
-            </p>
-        <?php endif; ?>
-        <?php if ($a['regulier']): ?>
-            <p> <img src="img/icons/Calendar.svg"> Du <?= e(date_fr($a['date'])) ?> au <?= e(date_fr($a['date_fin'])) ?> </p>
-            <div class="jours"> Tous les : <?= e(str_replace(',', ', ', $a['jours_semaine'])) ?> </div>
-        <?php else: ?>
-            <p> <img src="img/icons/Calendar.svg"> Le <?= e(date_fr($a['date'])) ?></p>
-        <?php endif; ?>
-        </div>
-        <hr>
-        <form method="post" action="php/actions_annonce.php">
-            <input type="hidden" name="id" value="<?= $a['id'] ?>">
-            <div class="bouton-places">
-                <img src="img/icons/Person.svg">
-                <p style="margin-bottom:5px;">Places restantes</p>
-                <button type="submit" name="action" value="moins">-</button>
-                <?= $a['places'] ?>
-                <button type="submit" name="action" value="plus">+</button>
-            </div>
-            <div class="liste-boutons">
-                <a href="publier.php?modifier=<?= $a['id'] ?>">
-                    <div class="modifier-annonce">
-                        <img src="img/icons/Edit.svg"> Modifier
+        <?php foreach ($annonces as $a): ?>
+            <div class="col-12 col-md-6 col-lg-4 col-xxl-3">
+                <div class="carte-annonce">
+                    <div class="regularite-places">
+                        <div class="regularite">
+                            <?= $a['regulier'] ? 'Régulier' : 'Ponctuel' ?>
+                        </div>
+                        <div class="places">
+                            <?= $a['places'] ?> place<?= $a['places'] > 1 ? 's' : '' ?> restante<?= $a['places'] > 1 ? 's' : '' ?>
+                        </div>
                     </div>
-                </a>
-                <div>
-                    <button type="submit" name="action" value="complet"><img src="img/icons/Done.svg"> Complet</button>
-                </div>
-                <?php if ($a['regulier']): ?>
-                    <div>
-                        <button type="submit" name="action" value="pas_cette_semaine"><img src="img/icons/Pause.svg"> Suspendre</button>
+                    <div class="infos-annonce">
+                        <h2 style="font: 1.75rem var(--font-H2);"><?= e($a['depart_libelle']) ?> → <?= e($a['arrivee_libelle']) ?></h2>
+                        <?php if (!$a['aller_retour']): ?>
+                            <p>
+                                <img src="img/icons/horloge.svg">
+                                Arrivée : <?= e(substr($a['heure'], 0, 5)) ?>
+                            </p>
+                        <?php endif; ?>
+                        <?php if ($a['aller_retour']): ?>
+                            <p>
+                                <img src="img/icons/horloge.svg">
+                                Aller : <?= e(substr($a['heure'], 0, 5)) ?>
+                                | Retour : <?= e(substr($a['heure_retour'], 0, 5)) ?>
+                            </p>
+                        <?php endif; ?>
+                        <?php if ($a['regulier']): ?>
+                            <p> <img src="img/icons/Calendar.svg"> Du <?= e(date_fr($a['date'])) ?> au <?= e(date_fr($a['date_fin'])) ?> </p>
+                            <div class="jours"> Tous les : <?= e(str_replace(',', ', ', $a['jours_semaine'])) ?> </div>
+                        <?php else: ?>
+                            <p> <img src="img/icons/Calendar.svg"> Le <?= e(date_fr($a['date'])) ?></p>
+                        <?php endif; ?>
                     </div>
-                <?php endif; ?>
-                <div>
-                    <button type="submit" name="action" value="supprimer"><img src="img/icons/poubelle.svg"> Supprimer</button>
+                    <hr>
+                    <form method="post" action="php/actions_annonce.php">
+                        <input type="hidden" name="id" value="<?= $a['id'] ?>">
+                        <div class="bouton-places">
+                            <img src="img/icons/Person.svg">
+                            <p style="margin-bottom:5px;">Places restantes</p>
+                            <button type="submit" name="action" value="moins">-</button>
+                            <?= $a['places'] ?>
+                            <button type="submit" name="action" value="plus">+</button>
+                        </div>
+                        <div class="liste-boutons">
+                            <a href="publier.php?modifier=<?= $a['id'] ?>">
+                                <div class="modifier-annonce">
+                                    <img src="img/icons/Edit.svg"> Modifier
+                                </div>
+                            </a>
+                            <div>
+                                <button type="submit" name="action" value="complet"><img src="img/icons/Done.svg"> Complet</button>
+                            </div>
+                            <?php if ($a['regulier']): ?>
+                                <div>
+                                    <button type="submit" name="action" value="pas_cette_semaine"><img src="img/icons/Pause.svg"> Suspendre</button>
+                                </div>
+                            <?php endif; ?>
+                            <div>
+                                <button type="submit" name="action" value="supprimer"><img src="img/icons/poubelle.svg"> Supprimer</button>
+                            </div>
+                        </div>
+                    </form>
                 </div>
             </div>
-        </form>
-        </div>
-        </div>
-    <?php endforeach; ?>
+        <?php endforeach; ?>
     </div>
 
 </div>
 
 
-<div style="text-align: center";>
+<div style="text-align: center" ;>
     <a class="btn btn-ud btn-ud-bleu" href="<?= $u ? 'publier.php' : 'connexion.php' ?>">
         <span class="texte-centre">Publier une nouvelle annonce</span>
     </a>

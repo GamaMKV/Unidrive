@@ -146,13 +146,15 @@ require 'php/entete.php';
                     </div>
                 </div>
                 <div class="preferences">
-                    <ul>
-                        <?php foreach (PREFERENCES as $cle => $libelle): ?>
-                            <?php if (!empty($r[$cle])): ?>
-                                <li class="preference-oui"><?= e($libelle) ?></li>
-                            <?php endif; ?>
-                        <?php endforeach; ?>
-                    </ul>
+                     <div class="preferences">
+                        <ul>
+                            <?php foreach (PREFERENCES as $cle => $libelle): ?>
+                                <?php if (!empty($r[$cle])): ?>
+                                    <li class="preference-oui"><img src="img/icons/<?= e($cle) ?>.svg"></li>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
                 </div>
             </a>
             <?php if (!empty($r['afficher_telephone']) && !empty($r['telephone'])
