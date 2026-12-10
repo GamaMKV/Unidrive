@@ -106,10 +106,11 @@ require 'php/entete.php';
     <?php
     // Les 10 dernières annonces publiées, sans les trajets complets ou déjà passés
     $sql = "SELECT a.id, a.date, a.heure, a.places, a.regulier, a.jours_semaine, a.date_fin,
+               a.afficher_telephone, a.afficher_email,
                a.pref_animaux, a.pref_musique, a.pref_non_fumeur, a.pref_discussion, a.pref_calme,
                a.aller_retour, a.heure_retour,
                l1.libelle AS depart_libelle, l2.libelle AS arrivee_libelle,
-               u.prenom, u.formation, u.annee, u.avatar
+               u.prenom, u.formation, u.annee, u.avatar, u.telephone, u.email
         FROM annonces a
         INNER JOIN lieux l1 ON l1.id = a.depart
         INNER JOIN lieux l2 ON l2.id = a.arrivee
@@ -129,9 +130,10 @@ require 'php/entete.php';
     <div class="container-fluid">
         <div class="row">
             <?php foreach ($resultats as $r): ?>
+                <?php $contactModalId = 'contactModal-' . (int) $r['id']; ?>
                 <div class="col-12 col-md-6 col-lg-4 col-xxl-3">
                     <div class="carte-annonce">
-                        <a href="annonce.php?id=<?= $r['id'] ?>">
+                        <a class="lien-carte-annonce" href="annonce.php?id=<?= $r['id'] ?>">
                             <div class="regularite-places">
                                 <div class="regularite">
                                     <?= $r['regulier'] ? 'Régulier' : 'Ponctuel' ?>
@@ -150,45 +152,56 @@ require 'php/entete.php';
                             <div class="trajet">
                                 <?= e($r['depart_libelle']) ?> <img src="img/icons/Arrow.svg"> <?= e($r['arrivee_libelle']) ?>
                             </div>
-                            <div class="carte-profil-annonce">
-                                <div class="section-gauche">
-                                    <div class="zone-conducteur">
-                                        <div class="avatar-conducteur">
-                                            <img src="img/pdp/<?= e($r['avatar']) ?>">
-                                        </div>
-                                        <div class="infos-conducteur">
-                                            <div class="nom-conducteur">
-                                                <?= e($r['prenom']) ?>
-                                            </div>
-                                            <div class="annee">
-                                                <?= e($r['formation']) ?>, année <?= $r['annee'] ?>
-                                            </div>
-                                            <div class="adresse">
-                                                Adresse (add php)
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="preferences">
-                                        <ul>
-                                            <?php foreach (PREFERENCES as $cle => $libelle): ?>
-                                                <?php if (!empty($r[$cle])): ?>
-                                                    <li class="preference-oui"> <img src="img/icons/<?= e($cle) ?>.svg"></li>
-                                                <?php endif; ?>
-                                            <?php endforeach; ?>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="section-droite">
-                                    <div class="icone-tel">
-                                        <img src="img/icons/telephone.svg">
-                                    </div>
-                                    <div class="icone-email">
-                                        <img src="img/icons/arobase.png">
-                                    </div>
-                                </div>
-                            </div>
                         </a>
+                        <div class="carte-profil-annonce">
+                            <a class="section-gauche lien-conducteur" href="annonce.php?id=<?= $r['id'] ?>">
+                                <div class="zone-conducteur">
+                                    <div class="avatar-conducteur">
+                                        <img src="img/pdp/<?= e($r['avatar']) ?>">
+                                    </div>
+                                    <div class="infos-conducteur">
+                                        <div class="nom-conducteur">
+                                            <?= e($r['prenom']) ?>
+                                        </div>
+                                        <div class="annee">
+                                            <?= e($r['formation']) ?>, année <?= $r['annee'] ?>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="preferences">
+                                    <ul>
+                                        <?php foreach (PREFERENCES as $cle => $libelle): ?>
+                                            <?php if (!empty($r[$cle])): ?>
+                                                <li class="preference-oui"><img src="img/icons/<?= e($cle) ?>.svg"></li>
+                                            <?php endif; ?>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
+                            </a>
+                            <?php if (!empty($r['afficher_telephone']) && !empty($r['telephone'])
+                                || !empty($r['afficher_email']) && !empty($r['email'])): ?>
+                                <div class="section-droite">
+                                    <?php if (!empty($r['afficher_telephone']) && !empty($r['telephone'])): ?>
+                                        <button type="button" class="icone-tel" aria-label="Afficher le téléphone"
+                                            data-bs-toggle="modal" data-bs-target="#<?= e($contactModalId) ?>">
+                                            <img src="img/icons/telephone.svg" alt="">
+                                        </button>
+                                    <?php endif; ?>
+                                    <?php if (!empty($r['afficher_email']) && !empty($r['email'])): ?>
+                                        <button type="button" class="icone-email" aria-label="Afficher l'adresse e-mail"
+                                            data-bs-toggle="modal" data-bs-target="#<?= e($contactModalId) ?>">
+                                            <img src="img/icons/arobase.png" alt="">
+                                        </button>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
+                            </div>
                     </div>
+                    <?php if (!empty($r['afficher_telephone']) && !empty($r['telephone'])
+                        || !empty($r['afficher_email']) && !empty($r['email'])): ?>
+                        <?php $contact = $r; ?>
+                        <?php require 'php/modal_contact.php'; ?>
+                    <?php endif; ?>
 
                 </div>
             <?php endforeach; ?>
@@ -250,4 +263,5 @@ require 'php/entete.php';
         }
     });
 </script>
+<?php require 'php/modal_contact.php'; ?>
 <?php require 'php/pied.php'; ?>

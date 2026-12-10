@@ -46,6 +46,7 @@
 </footer>
 
 <script src="bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/contact.js?v=<?= filemtime(__DIR__ . '/../js/contact.js') ?>"></script>
 </body>
 
 </html>
