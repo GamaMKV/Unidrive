@@ -14,4 +14,19 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('input[name="aller_retour"]').forEach(r => r.addEventListener('change', majRetour));
     majRegulier();
     majRetour();
+
+    const placesInput = document.getElementById('places');
+    const placesDisplay = document.getElementById('places-affichage');
+    document.querySelectorAll('[data-places-delta]').forEach(button => {
+        button.addEventListener('click', () => {
+            const min = Number(placesInput.dataset.min);
+            const max = Number(placesInput.dataset.max);
+            const current = Number.parseInt(placesInput.value, 10);
+            const value = Number.isFinite(current) ? current : min;
+            const delta = Number(button.dataset.placesDelta);
+            const places = Math.max(min, Math.min(max, value + delta));
+            placesInput.value = String(places);
+            placesDisplay.textContent = String(places);
+        });
+    });
 });
