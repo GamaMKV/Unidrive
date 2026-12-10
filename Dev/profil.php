@@ -45,41 +45,42 @@ require 'php/entete.php';
         <strong>Erreur :</strong> <?= e($erreur) ?>
     </p>
 <?php endif; ?>
-<div class="carte-profil">
-    <div class="banniere" style="background-color: <?= e($couleurBanniere) ?>;"></div>
-    <div class="avatar">
-        <img src="img/pdp/<?= e($p['avatar']) ?>" alt="Avatar de <?= e($p['prenom']) ?>">
-    </div>
-    <div class="zone-nom-bio">
-        <div class="zone-nom">
-            <h2><?= e($p['prenom']) ?> <?= e($p['nom']) ?></h2>
-            <p><?= e($p['formation']) ?>, année <?= e($p['annee']) ?></p>
+<div class="container my-4">
+    <div class="card carte-profil mx-auto">
+        <div class="banniere" style="background-color: <?= e($couleurBanniere) ?>;"></div>
+        <div class="avatar mx-auto mx-md-0">
+            <img src="img/pdp/<?= e($p['avatar']) ?>" alt="Avatar de <?= e($p['prenom']) ?>">
         </div>
-        <div class="biographie">
-            <?= e($p['bio']) ?>
+        <div class="card-body">
+            <div class="row g-3 zone-nom-bio">
+                <div class="col-12 col-md-7 zone-nom">
+                    <h2><?= e($p['prenom']) ?> <?= e($p['nom']) ?></h2>
+                    <p><?= e($p['formation']) ?>, année <?= e($p['annee']) ?></p>
+                </div>
+                <div class="col-12 col-md-5 biographie">
+                    <?= e($p['bio']) ?>
+                </div>
+            </div>
+            <hr>
+            <div class="zone-preferences preferences">
+                <ul>
+                    <?php foreach (PREFERENCES as $cle => $libelle): ?>
+                        <?php if (!empty($p[$cle])): ?>
+                            <li class="preference-oui">
+                                <img src="img/icons/<?= e($cle) ?>.svg">
+                            </li>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+
+            <div class="d-flex justify-content-center">
+                <a class="btn-ud btn-ud-bleu" data-bs-toggle="modal" data-bs-target="#ModifProfil">
+                    <span class="texte-centre">Modifier son profil</span>
+                </a>
+            </div>
         </div>
     </div>
-    <hr>
-    <div class="zone-preferences preferences">
-        <ul>
-            <?php foreach (PREFERENCES as $cle => $libelle): ?>
-                <?php if (!empty($p[$cle])): ?>
-                    <li class="preference-oui">
-                        <img src="img/icons/<?= e($cle) ?>.svg">
-                    </li>
-                <?php endif; ?>
-            <?php endforeach; ?>
-        </ul>
-    </div>
-
-    <div class="d-flex justify-content-center">
-        <a class="btn-ud btn-ud-bleu" data-bs-toggle="modal" data-bs-target="#ModifProfil">
-            <span class="texte-centre">Modifier son profil</span>
-        </a>
-    </div>
-
-
-
 </div>
 
 <div class="modal fade" id="ModifProfil" tabindex="-1" aria-hidden="true">

@@ -65,8 +65,8 @@
     --h2: 2.5rem var(--font-H2);
     --texte: 1.25rem var(--font-texte);
     --texte-italique: 1.25rem var(--font-texte-italique);
-    --texte-gras: 1.5rem var(--font-texte-gras);
-    --texte-noir: 1.75rem var(--font-texte-noir);
+    --texte-gras: 1.25rem var(--font-texte-gras);
+    --texte-noir: 1.5rem var(--font-texte-noir);
 
 
 
@@ -647,7 +647,7 @@
     background-color: var(--ud-beige);
     border-radius: var(--rayon-pillule);
     padding: 20px;
-    min-width: 300px;
+    width: 100%;
     max-width: 350px;
     margin: 20px auto;
     position: relative;
@@ -693,7 +693,7 @@
     background-color: var(--ud-jaune);
     border-radius: var(--rayon-pillule);
     padding: 20px;
-    min-width: 300px;
+    width: 100%;
     max-width: 350px;
     margin: 20px auto;
     position: relative;
@@ -707,6 +707,20 @@
   }
 
   .ligne-fomulaire {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .ligne-fomulaire label {
+    display: block;
+  }
+
+  .separateur-connexion {
+    width: 2px;
+    background-color: var(--ud-gris-clair);
+  }
+
+  .carte-inscription select {
     width: 100%;
   }
 
@@ -727,10 +741,8 @@
     border: 10px solid var(--ud-jaune);
     background-color: var(--ud-blanc);
     border-radius: var(--rayon-carte);
-    padding: 10px;
-    min-width: 300px;
-    max-width: 350px;
-    margin: 20px auto;
+    width: 100%;
+    max-width: 720px;
   }
 
   .banniere {
@@ -746,7 +758,6 @@
     border-radius: 50%;
     object-fit: cover;
     background-color: var(--ud-bleu);
-    margin-left: 5%;
     margin-top: -40px;
   }
 
@@ -759,25 +770,15 @@
   }
 
   .zone-nom-bio {
-    margin-left: 5%;
-    margin-right: 5%;
-    display: flex;
-  }
-
-  .zone-nom {
-    width: 60%;
+    align-items: center;
   }
 
   .zone-nom p {
-    margin-top: -10px;
+    margin-bottom: 0;
   }
 
   .biographie {
-    display: flex;
-    width: 40%;
-    height: 100px;
     font: var(--texte-italique);
-    align-items: center;
   }
 
   .zone-preferences ul {
@@ -1140,6 +1141,11 @@
     width: auto;
     margin-left: 10px;
 
+  }
+
+  .icone-profil-header {
+    width: 30px;
+    height: 30px;
   }
 
   .half-logo {

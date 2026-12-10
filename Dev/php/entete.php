@@ -39,10 +39,12 @@ $utilisateur = utilisateur_connecte();
             <div class="ligne-menu-header"></div>
           </div>
 
-          <div class="contenu-header">
+          <div class="contenu-header ms-lg-auto">
             <ul class="navbar-nav">
               <?php if ($utilisateur): ?>
-                <li class="nav-item"><a class="nav-link" href="profil.php"><span class="texte-centre">Mon profil</span></a></li>
+                <li class="nav-item d-lg-none">
+                  <a class="nav-link" href="profil.php"><span class="texte-centre">Mon profil</span></a>
+                </li>
                 <li class="nav-item"><a class="nav-link" href="mes-annonces.php"><span class="texte-centre">Mes annonces</span></a></li>
                 <li class="nav-item"><a class="nav-link" href="php/deconnexion.php"><span class="texte-centre">Déconnexion</span></a></li>
               <?php else: ?>
@@ -54,6 +56,13 @@ $utilisateur = utilisateur_connecte();
                   <span class="texte-centre">Publier un trajet</span>
                 </a>
               </li>
+              <?php if ($utilisateur): ?>
+                <li class="nav-item d-none d-lg-flex">
+                  <a class="nav-link" href="profil.php" aria-label="Mon profil">
+                    <img src="img/icons/Person.svg" class="icone-profil-header" alt="">
+                  </a>
+                </li>
+              <?php endif; ?>
             </ul>
           </div>
 

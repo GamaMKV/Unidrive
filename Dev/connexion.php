@@ -19,93 +19,93 @@ require 'php/entete.php';
 </div>
 
 
-<h2 style="text-align: center;"> Se connecter </h2>
-<?php if (!empty($_GET['erreur'])): ?>
-    <p>
-        <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
-    </p>
-<?php endif; ?>
-<form method="post" action="php/validation_connection.php">
-    <div class="carte-connexion">
-        <p>
-            <div class="ligne-fomulaire">E-mail(Universitaire)<br><input type="email" name="email" required></div>
-        </p>
-        <p>
-            <div class="ligne-fomulaire">Mot de passe<br><input type="password" name="mot_de_passe" required></div>
-        </p>
-    </div>
-    <div class="valider-connexion">
-        <p>
-            <input type="submit" value="Valider">
-        </p>
-    </div>
-</form>
+<div class="container">
+    <div class="row align-items-stretch">
+        <section class="col-12 col-lg-5">
+            <h2 class="text-center">Se connecter</h2>
+            <?php if (!empty($_GET['erreur'])): ?>
+                <p><strong>Erreur :</strong> <?= e($_GET['erreur']) ?></p>
+            <?php endif; ?>
+            <form method="post" action="php/validation_connection.php">
+                <div class="carte-connexion">
+                    <div class="ligne-fomulaire">
+                        <label for="email-connexion">E-mail universitaire</label>
+                        <input type="email" id="email-connexion" name="email" required>
+                    </div>
+                    <div class="ligne-fomulaire">
+                        <label for="mdp-connexion">Mot de passe</label>
+                        <input type="password" id="mdp-connexion" name="mot_de_passe" required>
+                    </div>
+                </div>
+                <div class="valider-connexion">
+                    <input type="submit" value="Valider">
+                </div>
+            </form>
 
-<h2 style="text-align: center;">Connexion Rapide</h2>
-<div class="bouton-connexion-rapide">
-ENT<br>
-<img src="img/icons/amu-noir.svg" alt="amU" style="scale: 1.25;">
+            <h2 class="text-center">Connexion rapide</h2>
+            <div class="bouton-connexion-rapide">
+                ENT<br>
+                <img src="img/icons/amu-noir.svg" alt="amU" style="scale: 1.25;">
+            </div>
+            <p class="text-center border border-dark p-2 mx-auto bg-light" style="max-width: 250px;">
+                <small>Comptes tests : <br><span class="user-select-all">user1@etu.univ-amu.fr</span>/<span
+                        class="user-select-all">user111</span>,<br><span class="user-select-all">user2@etu.univ-amu.fr</span>/<span
+                        class="user-select-all">user222</span></small>
+            </p>
+        </section>
+
+        <div class="d-none d-lg-flex col-lg-1 justify-content-center">
+            <div class="separateur-connexion"></div>
+        </div>
+        <div class="col-12 d-lg-none">
+            <hr class="my-4">
+        </div>
+
+        <section class="col-12 col-lg-6">
+            <p class="text-center italique">Vous n'avez pas de compte ?</p>
+            <h2 id="inscription" class="text-center">S'inscrire</h2>
+            <?php if (!empty($_GET['erreur_inscription'])): ?>
+                <p><strong>Erreur :</strong> <?= e($_GET['erreur_inscription']) ?></p>
+            <?php endif; ?>
+            <form method="post" action="php/validation_inscription.php">
+                <div class="carte-inscription">
+                    <div class="ligne-fomulaire">
+                        <label for="email-inscription">E-mail universitaire</label>
+                        <input type="email" id="email-inscription" name="email" required>
+                    </div>
+                    <div class="ligne-fomulaire">
+                        <label for="mdp-inscription">Mot de passe (6 caractères min.)</label>
+                        <input type="password" id="mdp-inscription" name="mot_de_passe" required>
+                    </div>
+                    <div class="ligne-fomulaire">
+                        <label for="prenom-inscription">Prénom</label>
+                        <input type="text" id="prenom-inscription" name="prenom" required>
+                    </div>
+                    <div class="ligne-fomulaire">
+                        <label for="nom-inscription">Nom</label>
+                        <input type="text" id="nom-inscription" name="nom" required>
+                    </div>
+                    <div class="ligne-fomulaire">
+                        <label for="formation-inscription">Diplôme</label>
+                        <select id="formation-inscription" name="formation" required>
+                            <option value="MMI">MMI</option>
+                            <option value="Info">Info</option>
+                        </select>
+                    </div>
+                    <div class="ligne-fomulaire">
+                        <label for="annee-inscription">Année</label>
+                        <select id="annee-inscription" name="annee" required>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="valider-connexion">
+                    <input type="submit" value="Valider">
+                </div>
+            </form>
+        </section>
+    </div>
 </div>
-<p
-    style="text-align: center; border: 1px solid black; padding: 10px; margin: auto; max-width: 250px; background-color: #f8f9fa;">
-    <style>
-        .select {
-            user-select: all;
-        }
-    </style>
-    <small>Comptes tests : <br><span class="select">user1@etu.univ-amu.fr</span>/<span
-            class="select">user111</span>,<br><span class="select">user2@etu.univ-amu.fr</span>/<span
-            class="select">user222</span></small>
-
-</p>
-<hr style="margin-top: 20px;">
-<p style="text-align: center;" class="italique">Vous n'avez pas de compte ? </p>
-<h2 id="inscription" style="text-align: center;">S'inscrire</h2>
-<?php if (!empty($_GET['erreur_inscription'])): ?>
-    <p>
-        <strong>Erreur :</strong> <?= e($_GET['erreur_inscription']) ?>
-    </p>
-<?php endif; ?>
-<form method="post" action="php/validation_inscription.php">
-    <div class="carte-inscription">
-        <p>
-            <div class="ligne-fomulaire">Email (Universitaire)<br><input type="email" name="email" required></div>
-        </p>
-
-        <p>
-            <div class="ligne-fomulaire">Mot de passe (6 caractères min.)<br><input type="password" name="mot_de_passe" required></div>
-        </p>
-
-        <p>
-            <div class="ligne-fomulaire">Prénom<br><input type="text" name="prenom" required></div>
-        </p>
-
-        <p>
-            <div class="ligne-fomulaire">Nom<br><input type="text" name="nom" required></div>
-        </p>
-
-        <p>
-            <div class="ligne-fomulaire">Diplôme
-                <select name="formation" required>
-                    <option value="MMI">MMI</option>
-                    <option value="Info">Info</option>
-                </select></div>
-        </p>
-
-        <p>
-            <div class="ligne-fomulaire">Année
-                <select name="annee" required>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                </select></div>
-        </p>
-</div>
-    </div>
-    <div class="valider-connexion">
-        <p>
-            <input type="submit" value="Valider">
-        </p>
-    </div>
-</form>
 <?php require 'php/pied.php'; ?>
