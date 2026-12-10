@@ -79,6 +79,9 @@ require 'php/entete.php';
                     <span class="texte-centre">Modifier son profil</span>
                 </a>
             </div>
+
+            <li class="nav-item"><a class="nav-link" href="php/deconnexion.php"><span class="texte-centre">Déconnexion</span></a></li>
+
         </div>
     </div>
 </div>
