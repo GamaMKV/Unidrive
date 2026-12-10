@@ -142,10 +142,21 @@ function geocoder($adresse) {
     return [$lat, $lon, $lieu['properties']['city'] ?? ''];
 }
 
-// Résout un lieu choisi dans un select (id, "nouveau") et crée le lieu si besoin.
+// Résout un lieu choisi dans un select (id, "nouveau") ou saisi dans le datalist.
 // À appeler dans une transaction, pour annuler la création du lieu en cas d'erreur.
 function resoudre_lieu($pdo, $champ, $libelle_champ, &$erreurs) {
     $choix = champ($_POST, $champ);
+    if ($choix === '' && champ($_POST, $champ . '_libelle') !== '') {
+        $libelle = champ($_POST, $champ . '_libelle');
+        $st = $pdo->prepare('SELECT id FROM lieux WHERE libelle = :l ORDER BY id LIMIT 1');
+        $st->execute([':l' => $libelle]);
+        $id = $st->fetchColumn();
+        if ($id !== false) {
+            return (int)$id;
+        }
+        $choix = 'nouveau';
+    }
+
     if ($choix == 'nouveau') {
         $libelle = champ($_POST, $champ . '_libelle'); // nom affiché, ex. : Lidl
         $adresse = champ($_POST, $champ . '_adresse'); // sert seulement à trouver les coordonnées
