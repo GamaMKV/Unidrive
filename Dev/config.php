@@ -12,6 +12,12 @@ date_default_timezone_set('Europe/Paris');
 
 define('JOURS', ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim']);
 define('AVATARS', ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg', '8.jpg', '9.jpg']);
+define('COULEURS_BANNIERE', [
+    'jaune' => '#fff0a6',
+    'bleu' => 'rgb(171, 215, 255)',
+    'vert' => '#c4f1cc',
+    'rose' => '#ebc3c3',
+]);
 define('PREFERENCES', [
     'pref_animaux' => 'Animaux',
     'pref_musique' => 'Musique',

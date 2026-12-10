@@ -608,6 +608,7 @@ CREATE TABLE `utilisateurs` (
   `annee` tinyint(4) NOT NULL CHECK (`annee` between 1 and 3),
   `adresse` varchar(50) NOT NULL,
   `avatar` varchar(100) NOT NULL DEFAULT '1.jpg',
+  `couleur_banniere` varchar(20) NOT NULL DEFAULT 'jaune',
   `bio` text DEFAULT NULL,
   `vehicule` varchar(100) DEFAULT NULL,
   `pref_animaux` tinyint(1) NOT NULL DEFAULT 1,

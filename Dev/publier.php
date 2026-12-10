@@ -175,30 +175,31 @@ if (isset($_SESSION['erreurs'])) {
                     </div>
                     <div id="section-retour">
                         <div class="modif-heure-arrivee">
-                            <label>Retour</label><input type="time" name="heure_retour" value="<?= e($d['heure_retour']) ?>">
+                            <label>Retour</label><input type="time" name="heure_retour"
+                                value="<?= e($d['heure_retour']) ?>">
                         </div>
                     </div>
                 </div>
                 <div class="demande-retour">
                     <div class="form-check form-switch switch-jaune">
-                        <input class="form-check-input" type="checkbox" id="aller_retour" name="aller_retour" value="oui"
-                            <?= checked($d['aller_retour'] == 'oui') ?>>
+                        <input class="form-check-input" type="checkbox" id="aller_retour" name="aller_retour"
+                            value="oui" <?= checked($d['aller_retour'] == 'oui') ?>>
                         <label class="form-check-label" for="aller_retour">Trajet retour ?</label>
                     </div>
                     <hr>
                 </div>
             </div>
             <div id="section-regulier" style="<?= $d['type_trajet'] === 'regulier' ? '' : 'display:none' ?>">
-                    <div class="jours-semaine">
-                        <?php foreach ($noms_jours as $code => $nom): ?>
-                            <input type="checkbox" id="jour-<?= e($code) ?>" name="jours[]" value="<?= e($code) ?>"
-                                <?= checked(in_array($code, $d['jours'])) ?>>
-                            <label for="jour-<?= e($code) ?>" title="<?= e($nom) ?>">
-                                <span aria-hidden="true"><?= e(substr($nom, 0, 1)) ?></span>
-                                <span class="visually-hidden"><?= e($nom) ?></span>
-                            </label>
-                        <?php endforeach; ?>
-                    </div>
+                <div class="jours-semaine">
+                    <?php foreach ($noms_jours as $code => $nom): ?>
+                        <input type="checkbox" id="jour-<?= e($code) ?>" name="jours[]" value="<?= e($code) ?>"
+                            <?= checked(in_array($code, $d['jours'])) ?>>
+                        <label for="jour-<?= e($code) ?>" title="<?= e($nom) ?>">
+                            <span aria-hidden="true"><?= e(substr($nom, 0, 1)) ?></span>
+                            <span class="visually-hidden"><?= e($nom) ?></span>
+                        </label>
+                    <?php endforeach; ?>
+                </div>
                 <div class="date-fin">
                     Date de fin<input type="date" name="date_fin" value="<?= e($d['date_fin']) ?>">
                 </div>
@@ -213,32 +214,31 @@ if (isset($_SESSION['erreurs'])) {
                 <p style="margin-bottom:5px;">Places disponibles</p>
                 <button type="button" data-places-delta="-1" aria-label="Retirer une place">-</button>
                 <span id="places-affichage" aria-live="polite"><?= e($d['places']) ?></span>
-                <input type="hidden" id="places" name="places" value="<?= e($d['places']) ?>"
-                    data-min="1" data-max="8">
+                <input type="hidden" id="places" name="places" value="<?= e($d['places']) ?>" data-min="1" data-max="8">
                 <button type="button" data-places-delta="1" aria-label="Ajouter une place">+</button>
-                
+
             </div>
 
             <div class="coordonnees">
                 <hr style="margin-top: 5px;">
                 <div class="form-check form-switch switch-jaune">
                     <input type="hidden" name="afficher_telephone" value="0">
-                    <input class="form-check-input" type="checkbox" id="afficher_telephone"
-                        name="afficher_telephone" value="1" <?= checked($d['afficher_telephone'] == 1) ?>>
+                    <input class="form-check-input" type="checkbox" id="afficher_telephone" name="afficher_telephone"
+                        value="1" <?= checked($d['afficher_telephone'] == 1) ?>>
                     <label class="form-check-label" for="afficher_telephone">Afficher Téléphone</label>
                 </div>
                 <div class="form-check form-switch switch-jaune">
                     <input type="hidden" name="afficher_email" value="0">
-                    <input class="form-check-input" type="checkbox" id="afficher_email"
-                        name="afficher_email" value="1" checked disabled>
+                    <input class="form-check-input" type="checkbox" id="afficher_email" name="afficher_email" value="1"
+                        checked disabled>
                     <label class="form-check-label" for="afficher_email">Afficher Email</label>
                 </div>
             </div>
 
             <div class="bouton-publier">
                 <button type="submit">
-                <img src="img/icons/plus.svg" alt="">
-                <span><?= $d['id_annonce'] ? 'Modifier mon trajet' : 'Publier le trajet' ?></span>
+                    <img src="img/icons/plus.svg" alt="">
+                    <span><?= $d['id_annonce'] ? 'Modifier mon trajet' : 'Publier le trajet' ?></span>
                 </button>
             </div>
 

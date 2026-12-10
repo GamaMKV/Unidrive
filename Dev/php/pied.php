@@ -15,7 +15,7 @@
                                     <img src="img/icons/Cursor.svg" alt="">
                                 </span>
                             </div>
-                            <p>Trouve ton covoiturage ici !</p>
+                            <p>Trouve ton covoiturage ici&nbsp;!</p>
                         </div>
                     </div>
 

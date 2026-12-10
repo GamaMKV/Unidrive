@@ -9,11 +9,23 @@
 require_once 'config.php';
 $titre = 'Mon profil';
 $u = exiger_connexion();
-$st = getPDO()->prepare('SELECT prenom, nom, formation, annee, telephone, bio, vehicule, avatar,
+$st = getPDO()->prepare('SELECT prenom, nom, formation, annee, telephone, bio, vehicule, avatar, couleur_banniere, email,
                               pref_animaux, pref_musique, pref_non_fumeur, pref_discussion, pref_calme
                        FROM utilisateurs WHERE id = :id');
 $st->execute([':id' => $u['id']]);
 $p = $st->fetch();
+$cleCouleurBanniere = $p['couleur_banniere'] ?? 'jaune';
+if (!array_key_exists($cleCouleurBanniere, COULEURS_BANNIERE)) {
+    $cleCouleurBanniere = 'jaune';
+}
+$couleurBanniere = COULEURS_BANNIERE[$cleCouleurBanniere];
+
+$erreurs = [
+    'email' => "l'adresse e-mail doit se terminer par @etu.univ-amu.fr.",
+    'mdp' => "mot de passe actuel incorrect, rien n'a été modifié.",
+    'email_pris' => 'un autre compte utilise déjà cette adresse e-mail.',
+];
+$erreur = $erreurs[champ($_GET, 'erreur')] ?? 'données invalides.';
 require 'php/entete.php';
 ?>
 <div class="zone-h1">
@@ -30,12 +42,14 @@ require 'php/entete.php';
 <?php endif; ?>
 <?php if (isset($_GET['erreur'])): ?>
     <p>
-        <strong>Erreur :</strong> données invalides.
+        <strong>Erreur :</strong> <?= e($erreur) ?>
     </p>
 <?php endif; ?>
 <div class="carte-profil">
-    <div class="banniere"></div>
-    <div class="avatar"></div>
+    <div class="banniere" style="background-color: <?= e($couleurBanniere) ?>;"></div>
+    <div class="avatar">
+        <img src="img/pdp/<?= e($p['avatar']) ?>" alt="Avatar de <?= e($p['prenom']) ?>">
+    </div>
     <div class="zone-nom-bio">
         <div class="zone-nom">
             <h2><?= e($p['prenom']) ?> <?= e($p['nom']) ?></h2>
@@ -46,20 +60,22 @@ require 'php/entete.php';
         </div>
     </div>
     <hr>
-    <div class="zone-preferences">
+    <div class="zone-preferences preferences">
         <ul>
             <?php foreach (PREFERENCES as $cle => $libelle): ?>
-                <li class="<?= $p[$cle] ? 'preference-oui' : 'preference-non' ?>">
-                    <?= e($libelle) ?>
-                </li>
-
+                <?php if (!empty($p[$cle])): ?>
+                    <li class="preference-oui">
+                        <img src="img/icons/<?= e($cle) ?>.svg">
+                    </li>
+                <?php endif; ?>
             <?php endforeach; ?>
         </ul>
     </div>
 
-    <div style="display:flex; justify-content: center;">
-    <a class="btn-ud btn-ud-bleu" data-bs-toggle="modal" data-bs-target="#ModifProfil" data-bs-whatever="@mdo"><span
-            class="texte-centre">Modifier son profil</span></a>
+    <div class="d-flex justify-content-center">
+        <a class="btn-ud btn-ud-bleu" data-bs-toggle="modal" data-bs-target="#ModifProfil">
+            <span class="texte-centre">Modifier son profil</span>
+        </a>
     </div>
 
 
@@ -67,7 +83,7 @@ require 'php/entete.php';
 </div>
 
 <div class="modal fade" id="ModifProfil" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
                 <h1 class="modal-title fs-5">Modifier le profil</h1>
@@ -76,87 +92,110 @@ require 'php/entete.php';
 
 
             <div class="modal-body">
-                <form method="post" action="php/validation_profil.php">
+                <form id="form-modif-profil" method="post" action="php/validation_profil.php">
                     <div class="mb-3">
-                        <p><label>Prénom : <input type="text" name="prenom" value="<?= e($p['prenom']) ?>"
-                                    required></label></p>
+                        <label for="prenom" class="form-label">Prénom</label>
+                        <input type="text" class="form-control" id="prenom" name="prenom"
+                            value="<?= e($p['prenom']) ?>" required>
                     </div>
 
                     <div class="mb-3">
-                        <p><label>Nom : <input type="text" name="nom" value="<?= e($p['nom']) ?>" required></label></p>
+                        <label for="nom" class="form-label">Nom</label>
+                        <input type="text" class="form-control" id="nom" name="nom"
+                            value="<?= e($p['nom']) ?>" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label for="formation" class="form-label">Diplôme</label>
+                            <select class="form-select" id="formation" name="formation">
+                                <option value="MMI" <?= selected($p['formation'] == "MMI") ?>>MMI</option>
+                                <option value="Info" <?= selected($p['formation'] == "Info") ?>>Info</option>
+                            </select>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label for="annee" class="form-label">Année</label>
+                            <select class="form-select" id="annee" name="annee">
+                                <option value="1" <?= selected($p['annee'] == "1") ?>>1</option>
+                                <option value="2" <?= selected($p['annee'] == "2") ?>>2</option>
+                                <option value="3" <?= selected($p['annee'] == "3") ?>>3</option>
+                            </select>
+                        </div>
                     </div>
 
                     <div class="mb-3">
-                        <p>
-                            <label>Diplôme :
-                                <select name="formation">
-                                    <option value="MMI" <?= selected($p['formation'] == "MMI") ?>>MMI</option>
-                                    <option value="Info" <?= selected($p['formation'] == "Info") ?>>Info</option>
-                                </select></label>
-                        </p>
+                        <label for="telephone" class="form-label">Téléphone</label>
+                        <input type="tel" class="form-control" id="telephone" name="telephone"
+                            value="<?= e($p['telephone']) ?>">
                     </div>
 
                     <div class="mb-3">
-                        <p>
-                            <label>Année :
-                                <select name="annee">
-                                    <option value="1" <?= selected($p['annee'] == "1") ?>>1</option>
-                                    <option value="2" <?= selected($p['annee'] == "2") ?>>2</option>
-                                    <option value="3" <?= selected($p['annee'] == "3") ?>>3</option>
-                                </select></label>
-                        </p>
+                        <label for="bio" class="form-label">Biographie</label>
+                        <textarea class="form-control" id="bio" name="bio" rows="3"><?= e($p['bio']) ?></textarea>
                     </div>
 
                     <div class="mb-3">
-                        <p><label>Téléphone : <input type="tel" name="telephone"
-                                    value="<?= e($p['telephone']) ?>"></label></p>
+                        <label for="vehicule" class="form-label">Véhicule</label>
+                        <input type="text" class="form-control" id="vehicule" name="vehicule"
+                            value="<?= e($p['vehicule']) ?>">
                     </div>
 
                     <div class="mb-3">
-                        <p><label>Bio : <textarea name="bio"><?= e($p['bio']) ?></textarea></label></p>
-                    </div>
-
-                    <div class="mb-3">
-                        <p><label>Véhicule : <input type="text" name="vehicule"
-                                    value="<?= e($p['vehicule']) ?>"></label></p>
-                    </div>
-
-                    <div class="mb-3 carte-preferences">
-                        <fieldset>
-                            <legend>Préférences</legend>
-                            <?php foreach (PREFERENCES as $cle => $libelle): ?>
-                                <p>
-                                    <?= e($libelle) ?> :
-                                    <label><input type="radio" name="<?= $cle ?>" value="1" <?= checked($p[$cle] == 1) ?>>
-                                        Oui</label>
-                                    <label><input type="radio" name="<?= $cle ?>" value="0" <?= checked($p[$cle] == 0) ?>>
-                                        Non</label>
-                                </p>
+                        <label for="couleur_banniere" class="form-label">Couleur de la bannière</label>
+                        <select class="form-select" id="couleur_banniere" name="couleur_banniere">
+                            <?php foreach (array_keys(COULEURS_BANNIERE) as $nom): ?>
+                                <option value="<?= e($nom) ?>" <?= selected($cleCouleurBanniere == $nom) ?>>
+                                    <?= e(ucfirst($nom)) ?>
+                                </option>
                             <?php endforeach; ?>
-                        </fieldset>
+                        </select>
                     </div>
 
                     <div class="mb-3">
-                        <fieldset>
-                            <legend>Avatar</legend>
-                                <?php foreach (AVATARS as $av): ?>
-                                <label><input type="radio" name="avatar" value="<?= e($av) ?>" <?= checked($p['avatar'] == $av) ?>>
-                                        <?= e($av) ?>
-                                </label>
-                                <?php endforeach; ?>
-                        </fieldset>
+                        <label for="avatar" class="form-label">Avatar</label>
+                        <div class="row row-cols-3 g-2">
+                            <?php foreach (AVATARS as $av): ?>
+                                <div class="col">
+                                    <label class="d-block text-center">
+                                        <input class="form-check-input d-block mx-auto mb-1" type="radio"
+                                            name="avatar" value="<?= e($av) ?>"
+                                            <?= checked($p['avatar'] == $av) ?>>
+                                        <img src="img/pdp/<?= e($av) ?>" class="rounded-circle border"
+                                            width="56" height="56"
+                                            alt="Avatar <?= e(pathinfo($av, PATHINFO_FILENAME)) ?>">
+                                    </label>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
                     </div>
 
-
+                    <div class="mb-3">
+                        <p class="fw-semibold">Préférences</p>
+                        <?php foreach (PREFERENCES as $cle => $libelle): ?>
+                            <div class="row align-items-center preference-modification">
+                                <span class="col-6"><?= e($libelle) ?></span>
+                                <div class="col-6 d-flex justify-content-center">
+                                    <div class="slider slider-preference">
+                                        <input type="radio" id="<?= e($cle) ?>-oui" name="<?= e($cle) ?>" value="1"
+                                            <?= checked($p[$cle] == 1) ?>>
+                                        <label for="<?= e($cle) ?>-oui">Oui</label>
+                                        <input type="radio" id="<?= e($cle) ?>-non" name="<?= e($cle) ?>" value="0"
+                                            <?= checked($p[$cle] == 0) ?>>
+                                        <label for="<?= e($cle) ?>-non">Non</label>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </form>
             </div>
             <div class="modal-footer">
-                <a class="btn-ud btn-ud-rouge-clair" data-bs-dismiss="modal"><span
-                        class="texte-centre">Fermer</span></a>
-                <input type="submit" value="Enregistrer" class="btn-ud btn-ud-bleu"></input>
+                <a class="btn-ud btn-ud-rouge-clair" data-bs-dismiss="modal">
+                    <span class="texte-centre">Fermer</span>
+                </a>
+                <input type="submit" value="Enregistrer" class="btn-ud btn-ud-bleu" form="form-modif-profil">
             </div>
-            </form>
         </div>
     </div>
-</div>
 </div>
 <?php require 'php/pied.php'; ?>

@@ -51,7 +51,7 @@ require 'php/entete.php';
                 <p><b>Ne fais pas la route seul jusqu’à l’IUT</b><br>
                     UNIDRIVE connecte les étudiants
                     de l’IUT d’Arles pour partager les trajets du quotidien.
-                    Propose un covoiturage ou cherche-en un !</p>
+                    Propose un covoiturage ou cherche-en un&nbsp;!</p>
             </div>
         </div>
 
