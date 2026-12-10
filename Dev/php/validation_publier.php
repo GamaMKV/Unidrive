@@ -20,7 +20,6 @@ if ($idAnnonce) {
 $regulier = champ($_POST, 'type_trajet') == 'regulier';
 $date = champ($_POST, 'date');
 $heure = champ($_POST, 'heure');
-$duree = champ($_POST, 'duree'); // en minutes, facultatif
 $dateFin = $regulier ? champ($_POST, 'date_fin') : '';
 $jours = $regulier ? array_values(array_intersect(JOURS, (array)($_POST['jours'] ?? []))) : [];
 $aller = champ($_POST, 'aller_retour') == 'oui';
@@ -44,11 +43,6 @@ if (!$heureOk) {
     $erreurs[] = 'Heure de départ invalide.';
 } elseif (!$idAnnonce && !$regulier && $date == $aujourdhui && $heure < date('H:i')) {
     $erreurs[] = "L'heure de départ est déjà passée.";
-}
-
-// Durée estimée du trajet
-if ($duree !== '' && (!ctype_digit($duree) || (int)$duree < 1 || (int)$duree > 600)) {
-    $erreurs[] = 'La durée du trajet doit être un nombre de minutes entre 1 et 600.';
 }
 
 // Trajet régulier
@@ -115,7 +109,6 @@ $donnees = [
     'date_fin' => $regulier ? $dateFin : null,
     'jours_semaine' => $regulier ? implode(',', $jours) : null,
     'heure' => $heure,
-    'duree' => $duree !== '' ? (int)$duree : null,
     'aller_retour' => $aller ? 1 : 0,
     'heure_retour' => $aller ? $heureRetour : null,
     'places' => $places,

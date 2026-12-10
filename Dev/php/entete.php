@@ -42,11 +42,11 @@ $utilisateur = utilisateur_connecte();
           <div class="contenu-header">
             <ul class="navbar-nav">
               <?php if ($utilisateur): ?>
-                <li class="nav-item"><a class="nav-link" href="profil.php">Mon profil</a></li>
-                <li class="nav-item"><a class="nav-link" href="mes-annonces.php">Mes annonces</a></li>
-                <li class="nav-item"><a class="nav-link" href="php/deconnexion.php">Déconnexion</a></li>
+                <li class="nav-item"><a class="nav-link" href="profil.php"><span class="texte-centre">Mon profil</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="mes-annonces.php"><span class="texte-centre">Mes annonces</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="php/deconnexion.php"><span class="texte-centre">Déconnexion</span></a></li>
               <?php else: ?>
-                <li class="nav-item"><a class="nav-link" href="connexion.php">Se connecter</a></li>
+                <li class="nav-item"><a class="nav-link" href="connexion.php"><span class="texte-centre">Se connecter</span></a></li>
               <?php endif; ?>
 
               <li class="nav-item">

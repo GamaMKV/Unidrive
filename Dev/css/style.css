@@ -327,12 +327,13 @@
   .carte-annonce {
     width: 90%;
     margin-inline: auto;
-    margin-bottom: 10px;
+    margin: 20px;
     padding: 5px;
     border: solid 5px var(--ud-jaune);
     background-color: var(--ud-blanc);
     border-radius: var(--rayon-carte);
     max-width: 400px;
+    min-width: 330px;
   }
 
   .carte-criteres {
@@ -705,6 +706,8 @@
     border-radius: 5px;
   }
 
+
+
   /* Mes annonces */
 
   .carte-annonce .regularite-places {
@@ -1071,6 +1074,7 @@
     background-color: var(--ud-noir);
     color: var(--ud-blanc);
     margin-top: 40px;
+    padding-bottom: 25px;
 
   }
 
@@ -1177,5 +1181,17 @@
       justify-content: center;
       gap: 10px;
     }
+
+    /* Footer PC */
+
+    .footer-ud {
+      padding-bottom: 0px;
+    }
+
+    .carte-footer-ud {
+      margin-bottom: 25px;
+    }
+
+
 
   }

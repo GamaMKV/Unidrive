@@ -83,6 +83,8 @@ require 'php/entete.php';
         <span class="texte-centre">Retour</span>
     </a>
 </div>
+        
+
 <div class="carte-criteres">
     <?php if ($erreur): ?>
         <p>
@@ -99,10 +101,14 @@ require 'php/entete.php';
         <a href="index.php?<?= http_build_query($_GET) ?>">Modifier les critères</a>
     </p>
 </div>
+
 <?php if (empty($erreur) && !$resultats): ?>
     <p>Aucune annonce ne correspond à votre recherche.</p>
 <?php endif; ?>
+
+<div class="container-fluid">
 <?php foreach ($resultats as $r): ?>
+    
     <div class="carte-annonce">
         <a href="annonce.php?id=<?= $r['id'] ?>">
             <div class="regularite-places">
@@ -162,4 +168,5 @@ require 'php/entete.php';
         </a>
     </div>
 <?php endforeach; ?>
+</div>
 <?php require 'php/pied.php'; ?>
