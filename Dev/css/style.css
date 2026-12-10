@@ -276,8 +276,8 @@
   .carte-trouve-ton-trajet input {
     width: 100%;
     border-radius: var(--rayon-pillule);
+    border:1px solid;
   }
-
 
   .choix-depart-arrivee {
     display: flex;
@@ -436,11 +436,11 @@
   }
 
   .annee {
-    font: 1rem var(--font-texte); 
+    font: 1rem var(--font-texte);
   }
 
   .adresse {
-    font: 1rem var(--font-texte-italique); 
+    font: 1rem var(--font-texte-italique);
     margin-top: -5px;
   }
 
@@ -452,7 +452,8 @@
     justify-content: space-between;
     margin-right: 5px;
     margin-top: 5px;
-    margin-bottom: 5px;;
+    margin-bottom: 5px;
+    ;
     gap: 10px;
   }
 
@@ -477,8 +478,8 @@
   }
 
   .icone-email img {
-    width:35px;
-    height:35px;
+    width: 35px;
+    height: 35px;
   }
 
   .preferences {
@@ -532,22 +533,22 @@
     flex-direction: row;
     flex-wrap: wrap;
     margin-bottom: 10px;
-    gap:10px;
+    gap: 10px;
   }
 
   .date-annonce {
-    margin-top:-5px;
+    margin-top: -5px;
     font: 1rem var(--font-texte-italique);
   }
 
   .date-regularite .regularite {
-    font: 1rem var(--font-H2);  
+    font: 1rem var(--font-H2);
   }
 
   .carte {
     height: 300px;
     width: 90%;
-    max-width:500px;
+    max-width: 500px;
     margin-inline: auto;
   }
 
@@ -608,6 +609,16 @@
     margin: 20px auto;
     position: relative;
     z-index: 2;
+  }
+
+  .carte-inscription input, .carte-connexion input {
+    width: 100%;
+    border-radius: var(--rayon-pillule);
+    border:1px solid;
+  }
+
+  .ligne-fomulaire {
+    width: 100%;
   }
 
   .valider-inscription {
@@ -701,7 +712,7 @@
   }
 
   .infos-annonce {
-    padding:5px;
+    padding: 5px;
   }
 
   .jours {
@@ -714,7 +725,7 @@
     border-radius: var(--rayon-carte);
     width: fit-content;
   }
-  
+
   .bouton-places {
     text-align: center;
     margin-top: -5px;
@@ -729,8 +740,8 @@
     border-radius: var(--rayon-pillule);
     background-color: var(--ud-gris-clair);
     border: 0px solid var(--ud-gris-clair);
-    width:44px;
-    height:44px;
+    width: 44px;
+    height: 44px;
     padding-bottom: 2px;
     font: 1.25rem var(--font-H1);
   }
@@ -743,7 +754,9 @@
     margin-bottom: 10px;
   }
 
-  .liste-boutons button[value="complet"], .liste-boutons button[value="pas_cette_semaine"], .liste-boutons .modifier-annonce {
+  .liste-boutons button[value="complet"],
+  .liste-boutons button[value="pas_cette_semaine"],
+  .liste-boutons .modifier-annonce {
     display: flex;
     background-color: var(--ud-beige);
     border: 0px solid;
@@ -787,16 +800,16 @@
   font: 1.5rem var(--font-H2);
 }
 
-.slider input {
-  display: none;
-}
+  .slider input {
+    display: none;
+  }
 
-.slider label {
-  padding: 10px 36px;
-  padding-top:15px;
-  border-radius: var(--rayon-bouton);
-  transition: background .2s;
-}
+  .slider label {
+    padding: 10px 36px;
+    padding-top: 15px;
+    border-radius: var(--rayon-bouton);
+    transition: background .2s;
+  }
 
 
 .slider input:checked + label {

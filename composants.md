@@ -56,6 +56,8 @@ class="bouton-connexion-rapide"
 class="carte-inscription"
     class="valider-connexion" -> le même que pour connexion parce que c'est le meme comportement et le meme visuel
         input[type="submit"]
-        
+    
+class="ligne-fomulaire" au lieu des label
+
 class="zone-h1" -> Zone du haut avec le h1 et le bouton retour
     class="bouton-retour"
