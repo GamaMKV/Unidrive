@@ -70,44 +70,43 @@ require 'php/entete.php';
 
 
     <div class="horaires-annonce">
-    <?php if ($a['regulier']): ?>
-        <?php
-        $jours_semaine = [
-            'lun' => ['Lundi', 'L'],
-            'mar' => ['Mardi', 'M'],
-            'mer' => ['Mercredi', 'M'],
-            'jeu' => ['Jeudi', 'J'],
-            'ven' => ['Vendredi', 'V'],
-            'sam' => ['Samedi', 'S'],
-            'dim' => ['Dimanche', 'D'],
-        ];
-        $jours_selectionnes = explode(',', (string) ($a['jours_semaine'] ?? ''));
-        ?>
-        <div class="jours-annonce">
-            <span>Jours :</span>
-            <ul class="jours-semaine-statique" aria-label="Jours du trajet">
-                <?php foreach ($jours_semaine as $code => [$nom, $initiale]): ?>
-                    <?php $jour_actif = in_array($code, $jours_selectionnes, true); ?>
-                    <li class="<?= $jour_actif ? 'jour-actif' : 'jour-inactif' ?>"
-                        aria-label="<?= e($nom) ?><?= $jour_actif ? ', trajet prévu' : ', pas de trajet' ?>">
-                        <span aria-hidden="true"><?= e($initiale) ?></span>
-                    </li>
-                <?php endforeach; ?>
-            </ul>
-            <span>Jusqu'au <?= e(date_fr($a['date_fin'])) ?></span>
+        <?php if ($a['regulier']): ?>
+            <?php
+            $jours_semaine = [
+                'lun' => ['Lundi', 'L'],
+                'mar' => ['Mardi', 'M'],
+                'mer' => ['Mercredi', 'M'],
+                'jeu' => ['Jeudi', 'J'],
+                'ven' => ['Vendredi', 'V'],
+                'sam' => ['Samedi', 'S'],
+                'dim' => ['Dimanche', 'D'],
+            ];
+            $jours_selectionnes = explode(',', (string) ($a['jours_semaine'] ?? ''));
+            ?>
+            <div class="jours-annonce">
+                <ul class="jours-semaine-statique" aria-label="Jours du trajet">
+                    <?php foreach ($jours_semaine as $code => [$nom, $initiale]): ?>
+                        <?php $jour_actif = in_array($code, $jours_selectionnes, true); ?>
+                        <li class="<?= $jour_actif ? 'jour-actif' : 'jour-inactif' ?>"
+                            aria-label="<?= e($nom) ?><?= $jour_actif ? ', trajet prévu' : ', pas de trajet' ?>">
+                            <span aria-hidden="true"><?= e($initiale) ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+                <span>Jusqu'au <?= e(date_fr($a['date_fin'])) ?></span>
+            </div>
+        <?php endif; ?>
+
+
+        <div class="places-restantes">
+            <img src="img/icons/Person.svg"> <?= (int) $a['places'] ?> place<?= (int) $a['places'] > 1 ? 's' : '' ?> restante<?= (int) $a['places'] > 1 ? 's' : '' ?>
         </div>
-    <?php endif; ?>
-
-
-    <p>
-        Places restantes : <?= (int)$a['places'] ?>
-    </p>
-    <p>
-        Véhicule : <?= e($a['vehicule'] ?: 'non précisé') ?>
-    </p>
-    <p>
-        Message : <?= e($a['message'] ?: '-') ?>
-    </p>
+        <div class="voiture">
+            <img src="img/icons/Car.svg"> <?= e($a['vehicule'] ?: 'non précisé') ?>
+        </div>
+        <div class="message-perso">
+            <b>À noter : </b><?= e($a['message'] ?: '-') ?>
+        </div>
     </div>
 
 
@@ -168,9 +167,6 @@ require 'php/entete.php';
         <?php endif; ?>
     </div>
 <?php endif; ?>
-<p>
-    <a href="index.php">Retour à l'accueil</a>
-</p>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
