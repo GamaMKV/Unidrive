@@ -275,9 +275,8 @@
 
   .carte-trouve-ton-trajet input {
     width: 100%;
-    border-radius: var(--rayon-pillule);
-    border:1px solid;
-    
+    border:0px solid;
+    text-align: center;
   }
 
   .choix-depart-arrivee {
@@ -293,6 +292,12 @@
     text-align: center;
   }
 
+  .choix-lieu legend {
+    margin-bottom: -10px;
+    z-index: 3;
+  }
+
+
   .choix-date-heure {
     display: flex;
     justify-content: space-between;
@@ -302,15 +307,19 @@
   .choix-date {
     display: flex;
     flex-direction: column;
-    width: 60%;
+    width: fit-content;
     text-align: center;
   }
 
   .choix-heure {
     display: flex;
     flex-direction: column;
-    width: 40%;
+    width: fit-content;
     text-align: center;
+  }
+
+  .choix-date input, .choix-heure input {
+    font:1.2rem var(--font-H2);
   }
 
   .bouton-en-route {

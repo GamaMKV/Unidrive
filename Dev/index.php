@@ -64,18 +64,17 @@ require 'php/entete.php';
 
                         <div class="choix-depart-arrivee">
                             <div class="choix-lieu">
-                                <fieldset>
-                                    <legend>Départ</legend>
+
+                                    <legend>Départ :</legend>
                                     <input type="search" id="depart_libelle" name="depart_libelle" list="lieux"
                                         value="<?= e($d['depart_libelle']) ?>" placeholder="Ex. Marseille">
-                                </fieldset>
+
                             </div>
                             <div class="choix-lieu">
-                                <fieldset>
-                                    <legend>Arrivée</legend>
+
+                                    <legend>Arrivée :</legend>
                                     <input type="search" id="arrivee_libelle" name="arrivee_libelle" list="lieux"
                                         value="<?= e($d['arrivee_libelle']) ?>" placeholder="Ex. Arles">
-                                </fieldset>
                             </div>
                         </div>
                         <hr>
