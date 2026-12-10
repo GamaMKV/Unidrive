@@ -40,10 +40,17 @@ require 'php/entete.php';
         </a>
     </div>
     <div class="carte-trajet-annonce">
-        <div class="trajet-annonce"><?= e($a['depart_libelle']) ?> → <?= e($a['arrivee_libelle']) ?></div>
+        <div class="trajet-annonce"><?= e($a['depart_libelle']) ?> <img src="img/icons/Arrow.svg"> <?= e($a['arrivee_libelle']) ?></div>
         <div class="date-regularite">
-            <div class="date-annonce">
-                Arrivée : le <?= e(date_fr($a['date'])) ?> à <?= e(substr($a['heure'], 0, 5)) ?>
+            <div class="aller-retour">
+                <div class="date-annonce">
+                    Arrivée : le <?= e(date_fr($a['date'])) ?> à <?= e(substr($a['heure'], 0, 5)) ?>
+                </div>
+                <?php if ($a['aller_retour']): ?>
+                    <div class="date-annonce">
+                        Retour à <?= e(substr($a['heure_retour'], 0, 5)) ?>
+                    </div>
+                <?php endif; ?>
             </div>
             <div class="regularite">
                 <?= $a['regulier'] ? 'Régulier' : 'Ponctuel' ?>
@@ -56,21 +63,41 @@ require 'php/entete.php';
         ];
         $lieux_json = e(json_encode($lieux, JSON_UNESCAPED_UNICODE));
         ?>
-        <div id="carte" style="height: 300px; width: 100%; max-width:500px; margin-inline: auto; border-radius:var(--rayon-carte); margin-bottom: 10px;" data-lieux="<?= $lieux_json ?>"></div>
+        <div id="carte" style="height: 300px; width: 100%; max-width:500px; margin-inline: auto; border: 10px solid var(--ud-beige); border-radius:var(--rayon-carte); margin-bottom: 10px;" data-lieux="<?= $lieux_json ?>"></div>
+    </div>
+
+
+
+
+    <div class="horaires-annonce">
+    <?php if ($a['regulier']): ?>
+        <?php
+        $jours_semaine = [
+            'lun' => ['Lundi', 'L'],
+            'mar' => ['Mardi', 'M'],
+            'mer' => ['Mercredi', 'M'],
+            'jeu' => ['Jeudi', 'J'],
+            'ven' => ['Vendredi', 'V'],
+            'sam' => ['Samedi', 'S'],
+            'dim' => ['Dimanche', 'D'],
+        ];
+        $jours_selectionnes = explode(',', (string) ($a['jours_semaine'] ?? ''));
+        ?>
+        <div class="jours-annonce">
+            <span>Jours :</span>
+            <ul class="jours-semaine-statique" aria-label="Jours du trajet">
+                <?php foreach ($jours_semaine as $code => [$nom, $initiale]): ?>
+                    <?php $jour_actif = in_array($code, $jours_selectionnes, true); ?>
+                    <li class="<?= $jour_actif ? 'jour-actif' : 'jour-inactif' ?>"
+                        aria-label="<?= e($nom) ?><?= $jour_actif ? ', trajet prévu' : ', pas de trajet' ?>">
+                        <span aria-hidden="true"><?= e($initiale) ?></span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+            <span>Jusqu'au <?= e(date_fr($a['date_fin'])) ?></span>
         </div>
-        <?php if ($a['regulier']): ?>
-        <p>
-            Jours : <?= e(str_replace(',', ', ', $a['jours_semaine'])) ?> (jusqu'au <?= e(date_fr($a['date_fin'])) ?>)
-        </p>
     <?php endif; ?>
-    <p>
-        Aller-retour : <?= $a['aller_retour'] ? 'oui' : 'non' ?>
-    </p>
-    <?php if ($a['aller_retour']): ?>
-        <p>
-            Heure de retour : <?= e(substr($a['heure_retour'], 0, 5)) ?>
-        </p>
-    <?php endif; ?>
+
 
     <p>
         Places restantes : <?= (int)$a['places'] ?>
@@ -81,6 +108,11 @@ require 'php/entete.php';
     <p>
         Message : <?= e($a['message'] ?: '-') ?>
     </p>
+    </div>
+
+
+
+
     <div style="display:flex; justify-content: center; margin:0% 5%;">
         <div class="carte-profil-annonce">
             <div class="section-gauche">
@@ -104,7 +136,7 @@ require 'php/entete.php';
                     <ul>
                         <?php foreach (PREFERENCES as $cle => $libelle): ?>
                             <?php if (!empty($a[$cle])): ?>
-                               <li class="preference-oui"> <img src="img/icons/<?= e($cle) ?>.svg"></li>
+                                <li class="preference-oui"> <img src="img/icons/<?= e($cle) ?>.svg"></li>
                             <?php endif; ?>
                         <?php endforeach; ?>
                     </ul>
