@@ -276,6 +276,7 @@
   .carte-trouve-ton-trajet input {
     width: 100%;
     border-radius: var(--rayon-pillule);
+    border:1px solid;
   }
 
   .choix-depart-arrivee {
@@ -564,12 +565,6 @@
     z-index: 2;
   }
 
-  .carte-connexion input {
-    width: 100%;
-    border-radius: var(--rayon-pillule);
-    border:1px solid;
-  }
-
   .valider-connexion {
     text-align: center;
     font: var(--h2);
@@ -616,7 +611,7 @@
     z-index: 2;
   }
 
-  .carte-inscription input {
+  .carte-inscription input, .carte-connexion input {
     width: 100%;
     border-radius: var(--rayon-pillule);
     border:1px solid;

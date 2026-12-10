@@ -126,7 +126,7 @@ require 'php/entete.php';
                 <div class="section-gauche">
                     <div class="zone-conducteur">
                         <div class="avatar-conducteur">
-
+<img src="img/pdp/<?= e($r['avatar']) ?>">
                         </div>
                         <div class="infos-conducteur">
                             <div class="nom-conducteur">
