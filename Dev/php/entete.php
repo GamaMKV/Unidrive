@@ -12,7 +12,7 @@ $utilisateur = utilisateur_connecte();
   <link rel="stylesheet" href="css/style.css?v=<?= filemtime(__DIR__ . '/../css/style.css') ?>">
 </head>
 
-<body class="d-flex flex-column min-vh-100">
+<body id="top" class="d-flex flex-column min-vh-100">
   <header>
     <nav class="navbar navbar-expand-lg header-ud">
 

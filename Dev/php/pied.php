@@ -8,7 +8,7 @@
                 <div class="row gy-3">
 
                     <div class="col-12 col-lg-6">
-                        <div class="carte-footer-ud">
+                        <a class="carte-footer-ud" href="#top" aria-label="Retour en haut de page">
                             <div class="carte-haut-footer">
                                 <p class="unidrive">UNIDRIVE</p>
                                 <span class="rond-footer">
@@ -16,7 +16,7 @@
                                 </span>
                             </div>
                             <p>Trouve ton covoiturage ici&nbsp;!</p>
-                        </div>
+                        </a>
                     </div>
 
 
