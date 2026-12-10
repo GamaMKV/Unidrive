@@ -38,7 +38,11 @@ require 'php/entete.php';
     <p>Aucune annonce en cours.</p>
 <?php endif; ?>
 
+<div class="container-fluid">
+    <div class="row">
+
     <?php foreach ($annonces as $a): ?>
+        <div class="col-12 col-md-6 col-lg-4 col-xxl-3">
         <div class="carte-annonce">
         <div class="regularite-places">
             <div class="regularite">
@@ -100,12 +104,16 @@ require 'php/entete.php';
             </div>
         </form>
         </div>
+        </div>
     <?php endforeach; ?>
+    </div>
+
+</div>
 
 
 <div style="text-align: center";>
     <a class="btn btn-ud btn-ud-bleu" href="<?= $u ? 'publier.php' : 'connexion.php' ?>">
-        <span class="texte-centre">Publier une annonce</span>
+        <span class="texte-centre">Publier une nouvelle annonce</span>
     </a>
 </div>
 

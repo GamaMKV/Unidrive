@@ -47,7 +47,7 @@ require 'php/entete.php';
         <div class="col-12 col-lg-6 order-lg-2">
             <div
                 style="text-align: center; margin-left: 10%; margin-right: 10%; margin-top: 10px; margin-bottom: 10px;">
-                <h2 class="noir">Bienvenue sur UNIDRIVE !</h2>
+                <h2 class="noir">Bienvenue sur UNIDRIVE&nbsp;!</h2>
                 <p><b>Ne fais pas la route seul jusqu’à l’IUT</b><br>
                     UNIDRIVE connecte les étudiants
                     de l’IUT d’Arles pour partager les trajets du quotidien.
