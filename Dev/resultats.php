@@ -94,7 +94,7 @@ require 'php/entete.php';
 
         <p>
             Critères : <?= e($nom_depart) ?> → <?= e($nom_arrivee) ?>,
-            le <?= e($date) ?><?= $heure !== '' ? ' à partir de ' . e($heure) : '' ?>
+            le <?= e(date_fr($date)) ?><?= $heure !== '' ? ' à partir de ' . e($heure) : '' ?>
         </p>
     <?php endif; ?>
     <p>
@@ -120,7 +120,7 @@ require 'php/entete.php';
                 </div>
             </div>
             <div class="jour">
-                <?= e($r['date']) ?>
+                <?= e(date_fr($r['date'])) ?>
             </div>
             <div class="heure-arrivee">
                 Arrivée à <?= e(substr($r['heure'], 0, 5)) ?>

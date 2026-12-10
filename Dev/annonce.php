@@ -43,7 +43,7 @@ require 'php/entete.php';
         <div class="trajet-annonce"><?= e($a['depart_libelle']) ?> → <?= e($a['arrivee_libelle']) ?></div>
         <div class="date-regularite">
             <div class="date-annonce">
-                Arrivée : le <?= e($a['date']) ?> à <?= e(substr($a['heure'], 0, 5)) ?>
+                Arrivée : le <?= e(date_fr($a['date'])) ?> à <?= e(substr($a['heure'], 0, 5)) ?>
             </div>
             <div class="regularite">
                 <?= $a['regulier'] ? 'Régulier' : 'Ponctuel' ?>
@@ -60,7 +60,7 @@ require 'php/entete.php';
         </div>
         <?php if ($a['regulier']): ?>
         <p>
-            Jours : <?= e(str_replace(',', ', ', $a['jours_semaine'])) ?> (jusqu'au <?= e($a['date_fin']) ?>)
+            Jours : <?= e(str_replace(',', ', ', $a['jours_semaine'])) ?> (jusqu'au <?= e(date_fr($a['date_fin'])) ?>)
         </p>
     <?php endif; ?>
     <p>
@@ -104,7 +104,7 @@ require 'php/entete.php';
                     <ul>
                         <?php foreach (PREFERENCES as $cle => $libelle): ?>
                             <?php if (!empty($a[$cle])): ?>
-                                <li class="preference-oui"><?= e($libelle) ?></li>
+                               <li class="preference-oui"> <img src="img/icons/<?= e($cle) ?>.svg"></li>
                             <?php endif; ?>
                         <?php endforeach; ?>
                     </ul>

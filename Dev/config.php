@@ -90,6 +90,12 @@ function date_valide($date) {
         && checkdate((int)$m[2], (int)$m[3], (int)$m[1]);
 }
 
+// force le passage en date francaise
+function date_fr(string $date): string
+{
+    return date('d/m/Y', strtotime($date)); // 2026-12-10 → 10/12/2026
+}
+
 // Vérifie une heure au format HH:MM.
 function heure_valide($heure) {
     return preg_match('/^([01]\d|2[0-3]):[0-5]\d$/D', $heure) === 1;

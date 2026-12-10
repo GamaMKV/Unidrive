@@ -277,6 +277,7 @@
     width: 100%;
     border-radius: var(--rayon-pillule);
     border:1px solid;
+    
   }
 
   .choix-depart-arrivee {
@@ -502,15 +503,18 @@
   }
 
   .preferences .preference-oui {
-    border-radius: var(--rayon-pillule);
+    border-radius: 50%;
     background-color: var(--ud-bleu);
-    text-align: center;
-    padding-top: 6px;
-    padding-bottom: 10px;
-    padding-left: 10px;
-    padding-right: 10px;
-    font: 0.8rem var(--font-texte-gras);
+    padding: 5px;
+    display: flex;
+    align-items: center;
   }
+
+  .preferences .preference-oui img {
+    width: 25px;
+    height: 25px;
+  }
+
 
   /* Annonce */
 

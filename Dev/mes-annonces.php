@@ -68,10 +68,10 @@ require 'php/entete.php';
             </p>
         <?php endif; ?>
         <?php if ($a['regulier']): ?>
-            <p> <img src="img/icons/Calendar.svg"> Du <?= e($a['date']) ?> au <?= e($a['date_fin']) ?> </p>
+            <p> <img src="img/icons/Calendar.svg"> Du <?= e(date_fr($a['date'])) ?> au <?= e(date_fr($a['date_fin'])) ?> </p>
             <div class="jours"> Tous les : <?= e(str_replace(',', ', ', $a['jours_semaine'])) ?> </div>
         <?php else: ?>
-            <p> <img src="img/icons/Calendar.svg"> Le <?= e($a['date']) ?></p>
+            <p> <img src="img/icons/Calendar.svg"> Le <?= e(date_fr($a['date'])) ?></p>
         <?php endif; ?>
         </div>
         <hr>

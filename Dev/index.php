@@ -143,7 +143,7 @@ require 'php/entete.php';
                                 </div>
                             </div>
                             <div class="jour">
-                                <?= e($r['date']) ?>
+                                <?= e(date_fr($r['date'])) ?>
                             </div>
                             <div class="heure-arrivee">
                                 Arrivée à <?= e(substr($r['heure'], 0, 5)) ?>
@@ -173,7 +173,7 @@ require 'php/entete.php';
                                         <ul>
                                             <?php foreach (PREFERENCES as $cle => $libelle): ?>
                                                 <?php if (!empty($r[$cle])): ?>
-                                                    <li class="preference-oui"><?= e($libelle) ?></li>
+                                                    <li class="preference-oui"> <img src="img/icons/<?= e($cle) ?>.svg"></li>
                                                 <?php endif; ?>
                                             <?php endforeach; ?>
                                         </ul>
