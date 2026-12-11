@@ -9,7 +9,7 @@
 require_once 'config.php';
 $titre = 'Mon profil';
 $u = exiger_connexion();
-$st = getPDO()->prepare('SELECT prenom, nom, formation, annee, telephone, bio, vehicule, avatar, couleur_banniere, email,
+$st = getPDO()->prepare('SELECT prenom, nom, formation, annee, adresse, telephone, bio, vehicule, avatar, couleur_banniere, email,
                               pref_animaux, pref_musique, pref_non_fumeur, pref_discussion, pref_calme
                        FROM utilisateurs WHERE id = :id');
 $st->execute([':id' => $u['id']]);
@@ -54,8 +54,9 @@ require 'php/entete.php';
         <div class="card-body">
             <div class="row g-3 zone-nom-bio">
                 <div class="col-12 col-md-7 zone-nom">
-                    <h2><?= e($p['prenom']) ?> <?= e($p['nom']) ?></h2>
-                    <p><?= e($p['formation']) ?>, année <?= e($p['annee']) ?></p>
+                    <div class="nom-profil"><?= e($p['prenom']) ?> <?= e($p['nom']) ?></div>
+                    <div class="formation-profil"><?= e($p['formation']) ?>, année <?= e($p['annee']) ?></div>
+                    <div class="adresse-profil"><img src="img/icons/Place Marker.svg" style="height:30px;width:30px;margin-top:5px;"><?= e($p['adresse']) ?></div>
                 </div>
                 <div class="col-12 col-md-5 biographie">
                     <?= e($p['bio']) ?>
@@ -134,6 +135,12 @@ require 'php/entete.php';
                                 <option value="3" <?= selected($p['annee'] == "3") ?>>3</option>
                             </select>
                         </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="adresse" class="form-label">Adresse</label>
+                        <input type="adresse" class="form-control" id="adresse" name="adresse"
+                            value="<?= e($p['adresse']) ?>">
                     </div>
 
                     <div class="mb-3">

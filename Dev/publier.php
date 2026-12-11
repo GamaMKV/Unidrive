@@ -62,7 +62,7 @@ if (isset($_GET['modifier'])) {
     // On ne peut modifier que ses propres annonces
     $st = $pdo->prepare('SELECT a.id, a.regulier, a.depart, a.arrivee, a.date, a.heure, a.date_fin, a.jours_semaine,
                                 a.aller_retour, a.heure_retour, a.places, a.vehicule, a.message,
-                                a.afficher_telephone, a.afficher_email,
+                                a.afficher_telephone, a.afficher_email, a.afficher_adresse,
                                 a.pref_animaux, a.pref_musique, a.pref_non_fumeur, a.pref_discussion, a.pref_calme,
                                 l1.libelle AS depart_libelle, l2.libelle AS arrivee_libelle
                          FROM annonces a
@@ -92,6 +92,7 @@ if (isset($_GET['modifier'])) {
     $d['message'] = $annonce['message'] ?? '';
     $d['afficher_telephone'] = $annonce['afficher_telephone'];
     $d['afficher_email'] = $annonce['afficher_email'];
+    $d['afficher_adresse'] = $annonce['afficher_adresse'];
     foreach (array_keys(PREFERENCES) as $cle) {
         $d[$cle] = $annonce[$cle];
     }
@@ -225,13 +226,19 @@ if (isset($_SESSION['erreurs'])) {
                     <input type="hidden" name="afficher_telephone" value="0">
                     <input class="form-check-input" type="checkbox" id="afficher_telephone" name="afficher_telephone"
                         value="1" <?= checked($d['afficher_telephone'] == 1) ?>>
-                    <label class="form-check-label" for="afficher_telephone">Afficher Téléphone</label>
+                    <label class="form-check-label" for="afficher_telephone">Afficher le téléphone</label>
+                </div>
+                <div class="form-check form-switch switch-jaune">
+                    <input type="hidden" name="afficher_adresse" value="0">
+                    <input class="form-check-input" type="checkbox" id="afficher_adresse" name="afficher_adresse"
+                        value="1" <?= checked($d['afficher_adresse'] == 1) ?>>
+                    <label class="form-check-label" for="afficher_adresse">Afficher l'adresse</label>
                 </div>
                 <div class="form-check form-switch switch-jaune">
                     <input type="hidden" name="afficher_email" value="0">
                     <input class="form-check-input" type="checkbox" id="afficher_email" name="afficher_email" value="1"
                         checked disabled>
-                    <label class="form-check-label" for="afficher_email">Afficher Email</label>
+                    <label class="form-check-label" for="afficher_email">Afficher l'E-mail</label>
                 </div>
             </div>
 

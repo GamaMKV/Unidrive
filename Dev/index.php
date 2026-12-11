@@ -105,7 +105,7 @@ require 'php/entete.php';
     <?php
     // Les 10 dernières annonces publiées, sans les trajets complets ou déjà passés
     $sql = "SELECT a.id, a.date, a.heure, a.places, a.regulier, a.jours_semaine, a.date_fin,
-               a.afficher_telephone, a.afficher_email,
+               a.afficher_telephone, a.afficher_email, a.afficher_adresse,
                a.pref_animaux, a.pref_musique, a.pref_non_fumeur, a.pref_discussion, a.pref_calme,
                a.aller_retour, a.heure_retour,
                l1.libelle AS depart_libelle, l2.libelle AS arrivee_libelle,
@@ -165,9 +165,11 @@ require 'php/entete.php';
                                         <div class="annee">
                                             <?= e($r['formation']) ?>, année <?= $r['annee'] ?>
                                         </div>
+                                            <?php if (!empty($r['afficher_adresse']) && !empty($r['adresse'])): ?>
                                         <div class="adresse">
                                             <?= e($r['adresse']) ?>
                                         </div>
+                                    <?php endif; ?>
                                     </div>
                                 </div>
                                 <div class="preferences">
