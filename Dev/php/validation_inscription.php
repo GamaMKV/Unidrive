@@ -47,6 +47,7 @@ $st->execute([
 <head>
     <meta charset="UTF-8">
     <title>Bienvenue</title>
+    <link rel="icon" type="image/png" href="../img/favcolor.png">
 </head>
 <body>
     <h1>Bienvenue <?= e($prenom) ?> !</h1>

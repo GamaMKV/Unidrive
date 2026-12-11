@@ -8,6 +8,7 @@ exiger_connexion('../connexion.php');
 <head>
     <meta charset="UTF-8">
     <title>Annonce enregistrée</title>
+    <link rel="icon" type="image/png" href="../img/favcolor.png">
 </head>
 <body>
     <h1>Votre annonce a bien été enregistrée !</h1>
