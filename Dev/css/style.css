@@ -665,11 +665,20 @@
     font: 2rem var(--font-H2);
   }
 
-  .date-regularite {
+  .trajet-entete {
     display: flex;
-    flex-direction: row;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .trajet-entete .regularite {
+    flex-shrink: 0;
+    font: 1rem var(--font-H2);
+  }
+
+  .date-regularite {
     margin-bottom: 10px;
     width: 100%;
   }
@@ -677,10 +686,6 @@
   .date-annonce {
     margin-top: -5px;
     font: 1rem var(--font-texte-italique);
-  }
-
-  .date-regularite .regularite {
-    font: 1rem var(--font-H2);
   }
 
   .horaires-annonce {
