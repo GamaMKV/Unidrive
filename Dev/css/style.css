@@ -645,7 +645,7 @@
 
   .carte-openstreetmap {
     height: 300px;
-    width: 100%;
+    width: 90%;
     max-width: 500px;
     margin: 0 auto 10px;
     border: 10px solid var(--ud-beige);
@@ -1595,6 +1595,7 @@
     }
 
     .annonce-layout .carte-openstreetmap {
+      width: 100%;
       max-width: none;
     }
 
