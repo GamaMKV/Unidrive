@@ -25,7 +25,9 @@ require 'php/entete.php';
         <section class="col-12 col-lg-5">
             <h2 class="text-center">Se connecter</h2>
             <?php if (!empty($_GET['erreur'])): ?>
-                <p><strong>Erreur :</strong> <?= e($_GET['erreur']) ?></p>
+                <div class="alert alert-danger" role="alert">
+                    <strong>Erreur :</strong> <?= e($_GET['erreur']) ?>
+                </div>
             <?php endif; ?>
             <form method="post" action="php/validation_connection.php">
                 <div class="carte-connexion">
@@ -39,7 +41,9 @@ require 'php/entete.php';
                     </div>
                 </div>
                 <div class="valider-connexion">
-                    <input type="submit" value="Valider" class="btn btn-ud btn-ud-bleu">
+                    <button type="submit" class="btn btn-ud btn-ud-bleu">
+                        <span class="texte-centre">Valider</span>
+                    </button>
                 </div>
             </form>
 
@@ -66,7 +70,9 @@ require 'php/entete.php';
             <p class="text-center italique">Vous n'avez pas de compte ?</p>
             <h2 id="inscription" class="text-center">S'inscrire</h2>
             <?php if (!empty($_GET['erreur_inscription'])): ?>
-                <p><strong>Erreur :</strong> <?= e($_GET['erreur_inscription']) ?></p>
+                <div class="alert alert-danger" role="alert">
+                    <strong>Erreur :</strong> <?= e($_GET['erreur_inscription']) ?>
+                </div>
             <?php endif; ?>
             <form method="post" action="php/validation_inscription.php">
                 <div class="carte-inscription">
@@ -112,7 +118,9 @@ require 'php/entete.php';
                     </div>
                 </div>
                 <div class="valider-connexion">
-                    <input type="submit" value="Valider" class="btn btn-ud btn-ud-bleu">
+                    <button type="submit" class="btn btn-ud btn-ud-bleu">
+                        <span class="texte-centre">Valider</span>
+                    </button>
                 </div>
             </form>
         </section>

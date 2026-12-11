@@ -30,6 +30,9 @@ if ($d['arrivee_id'] === '' && $d['arrivee_libelle'] === '') {
     $d['arrivee_libelle'] = 'IUT';
 }
 
+$messageConnexion = $_SESSION['message_connexion'] ?? '';
+unset($_SESSION['message_connexion']);
+
 function get($cle, $defaut = "")
 {
     if (isset($_GET[$cle])) {
@@ -40,6 +43,10 @@ function get($cle, $defaut = "")
 
 require 'php/entete.php';
 ?>
+
+<?php if ($messageConnexion !== ''): ?>
+    <div class="alert alert-success container mt-3" role="status"><?= e($messageConnexion) ?></div>
+<?php endif; ?>
 
 <div class="container">
     <div class="row mt-4 align-items-center">
@@ -91,7 +98,9 @@ require 'php/entete.php';
                         </div>
                     </div>
                     <p style="text-align: center; padding-bottom: 5px;">
-                        <input class="btn btn-ud btn-ud-jaune bouton-en-route" type="submit" value="En route !">
+                        <button class="btn btn-ud btn-ud-jaune bouton-en-route" type="submit">
+                            <span class="texte-centre">En route !</span>
+                        </button>
                     </p>
                 </div>
             </form>

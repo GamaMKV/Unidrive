@@ -100,24 +100,30 @@ require 'php/entete.php';
                         <div class="bouton-places">
                             <img src="img/icons/Person.svg">
                             <p style="margin-bottom:5px;">Places restantes</p>
-                            <button type="submit" name="action" value="moins">-</button>
+                            <button type="submit" name="action" value="moins"><span class="texte-centre">-</span></button>
                             <?= $a['places'] ?>
-                            <button type="submit" name="action" value="plus">+</button>
+                            <button type="submit" name="action" value="plus"><span class="texte-centre">+</span></button>
                         </div>
                         <div class="liste-boutons">
                             <a href="publier.php?modifier=<?= $a['id'] ?>" class="btn btn-ud btn-ud-jaune modifier-annonce">
-                                <img src="img/icons/Edit.svg" alt=""> Modifier
+                                <img src="img/icons/Edit.svg" alt=""> <span class="texte-centre">Modifier</span>
                             </a>
                             <div>
-                                <button type="submit" name="action" value="complet" class="btn btn-ud btn-ud-jaune"><img src="img/icons/Done.svg"> Complet</button>
+                                <button type="submit" name="action" value="complet" class="btn btn-ud btn-ud-jaune">
+                                    <img src="img/icons/Done.svg" alt=""> <span class="texte-centre">Complet</span>
+                                </button>
                             </div>
                             <?php if ($a['regulier']): ?>
                                 <div>
-                                    <button type="submit" name="action" value="pas_cette_semaine" class="btn btn-ud btn-ud-jaune"><img src="img/icons/Pause.svg"> Suspendre</button>
+                                    <button type="submit" name="action" value="pas_cette_semaine" class="btn btn-ud btn-ud-jaune">
+                                        <img src="img/icons/Pause.svg" alt=""> <span class="texte-centre">Suspendre</span>
+                                    </button>
                                 </div>
                             <?php endif; ?>
                             <div>
-                                <button type="submit" name="action" value="supprimer" class="btn btn-ud btn-ud-rouge"><img src="img/icons/poubelle.svg"> Supprimer</button>
+                                <button type="submit" name="action" value="supprimer" class="btn btn-ud btn-ud-rouge">
+                                    <img src="img/icons/poubelle.svg" alt=""> <span class="texte-centre">Supprimer</span>
+                                </button>
                             </div>
                         </div>
                     </form>

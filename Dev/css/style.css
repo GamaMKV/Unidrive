@@ -236,6 +236,37 @@
     height: 40px;
   }
 
+  .confirmation-page {
+    align-items: center;
+    display: flex;
+    flex-grow: 1;
+    padding-bottom: 3rem;
+    padding-top: 3rem;
+  }
+
+  .confirmation-carte {
+    background-color: var(--ud-blanc);
+    border-radius: var(--rayon-carte);
+    box-shadow: 0 8px 24px rgb(22 22 22 / 12%);
+    margin-inline: auto;
+    max-width: 600px;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    text-align: center;
+    width: 100%;
+  }
+
+  .confirmation-icone {
+    align-items: center;
+    background-color: var(--ud-vert-clair);
+    border-radius: 50%;
+    display: flex;
+    font-size: 2rem;
+    height: 64px;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    width: 64px;
+  }
+
   /* Boostrap ajoutais un contour, j'écrase la variable*/
   input[type="submit" i] {
     border-width: 0px;
@@ -708,7 +739,7 @@
     z-index: 1;
   }
 
-  .valider-connexion input[type="submit"] {
+  .valider-connexion button[type="submit"] {
     background-color: var(--ud-bleu);
     color: var(--ud-noir);
     border: none;

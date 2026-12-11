@@ -36,14 +36,14 @@ require 'php/entete.php';
     </a>
 </div>
 <?php if (isset($_GET['ok'])): ?>
-    <div class="maj">
-        <p>Profil mis à jour.</p>
+    <div class="alert alert-success container my-3" role="status">
+        Profil mis à jour.
     </div>
 <?php endif; ?>
 <?php if (isset($_GET['erreur'])): ?>
-    <p>
+    <div class="alert alert-danger container my-3" role="alert">
         <strong>Erreur :</strong> <?= e($erreur) ?>
-    </p>
+    </div>
 <?php endif; ?>
 <div class="container my-4">
     <div class="card carte-profil mx-auto">
@@ -212,7 +212,9 @@ require 'php/entete.php';
                 <a class="btn btn-ud btn-ud-rouge" data-bs-dismiss="modal">
                     <span class="texte-centre">Fermer</span>
                 </a>
-                <input type="submit" value="Enregistrer" class="btn btn-ud btn-ud-bleu" form="form-modif-profil">
+                <button type="submit" class="btn btn-ud btn-ud-bleu" form="form-modif-profil">
+                    <span class="texte-centre">Enregistrer</span>
+                </button>
             </div>
         </div>
     </div>

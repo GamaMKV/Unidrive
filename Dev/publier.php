@@ -133,14 +133,19 @@ require 'php/entete.php';
 </div>
 
 <?php
-// Afficher les erreurs
-if (isset($_SESSION['erreurs'])) {
-    foreach ($_SESSION['erreurs'] as $err) {
-        echo '<p>Erreur : ' . e($err) . '</p>';
-    }
+if (!empty($_SESSION['erreurs'])) {
+    $erreursPublication = $_SESSION['erreurs'];
     unset($_SESSION['erreurs']);
-}
-?>
+    ?>
+    <div class="alert alert-danger mx-3" role="alert">
+        <strong>Le trajet n’a pas pu être enregistré :</strong>
+        <ul class="mb-0">
+            <?php foreach ($erreursPublication as $erreurPublication): ?>
+                <li><?= e($erreurPublication) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+<?php } ?>
 <div class="carte-publier-trajet">
     <form method="post" action="php/validation_publier.php">
         <input type="hidden" name="id_annonce" value="<?= e($d['id_annonce']) ?>">
@@ -213,10 +218,10 @@ if (isset($_SESSION['erreurs'])) {
             <div class="bouton-places">
                 <img src="img/icons/Person.svg">
                 <p style="margin-bottom:5px;">Places disponibles</p>
-                <button type="button" data-places-delta="-1" aria-label="Retirer une place">-</button>
+                <button type="button" data-places-delta="-1" aria-label="Retirer une place"><span class="texte-centre">-</span></button>
                 <span id="places-affichage" aria-live="polite"><?= e($d['places']) ?></span>
                 <input type="hidden" id="places" name="places" value="<?= e($d['places']) ?>" data-min="1" data-max="8">
-                <button type="button" data-places-delta="1" aria-label="Ajouter une place">+</button>
+                <button type="button" data-places-delta="1" aria-label="Ajouter une place"><span class="texte-centre">+</span></button>
 
             </div>
 
@@ -245,7 +250,7 @@ if (isset($_SESSION['erreurs'])) {
             <div class="bouton-publier">
                 <button type="submit" class="btn btn-ud btn-ud-bleu">
                     <img src="img/icons/plus.svg" alt="">
-                    <span><?= $d['id_annonce'] ? 'Modifier mon trajet' : 'Publier le trajet' ?></span>
+                    <span class="texte-centre"><?= $d['id_annonce'] ? 'Modifier mon trajet' : 'Publier le trajet' ?></span>
                 </button>
             </div>
 

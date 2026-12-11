@@ -12,6 +12,7 @@ $u = $st->fetch();
 if ($u && password_verify($mdp, $u['mot_de_passe'])) {
     session_regenerate_id(true);
     $_SESSION['utilisateur'] = ['id' => (int)$u['id'], 'prenom' => $u['prenom']];
+    $_SESSION['message_connexion'] = 'Connexion réussie. Bienvenue ' . $u['prenom'] . ' !';
     header('Location: ../index.php');
     exit;
 }
