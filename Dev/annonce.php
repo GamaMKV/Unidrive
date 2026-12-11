@@ -41,7 +41,7 @@ require 'php/entete.php';
     </div>
     <div class="container annonce-layout my-4">
         <div class="row g-4 align-items-start">
-            <div class="col-12 col-lg-7">
+            <div class="col-12 col-lg-7 order-1 order-lg-1">
                 <div class="carte-trajet-annonce">
                     <div class="trajet-annonce"><?= e($a['depart_libelle']) ?> <img src="img/icons/Arrow.svg"> <?= e($a['arrivee_libelle']) ?></div>
                     <div class="date-regularite">
@@ -66,9 +66,14 @@ require 'php/entete.php';
                     ];
                     $lieux_json = e(json_encode($lieux, JSON_UNESCAPED_UNICODE));
                     ?>
-                    <div id="carte" class="carte-openstreetmap" data-lieux="<?= $lieux_json ?>"></div>
                 </div>
+            </div>
 
+            <div class="col-12 col-lg-7 order-2 order-lg-2">
+                <div id="carte" class="carte-openstreetmap" data-lieux="<?= $lieux_json ?>"></div>
+            </div>
+
+            <div class="col-12 col-lg-7 order-3 order-lg-4">
                 <div class="horaires-annonce">
                     <?php if ($a['regulier']): ?>
                         <?php
@@ -103,7 +108,7 @@ require 'php/entete.php';
                 </div>
             </div>
 
-            <div class="col-12 col-lg-5">
+            <div class="col-12 col-lg-5 order-4 order-lg-3">
                 <div class="description-annonce">
                     <h2 class="h5 mb-3">Description du trajet</h2>
                     <div class="voiture">
