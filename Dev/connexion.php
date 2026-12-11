@@ -7,6 +7,7 @@
  */
 require_once 'config.php';
 $titre = 'Connexion';
+$lieux = getPDO()->query('SELECT libelle FROM lieux ORDER BY libelle')->fetchAll(PDO::FETCH_COLUMN);
 require 'php/entete.php';
 ?>
 
@@ -84,6 +85,15 @@ require 'php/entete.php';
                     <div class="ligne-fomulaire">
                         <label for="nom-inscription">Nom</label>
                         <input type="text" id="nom-inscription" name="nom" required>
+                    </div>
+                    <div class="ligne-fomulaire">
+                        <label for="adresse-inscription">Ville (facultatif)</label>
+                        <input type="search" id="adresse-inscription" name="adresse" list="lieux-inscription">
+                        <datalist id="lieux-inscription">
+                            <?php foreach ($lieux as $lieu): ?>
+                                <option value="<?= e($lieu) ?>">
+                            <?php endforeach; ?>
+                        </datalist>
                     </div>
                     <div class="ligne-fomulaire">
                         <label for="formation-inscription">Diplôme</label>

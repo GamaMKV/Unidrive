@@ -448,8 +448,9 @@
   }
 
   .adresse {
-    font: 1rem var(--font-texte-italique);
-    margin-top: -5px;
+    font: 0.8rem var(--font-texte-italique);
+    text-align: center;
+    line-height: 95%;
   }
 
   .section-droite {
