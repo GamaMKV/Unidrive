@@ -807,10 +807,11 @@
 
   .valider-connexion {
     text-align: center;
-    font: var(--h2);
+    font: 2rem var(--font-H2);
     margin-top: -40px;
     position: relative;
     z-index: 1;
+    margin-bottom: 30px;
   }
 
   .valider-connexion button[type="submit"] {
@@ -818,10 +819,10 @@
     color: var(--ud-noir);
     border: none;
     border-radius: 20px;
-    padding-bottom: 5px;
+    padding-bottom: 15px;
     padding-left: 50px;
     padding-right: 50px;
-    padding-top: 30px;
+    padding-top: 35px;
 
   }
 
