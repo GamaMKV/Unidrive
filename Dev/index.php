@@ -99,7 +99,7 @@ require 'php/entete.php';
                     </div>
                     <p style="text-align: center; padding-bottom: 5px;">
                         <button class="btn btn-ud btn-ud-jaune bouton-en-route" type="submit">
-                            <span class="texte-centre">En route !</span>
+                            <span class="texte-centre">En route&nbsp;!</span>
                         </button>
                     </p>
                 </div>
