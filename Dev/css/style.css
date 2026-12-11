@@ -747,8 +747,11 @@
   }
 
   .carte-inscription input, .carte-connexion input {
+    margin-top: 5px;
     width: 100%;
     border-radius: var(--rayon-pillule);
+    padding-left:10px;
+    padding-bottom:5px;
     border:1px solid;
   }
 
@@ -821,6 +824,23 @@
 
   .zone-nom p {
     margin-bottom: 0;
+  }
+
+  .nom-profil{
+    font: 2rem var(--font-texte-gras);
+    margin-bottom: -5px;
+  }
+
+  .formation-profil{
+    font: 1.25rem var(--font-texte);
+
+  }
+
+  .adresse-profil{
+    display: flex;
+    align-items: center;
+    gap:5px;
+    font: 1rem var(--font-texte);
   }
 
   .biographie {
