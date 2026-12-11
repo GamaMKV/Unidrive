@@ -5,7 +5,7 @@
 
   @font-face {
     font-family: 'LEMON MILK';
-    src: url('../Polices/LEMONMILK-medium.otf') format('opentype');
+    src: url('../Polices/LEMONMILK-Medium.otf') format('opentype');
   }
 
   @font-face {
@@ -15,7 +15,7 @@
 
   @font-face {
     font-family: 'Cocomat Pro regular';
-    src: url('../Polices/CocomatPro-regular.ttf') format('truetype');
+    src: url('../Polices/CocomatPro-Regular.ttf') format('truetype');
   }
 
   @font-face {
@@ -313,7 +313,7 @@
 
   .carte-trouve-ton-trajet input {
     width: 100%;
-    border:0px solid;
+    border: 0px solid;
     text-align: center;
   }
 
@@ -356,8 +356,9 @@
     text-align: center;
   }
 
-  .choix-date input, .choix-heure input {
-    font:1.2rem var(--font-H2);
+  .choix-date input,
+  .choix-heure input {
+    font: 1.2rem var(--font-H2);
   }
 
   .bouton-en-route {
@@ -391,7 +392,7 @@
     width: 90%;
     max-width: 400px;
     margin-inline: auto;
-    margin-bottom: 10px; 
+    margin-bottom: 10px;
     background-color: var(--ud-blanc);
     border-radius: var(--rayon-carte);
     padding: 10px;
@@ -618,7 +619,7 @@
     padding: 5px;
     display: flex;
     flex-direction: column;
-    margin-bottom:10px;
+    margin-bottom: 10px;
 
   }
 
@@ -660,7 +661,7 @@
     background: var(--ud-beige);
   }
 
-  .jours-semaine-statique li + li {
+  .jours-semaine-statique li+li {
     margin-left: -1px;
   }
 
@@ -691,16 +692,16 @@
   }
 
   .voiture {
-    margin:5px 10px;
+    margin: 5px 10px;
     display: flex;
     align-items: center;
-    gap:10px;
+    gap: 10px;
   }
 
-  .voiture img{
+  .voiture img {
     margin-top: 5px;
-    height:30px;
-    width:30px;
+    height: 30px;
+    width: 30px;
   }
 
   .message-perso {
@@ -713,7 +714,7 @@
     padding: 5px;
     display: flex;
     flex-direction: row;
-    width:100%;
+    width: 100%;
     max-width: 500px;
     margin-inline: auto;
   }
@@ -777,13 +778,14 @@
     z-index: 2;
   }
 
-  .carte-inscription input, .carte-connexion input {
+  .carte-inscription input,
+  .carte-connexion input {
     margin-top: 5px;
     width: 100%;
     border-radius: var(--rayon-pillule);
-    padding-left:10px;
-    padding-bottom:5px;
-    border:1px solid;
+    padding-left: 10px;
+    padding-bottom: 5px;
+    border: 1px solid;
   }
 
   .ligne-fomulaire {
@@ -815,17 +817,11 @@
     margin-top: -10px;
   }
 
-  .pop-up-contact {
+  .pop-up-contact {}
 
-  }
+  .pop-up-contact-head {}
 
-  .pop-up-contact-head {
-
-  }
-
-  .pop-up-contact-body {
-
-  }
+  .pop-up-contact-body {}
 
   /* Profil */
 
@@ -870,20 +866,20 @@
     margin-bottom: 0;
   }
 
-  .nom-profil{
+  .nom-profil {
     font: 2rem var(--font-texte-gras);
     margin-bottom: -5px;
   }
 
-  .formation-profil{
+  .formation-profil {
     font: 1.25rem var(--font-texte);
 
   }
 
-  .adresse-profil{
+  .adresse-profil {
     display: flex;
     align-items: center;
-    gap:5px;
+    gap: 5px;
     font: 1rem var(--font-texte);
   }
 
@@ -920,9 +916,9 @@
     border-radius: 5px;
   }
 
-/* Choix d'avatr */
+  /* Choix d'avatr */
 
-.avatar-picker {
+  .avatar-picker {
     position: relative;
     display: inline-block;
     cursor: pointer;
@@ -931,21 +927,21 @@
     border: 3px solid transparent;
     opacity: 0.7;
     transition: all 0.2s ease-in-out;
-}
+  }
 
-.avatar-picker:hover {
+  .avatar-picker:hover {
     opacity: 1;
     transform: scale(1.06);
-}
+  }
 
-.avatar-picker:has(input:checked) {
+  .avatar-picker:has(input:checked) {
     opacity: 1;
     border-color: var(--ud-bleu);
     transform: scale(1.08);
     box-shadow: 0 4px 10px rgba(13, 110, 253, 0.25);
-}
+  }
 
-.avatar-check {
+  .avatar-check {
     position: absolute;
     bottom: 0;
     right: 0;
@@ -963,12 +959,12 @@
     opacity: 0;
     transform: scale(0.5);
     transition: all 0.2s ease;
-}
+  }
 
-.avatar-picker:has(input:checked) .avatar-check {
+  .avatar-picker:has(input:checked) .avatar-check {
     opacity: 1;
     transform: scale(1);
-}
+  }
 
   /* Mes annonces */
 
@@ -1051,17 +1047,17 @@
 
   /*Publier / Modifier annonce */
 
-.slider {
-  display:flex;
-  width:fit-content;
-  margin-inline: auto;
-  max-width: 400px;
-  background: var(--ud-blanc);
-  border: 1px solid #222;
-  border-radius: var(--rayon-bouton);
-  padding: 0;
-  font: 1.5rem var(--font-H2);
-}
+  .slider {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+    max-width: 400px;
+    background: var(--ud-blanc);
+    border: 1px solid #222;
+    border-radius: var(--rayon-bouton);
+    padding: 0;
+    font: 1.5rem var(--font-H2);
+  }
 
   .slider input {
     display: none;
@@ -1075,200 +1071,200 @@
   }
 
 
-.slider input:checked + label {
-  background: var(--ud-jaune);        
-  box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
-}
+  .slider input:checked+label {
+    background: var(--ud-jaune);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+  }
 
-.preference-modification {
-  margin-bottom: 10px;
-}
+  .preference-modification {
+    margin-bottom: 10px;
+  }
 
-.slider-preference {
-  flex-shrink: 0;
-  font: 1rem var(--font-H2);
-}
+  .slider-preference {
+    flex-shrink: 0;
+    font: 1rem var(--font-H2);
+  }
 
-.slider-preference label {
-  padding: 6px 12px;
-}
+  .slider-preference label {
+    padding: 6px 12px;
+  }
 
-.jours-semaine {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 10px;
-}
+  .jours-semaine {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 10px;
+  }
 
-.jours-semaine input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
+  .jours-semaine input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
 
-.jours-semaine label {
+  .jours-semaine label {
 
-  margin: 0;
-  padding: 8px 12px;
-  padding-bottom: 15px;
-  background: var(--ud-beige);
-  cursor: pointer;
-  white-space: nowrap;
-}
+    margin: 0;
+    padding: 8px 12px;
+    padding-bottom: 15px;
+    background: var(--ud-beige);
+    cursor: pointer;
+    white-space: nowrap;
+  }
 
-.jours-semaine label + input + label {
-  margin-left: -1px;
-}
+  .jours-semaine label+input+label {
+    margin-left: -1px;
+  }
 
-.jours-semaine input:first-of-type + label {
-  border-radius: var(--rayon-carte) 0 0 var(--rayon-carte);
-}
+  .jours-semaine input:first-of-type+label {
+    border-radius: var(--rayon-carte) 0 0 var(--rayon-carte);
+  }
 
-.jours-semaine input:last-of-type + label {
-  border-radius: 0 var(--rayon-carte) var(--rayon-carte) 0;
-}
+  .jours-semaine input:last-of-type+label {
+    border-radius: 0 var(--rayon-carte) var(--rayon-carte) 0;
+  }
 
-.jours-semaine input:checked + label {
-  background: var(--ud-jaune);
-}
+  .jours-semaine input:checked+label {
+    background: var(--ud-jaune);
+  }
 
-.jours-semaine input:focus-visible + label {
-  outline: 2px solid var(--ud-bleu);
-  outline-offset: 2px;
-  position: relative;
-  z-index: 1;
-}
+  .jours-semaine input:focus-visible+label {
+    outline: 2px solid var(--ud-bleu);
+    outline-offset: 2px;
+    position: relative;
+    z-index: 1;
+  }
 
-.demande-retour {
-  display: flex;
-  flex-direction: column;
-  margin-top: -5px;
-  gap: 10px;
-}
+  .demande-retour {
+    display: flex;
+    flex-direction: column;
+    margin-top: -5px;
+    gap: 10px;
+  }
 
-.switch-jaune .form-check-input:checked {
-  background-color: var(--ud-jaune);
-  border-color: var(--ud-jaune);
-}
+  .switch-jaune .form-check-input:checked {
+    background-color: var(--ud-jaune);
+    border-color: var(--ud-jaune);
+  }
 
-.switch-jaune .form-check-input:focus {
-  border-color: var(--ud-jaune);
-  box-shadow: 0 0 0 .25rem rgba(255, 218, 31, .25);
-}
+  .switch-jaune .form-check-input:focus {
+    border-color: var(--ud-jaune);
+    box-shadow: 0 0 0 .25rem rgba(255, 218, 31, .25);
+  }
 
-.carte-modif-trajet {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
+  .carte-modif-trajet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 
-.carte-modif-trajet input[name="date"] {
-  margin-top: 15px;
-  margin-bottom:5px;
-  border-radius: var(--rayon-carte);
-  border:0px solid;
-  box-shadow: inset 0 4px 8px rgba(0, 0, 0, .25);
-  height: 45px;
-  padding:5px;
-  padding-bottom:10px;
-}
+  .carte-modif-trajet input[name="date"] {
+    margin-top: 15px;
+    margin-bottom: 5px;
+    border-radius: var(--rayon-carte);
+    border: 0px solid;
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, .25);
+    height: 45px;
+    padding: 5px;
+    padding-bottom: 10px;
+  }
 
-.modif-depart {
-  display:flex;
-  flex-direction: column;
-  margin-bottom: 5px;
-  gap: 5px;
-}
+  .modif-depart {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 5px;
+    gap: 5px;
+  }
 
-.modif-depart input{
-  border: 1px solid;
-  border-radius: var(--rayon-carte);
-  padding:5px;
-  padding-bottom: 8px;
-}
+  .modif-depart input {
+    border: 1px solid;
+    border-radius: var(--rayon-carte);
+    padding: 5px;
+    padding-bottom: 8px;
+  }
 
-.modif-arrivee-retour {
-  display: flex;
-  flex-wrap: wrap;
-  gap:40px;
-  margin-top: 5px;
-}
+  .modif-arrivee-retour {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-top: 5px;
+  }
 
-.modif-heure-arrivee {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap:5px;
-}
+  .modif-heure-arrivee {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
 
-.modif-heure-arrivee input {
-  border-radius: var(--rayon-pillule);
-  border: 0px;
-  box-shadow: inset 0 4px 5px rgba(0, 0, 0, .25);
-  padding: 5px;
-  padding-bottom: 10px;
-}
-  
-.date-fin {
-  margin-top: 5px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  align-items: center;
-}
+  .modif-heure-arrivee input {
+    border-radius: var(--rayon-pillule);
+    border: 0px;
+    box-shadow: inset 0 4px 5px rgba(0, 0, 0, .25);
+    padding: 5px;
+    padding-bottom: 10px;
+  }
 
-.date-fin input{
-  border: 1px solid;
-  border-radius: var(--rayon-carte);
-  padding:5px;
-  padding-bottom: 8px;
-  width: 100%;
-  text-align: center;
-}
+  .date-fin {
+    margin-top: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+  }
 
-.message{
-  margin-top: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  align-items: center;
-  margin-bottom: 25px;
-}
+  .date-fin input {
+    border: 1px solid;
+    border-radius: var(--rayon-carte);
+    padding: 5px;
+    padding-bottom: 8px;
+    width: 100%;
+    text-align: center;
+  }
 
-.message textarea{
-  border-radius: var(--rayon-carte);
-  border: 1px solid;
-  height: 75px;
-}
+  .message {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+    margin-bottom: 25px;
+  }
 
-.bouton-publier {
-  margin: 20px 0px;
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  max-width: 500px;
-}
+  .message textarea {
+    border-radius: var(--rayon-carte);
+    border: 1px solid;
+    height: 75px;
+  }
 
-.bouton-publier button{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap:10px;
-  margin-top: 15px;
-  background-color: var(--ud-bleu);
-  border: 0px solid;
-  border-radius: var(--rayon-bouton);
-  width: 90%;
-  height: 50px;
-  font: 1.5rem var(--font-H2);
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
+  .bouton-publier {
+    margin: 20px 0px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 500px;
+  }
 
-.bouton-publier button:hover{
-  background-color: var(--ud-bleu-clair);
+  .bouton-publier button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+    background-color: var(--ud-bleu);
+    border: 0px solid;
+    border-radius: var(--rayon-bouton);
+    width: 90%;
+    height: 50px;
+    font: 1.5rem var(--font-H2);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
 
-}
+  .bouton-publier button:hover {
+    background-color: var(--ud-bleu-clair);
+
+  }
 
   /* Header */
 

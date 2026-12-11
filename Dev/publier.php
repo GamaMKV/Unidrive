@@ -218,10 +218,12 @@ if (!empty($_SESSION['erreurs'])) {
             <div class="bouton-places">
                 <img src="img/icons/Person.svg">
                 <p style="margin-bottom:5px;">Places disponibles</p>
-                <button type="button" data-places-delta="-1" aria-label="Retirer une place"><span class="texte-centre">-</span></button>
+                <button type="button" data-places-delta="-1" aria-label="Retirer une place"><span
+                        class="texte-centre">-</span></button>
                 <span id="places-affichage" aria-live="polite"><?= e($d['places']) ?></span>
                 <input type="hidden" id="places" name="places" value="<?= e($d['places']) ?>" data-min="1" data-max="8">
-                <button type="button" data-places-delta="1" aria-label="Ajouter une place"><span class="texte-centre">+</span></button>
+                <button type="button" data-places-delta="1" aria-label="Ajouter une place"><span
+                        class="texte-centre">+</span></button>
 
             </div>
 
@@ -250,7 +252,8 @@ if (!empty($_SESSION['erreurs'])) {
             <div class="bouton-publier">
                 <button type="submit" class="btn btn-ud btn-ud-bleu">
                     <img src="img/icons/plus.svg" alt="">
-                    <span class="texte-centre"><?= $d['id_annonce'] ? 'Modifier mon trajet' : 'Publier le trajet' ?></span>
+                    <span
+                        class="texte-centre"><?= $d['id_annonce'] ? 'Modifier mon trajet' : 'Publier le trajet' ?></span>
                 </button>
             </div>
 

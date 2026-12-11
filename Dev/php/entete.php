@@ -46,18 +46,20 @@ $utilisateur = utilisateur_connecte();
                 <li class="nav-item d-lg-none">
                   <a class="nav-link" href="profil.php"><span class="texte-centre">Mon profil</span></a>
                 </li>
-                <li class="nav-item"><a class="nav-link" href="mes-annonces.php"><span class="texte-centre">Mes annonces</span></a></li>
-                
+                <li class="nav-item"><a class="nav-link" href="mes-annonces.php"><span class="texte-centre">Mes
+                      annonces</span></a></li>
+
               <?php else: ?>
-                <li class="nav-item"><a class="nav-link" href="connexion.php"><span class="texte-centre">Se connecter</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="connexion.php"><span class="texte-centre">Se
+                      connecter</span></a></li>
               <?php endif; ?>
 
               <li class="nav-item">
-              <div style="margin-top:5px;">
-                <a class="btn btn-ud btn-ud-bleu" href="<?= $utilisateur ? 'publier.php' : 'connexion.php' ?>">
-                  <span class="texte-centre">Publier un trajet</span>
-                </a>
-              </div>
+                <div style="margin-top:5px;">
+                  <a class="btn btn-ud btn-ud-bleu" href="<?= $utilisateur ? 'publier.php' : 'connexion.php' ?>">
+                    <span class="texte-centre">Publier un trajet</span>
+                  </a>
+                </div>
               </li>
               <?php if ($utilisateur): ?>
                 <li class="nav-item d-none d-lg-flex">

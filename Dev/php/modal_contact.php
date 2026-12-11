@@ -7,12 +7,13 @@ $message = rawurlencode(
     . ".\r\n\r\nCordialement,"
 );
 ?>
-<div class="modal fade" id="<?= e($contactModalId) ?>" tabindex="-1"
-    aria-labelledby="<?= e($contactModalId) ?>-titre" aria-hidden="true">
+<div class="modal fade" id="<?= e($contactModalId) ?>" tabindex="-1" aria-labelledby="<?= e($contactModalId) ?>-titre"
+    aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content pop-up-contact">
             <div class="modal-header pop-up-contact-head">
-                <h2 class="modal-title fs-5" id="<?= e($contactModalId) ?>-titre">Contacter <?= e($contact['prenom']) ?></h2>
+                <h2 class="modal-title fs-5" id="<?= e($contactModalId) ?>-titre">Contacter <?= e($contact['prenom']) ?>
+                </h2>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
             </div>
             <div class="modal-body pop-up-contact-body">
