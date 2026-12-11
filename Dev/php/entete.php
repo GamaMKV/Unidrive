@@ -8,6 +8,7 @@ $utilisateur = utilisateur_connecte();
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($titre ?? 'UNIDRIVE') ?></title>
+  <link rel="icon" type="image/png" href="img/favcolor.png">
   <link rel="stylesheet" href="bootstrap-5.3.9-dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css?v=<?= filemtime(__DIR__ . '/../css/style.css') ?>">
 </head>

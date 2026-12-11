@@ -53,7 +53,7 @@ if (!$erreur) {
            a.afficher_telephone, a.afficher_email,
                    a.pref_animaux, a.pref_musique, a.pref_non_fumeur, a.pref_discussion, a.pref_calme,
                    l1.libelle AS depart_libelle, l2.libelle AS arrivee_libelle,
-           u.prenom, u.formation, u.annee, u.avatar, u.telephone, u.email
+           u.prenom, u.formation, u.annee, u.avatar, u.adresse, u.telephone, u.email
             FROM annonces a
             INNER JOIN lieux l1 ON l1.id = a.depart
             INNER JOIN lieux l2 ON l2.id = a.arrivee
@@ -142,6 +142,9 @@ require 'php/entete.php';
                         </div>
                         <div class="annee">
                             <?= e($r['formation']) ?>, année <?= $r['annee'] ?>
+                        </div>
+                        <div class="adresse">
+                            <?= e($r['adresse']) ?>
                         </div>
                     </div>
                 </div>

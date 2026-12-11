@@ -453,8 +453,9 @@
   }
 
   .adresse {
-    font: 1rem var(--font-texte-italique);
-    margin-top: -5px;
+    font: 0.8rem var(--font-texte-italique);
+    text-align: center;
+    line-height: 95%;
   }
 
   .section-droite {
@@ -607,15 +608,25 @@
     margin: 10px 0;
     padding: 0;
     list-style: none;
-    border: 1px solid;
     border-radius: var(--rayon-carte);
   }
+
+  .jours-semaine-statique-mes-annonces {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
 
   .jours-semaine-statique li {
     margin: 0;
     padding: 8px 12px 15px;
     background: var(--ud-blanc);
     white-space: nowrap;
+  }
+
+  .jours-semaine-statique-mes-annonces li {
+    background: var(--ud-beige);
   }
 
   .jours-semaine-statique li + li {
@@ -633,6 +644,11 @@
   .jours-semaine-statique .jour-actif {
     background: var(--ud-bleu);
   }
+
+  .jours-semaine-statique-mes-annonces .jour-actif {
+    background: var(--ud-jaune);
+  }
+
 
   .places-restantes {
     margin-top: 10px;

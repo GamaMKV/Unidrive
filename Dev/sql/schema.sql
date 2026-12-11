@@ -606,7 +606,7 @@ CREATE TABLE `utilisateurs` (
   `telephone` varchar(20) DEFAULT NULL,
   `formation` varchar(20) NOT NULL,
   `annee` tinyint(4) NOT NULL CHECK (`annee` between 1 and 3),
-  `adresse` varchar(50) NOT NULL,
+  `adresse` varchar(50) DEFAULT NULL,
   `avatar` varchar(100) NOT NULL DEFAULT '1.jpg',
   `couleur_banniere` varchar(20) NOT NULL DEFAULT 'jaune',
   `bio` text DEFAULT NULL,
