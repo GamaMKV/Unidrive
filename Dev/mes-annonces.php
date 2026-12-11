@@ -68,10 +68,30 @@ require 'php/entete.php';
                             </p>
                         <?php endif; ?>
                         <?php if ($a['regulier']): ?>
-                            <p> <img src="img/icons/Calendar.svg"> Du <?= e(date_fr($a['date'])) ?> au <?= e(date_fr($a['date_fin'])) ?> </p>
-                            <div class="jours"> Tous les : <?= e(str_replace(',', ', ', $a['jours_semaine'])) ?> </div>
+                            <?php
+                            $jours_semaine = [
+                                'lun' => ['Lundi', 'L'],
+                                'mar' => ['Mardi', 'M'],
+                                'mer' => ['Mercredi', 'M'],
+                                'jeu' => ['Jeudi', 'J'],
+                                'ven' => ['Vendredi', 'V'],
+                                'sam' => ['Samedi', 'S'],
+                                'dim' => ['Dimanche', 'D'],
+                            ];
+                            $jours_selectionnes = explode(',', (string) ($a['jours_semaine'] ?? ''));
+                            ?>
+                            <p> <img src="img/icons/Calendar.svg" style="margin-top:-5px;"> Du <?= e(date_fr($a['date'])) ?> au <?= e(date_fr($a['date_fin'])) ?> </p>
+                            <ul class="jours-semaine-statique jours-semaine-statique-mes-annonces" aria-label="Jours du trajet">
+                                <?php foreach ($jours_semaine as $code => [$nom, $initiale]): ?>
+                                    <?php $jour_actif = in_array($code, $jours_selectionnes, true); ?>
+                                    <li class="<?= $jour_actif ? 'jour-actif' : 'jour-inactif' ?>"
+                                        aria-label="<?= e($nom) ?><?= $jour_actif ? ', trajet prévu' : ', pas de trajet' ?>">
+                                        <span aria-hidden="true"><?= e($initiale) ?></span>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
                         <?php else: ?>
-                            <p> <img src="img/icons/Calendar.svg"> Le <?= e(date_fr($a['date'])) ?></p>
+                            <p> <img src="img/icons/Calendar.svg" style="margin-top:-7px;"> Le <?= e(date_fr($a['date'])) ?></p>
                         <?php endif; ?>
                     </div>
                     <hr>
