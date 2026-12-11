@@ -1,10 +1,11 @@
 async function copierTexte(bouton) {
+    const texte = bouton.querySelector('.texte-centre');
     try {
         await navigator.clipboard.writeText(bouton.dataset.copy);
-        bouton.textContent = 'Copié !';
+        texte.textContent = 'Copié !';
     } catch (error) {
         console.error('Impossible de copier le texte.', error);
-        bouton.textContent = 'Copie impossible';
+        texte.textContent = 'Copie impossible';
     }
 }
 

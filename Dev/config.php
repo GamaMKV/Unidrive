@@ -26,7 +26,8 @@ define('PREFERENCES', [
     'pref_calme' => 'Calme',
 ]);
 
-function getPDO() {
+function getPDO()
+{
     static $pdo = null;
     if ($pdo == null) {
         $dsn = 'mysql:host=localhost;dbname=' . DB_NAME . ';charset=utf8mb4';
@@ -39,22 +40,26 @@ function getPDO() {
     return $pdo;
 }
 
-function e($valeur) {
+function e($valeur)
+{
     return htmlspecialchars($valeur, ENT_QUOTES, 'UTF-8');
 }
 
-function demarrer_session() {
+function demarrer_session()
+{
     if (session_status() == PHP_SESSION_NONE) {
         session_start();
     }
 }
 
-function utilisateur_connecte() {
+function utilisateur_connecte()
+{
     demarrer_session();
     return $_SESSION['utilisateur'] ?? null;
 }
 
-function exiger_connexion($redirection = 'connexion.php') {
+function exiger_connexion($redirection = 'connexion.php')
+{
     $u = utilisateur_connecte();
     if ($u == null) {
         header('Location: ' . $redirection);
@@ -64,7 +69,8 @@ function exiger_connexion($redirection = 'connexion.php') {
 }
 
 // Fonction pour faire des boutons radio
-function checked($condition) {
+function checked($condition)
+{
     if ($condition) {
         return ' checked';
     } else {
@@ -73,27 +79,31 @@ function checked($condition) {
 }
 
 // Function pour faire des options dans un select
-function selected($condition) {
+function selected($condition)
+{
     return $condition ? ' selected' : '';
 }
 
 // Renvoie le libellé d'un lieu à partir de son identifiant.
-function nom_lieu($pdo, $id) {
+function nom_lieu($pdo, $id)
+{
     $st = $pdo->prepare('SELECT libelle FROM lieux WHERE id = :id');
     $st->execute([':id' => $id]);
     return $st->fetchColumn();
 }
 
 // Récupère un champ texte de $_GET ou $_POST, sans espaces autour ('' s'il est absent).
-function champ($source, $cle) {
+function champ($source, $cle)
+{
     $valeur = $source[$cle] ?? '';
     return is_string($valeur) ? trim($valeur) : '';
 }
 
 // Vérifie qu'une date existe vraiment, au format AAAA-MM-JJ (refuse le 31 février).
-function date_valide($date) {
+function date_valide($date)
+{
     return preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $date, $m)
-        && checkdate((int)$m[2], (int)$m[3], (int)$m[1]);
+        && checkdate((int) $m[2], (int) $m[3], (int) $m[1]);
 }
 
 // force le passage en date francaise
@@ -103,12 +113,14 @@ function date_fr(string $date): string
 }
 
 // Vérifie une heure au format HH:MM.
-function heure_valide($heure) {
+function heure_valide($heure)
+{
     return preg_match('/^([01]\d|2[0-3]):[0-5]\d$/D', $heure) === 1;
 }
 
 // Affiche une durée en minutes de façon lisible : 45 donne "45 min", 95 donne "1 h 35".
-function format_duree($minutes) {
+function format_duree($minutes)
+{
     if ($minutes < 60) {
         return $minutes . ' min';
     }
@@ -117,16 +129,18 @@ function format_duree($minutes) {
 }
 
 // Calcule l'heure d'arrivée estimée : 06:45 + 75 minutes donne "08:00".
-function heure_arrivee($heure, $minutes) {
+function heure_arrivee($heure, $minutes)
+{
     [$h, $m] = explode(':', $heure);
-    $total = ((int)$h * 60 + (int)$m + $minutes) % (24 * 60);
+    $total = ((int) $h * 60 + (int) $m + $minutes) % (24 * 60);
     return sprintf('%02d:%02d', intdiv($total, 60), $total % 60);
 }
 
 // Cherche les coordonnées GPS d'une adresse ou d'une commune avec le service public
 // de géocodage de l'IGN (gratuit, sans clé) : https://data.geopf.fr/geocodage
 // Renvoie [latitude, longitude, commune], ou null si le lieu est introuvable ou le service indisponible.
-function geocoder($adresse) {
+function geocoder($adresse)
+{
     $arles = [43.6766, 4.6278];
     $url = 'https://data.geopf.fr/geocodage/search?' . http_build_query([
         'q' => $adresse,
@@ -156,7 +170,8 @@ function geocoder($adresse) {
 
 // Résout un lieu choisi dans un select (id, "nouveau") ou saisi dans le datalist.
 // À appeler dans une transaction, pour annuler la création du lieu en cas d'erreur.
-function resoudre_lieu($pdo, $champ, $libelle_champ, &$erreurs) {
+function resoudre_lieu($pdo, $champ, $libelle_champ, &$erreurs)
+{
     $choix = champ($_POST, $champ);
     if ($choix === '' && champ($_POST, $champ . '_libelle') !== '') {
         $libelle = champ($_POST, $champ . '_libelle');
@@ -164,7 +179,7 @@ function resoudre_lieu($pdo, $champ, $libelle_champ, &$erreurs) {
         $st->execute([':l' => $libelle]);
         $id = $st->fetchColumn();
         if ($id !== false) {
-            return (int)$id;
+            return (int) $id;
         }
         $choix = 'nouveau';
     }
@@ -210,7 +225,7 @@ function resoudre_lieu($pdo, $champ, $libelle_champ, &$erreurs) {
                 $erreurs[] = "Nouveau lieu ($libelle_champ) : « $libelle » existe déjà à une autre adresse. Choisissez un nom plus précis.";
                 return null;
             }
-            return (int)$r['id'];
+            return (int) $r['id'];
         }
         // Coordonnées non saisies : on les cherche à partir du libellé
         if ($lat == '' && $lon == '') {
@@ -221,19 +236,19 @@ function resoudre_lieu($pdo, $champ, $libelle_champ, &$erreurs) {
             }
             [$lat, $lon] = $coordonnees;
         }
-        if (!is_numeric($lat) || !is_numeric($lon) || abs((float)$lat) > 90 || abs((float)$lon) > 180) {
+        if (!is_numeric($lat) || !is_numeric($lon) || abs((float) $lat) > 90 || abs((float) $lon) > 180) {
             $erreurs[] = "Nouveau lieu ($libelle_champ) : coordonnées GPS invalides.";
             return null;
         }
         $st = $pdo->prepare('INSERT INTO lieux (libelle, latitude, longitude) VALUES (:l, :la, :lo)');
-        $st->execute([':l' => $libelle, ':la' => (float)$lat, ':lo' => (float)$lon]);
-        return (int)$pdo->lastInsertId();
+        $st->execute([':l' => $libelle, ':la' => (float) $lat, ':lo' => (float) $lon]);
+        return (int) $pdo->lastInsertId();
     }
     if (ctype_digit($choix)) {
         $st = $pdo->prepare('SELECT id FROM lieux WHERE id = :id');
-        $st->execute([':id' => (int)$choix]);
+        $st->execute([':id' => (int) $choix]);
         if ($r = $st->fetch()) {
-            return (int)$r['id'];
+            return (int) $r['id'];
         }
     }
     $erreurs[] = "Lieu invalide ($libelle_champ).";

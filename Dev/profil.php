@@ -30,66 +30,70 @@ require 'php/entete.php';
 ?>
 <div class="zone-h1">
     <h1>Mon profil</h1>
-    <a href="index.php" class="btn-ud btn-ud-bleu btn-ud-retour">
+    <a href="index.php" class="btn btn-ud btn-ud-bleu btn-ud-retour">
         <img src="img/icons/retour.svg">
         <span class="texte-centre">Retour</span>
     </a>
 </div>
 <?php if (isset($_GET['ok'])): ?>
-    <div class="maj">
-        <p>Profil mis à jour.</p>
+    <div class="alert alert-success container my-3" role="status">
+        Profil mis à jour.
     </div>
 <?php endif; ?>
 <?php if (isset($_GET['erreur'])): ?>
-    <p>
+    <div class="alert alert-danger container my-3" role="alert">
         <strong>Erreur :</strong> <?= e($erreur) ?>
-    </p>
+    </div>
 <?php endif; ?>
 <div class="container my-4">
     <div class="card carte-profil mx-auto">
         <div class="banniere" style="background-color: <?= e($couleurBanniere) ?>;"></div>
-        <div class="avatar mx-auto mx-md-0">
-            <img src="img/pdp/<?= e($p['avatar']) ?>" alt="Avatar de <?= e($p['prenom']) ?>">
-        </div>
         <div class="card-body">
-            <div class="row g-3 zone-nom-bio">
-                <div class="col-12 col-md-7 zone-nom">
+            <div class="row g-3 g-lg-4 align-items-center">
+                <div class="col-12 col-lg-2 order-1">
+                    <div class="avatar mx-auto mx-md-0">
+                        <img src="img/pdp/<?= e($p['avatar']) ?>" alt="Avatar de <?= e($p['prenom']) ?>">
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 order-2 zone-nom">
                     <div class="nom-profil"><?= e($p['prenom']) ?> <?= e($p['nom']) ?></div>
                     <div class="formation-profil"><?= e($p['formation']) ?>, année <?= e($p['annee']) ?></div>
-                    <div class="adresse-profil"><img src="img/icons/Place Marker.svg" style="height:30px;width:30px;margin-top:5px;"><?= e($p['adresse']) ?></div>
+                    <div class="adresse-profil">
+                        <img src="img/icons/Place Marker.svg" alt="">
+                        <?= e($p['adresse']) ?>
+                    </div>
                 </div>
-                <div class="col-12 col-md-5 biographie">
-                    <?= e($p['bio']) ?>
+                <section class="col-12 col-lg-7 order-3 order-lg-4">
+                    <div class="profil-bloc h-100">
+                        <h2 class="h5 mb-3">Biographie</h2>
+                        <p class="biographie mb-0"><?= e($p['bio'] ?: 'Aucune biographie renseignée.') ?></p>
+                    </div>
+                </section>
+                <section class="col-12 col-lg-5 order-4 order-lg-5">
+                    <div class="profil-bloc h-100">
+                        <h2 class="h5 mb-3">Préférences de trajet</h2>
+                        <div class="zone-preferences preferences">
+                            <ul>
+                                <?php foreach (PREFERENCES as $cle => $libelle): ?>
+                                    <?php if (!empty($p[$cle])): ?>
+                                        <li class="preference-oui" title="<?= e($libelle) ?>" aria-label="<?= e($libelle) ?>">
+                                            <img src="img/icons/<?= e($cle) ?>.svg" alt="">
+                                        </li>
+                                    <?php endif; ?>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                <div class="col-12 col-lg-4 order-5 order-lg-3 d-flex flex-column gap-2">
+                    <a class="btn btn-ud btn-ud-bleu" data-bs-toggle="modal" data-bs-target="#ModifProfil">
+                        <span class="texte-centre">Modifier son profil</span>
+                    </a>
+                    <a class="btn btn-ud btn-ud-rouge" href="php/deconnexion.php">
+                        <span class="texte-centre">Déconnexion</span>
+                    </a>
                 </div>
             </div>
-            <hr>
-            <div class="zone-preferences preferences">
-                <ul>
-                    <?php foreach (PREFERENCES as $cle => $libelle): ?>
-                        <?php if (!empty($p[$cle])): ?>
-                            <li class="preference-oui">
-                                <img src="img/icons/<?= e($cle) ?>.svg">
-                            </li>
-                        <?php endif; ?>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-
-            <div class="d-flex flex-column align-items-center gap-2">
-                <div>
-                <a class="btn-ud btn-ud-bleu" data-bs-toggle="modal" data-bs-target="#ModifProfil"><span class="texte-centre">Modifier son profil</span></a>
-</div>
-<div>
-                <a class="btn-ud btn-ud-rouge" href="php/deconnexion.php">
-                    <span class="texte-centre">Déconnexion</span>
-                </a>
-                </div>
-
-            </div>
-
-             
-
-
         </div>
     </div>
 </div>
@@ -107,14 +111,14 @@ require 'php/entete.php';
                 <form id="form-modif-profil" method="post" action="php/validation_profil.php">
                     <div class="mb-3">
                         <label for="prenom" class="form-label">Prénom</label>
-                        <input type="text" class="form-control" id="prenom" name="prenom"
-                            value="<?= e($p['prenom']) ?>" required>
+                        <input type="text" class="form-control" id="prenom" name="prenom" value="<?= e($p['prenom']) ?>"
+                            required>
                     </div>
 
                     <div class="mb-3">
                         <label for="nom" class="form-label">Nom</label>
-                        <input type="text" class="form-control" id="nom" name="nom"
-                            value="<?= e($p['nom']) ?>" required>
+                        <input type="text" class="form-control" id="nom" name="nom" value="<?= e($p['nom']) ?>"
+                            required>
                     </div>
 
                     <div class="row">
@@ -170,23 +174,21 @@ require 'php/entete.php';
                     </div>
 
                     <div class="mb-3">
-    <label class="form-label fw-semibold">Avatar</label>
-    <div class="row row-cols-3 g-3">
-        <?php foreach (AVATARS as $av): ?>
-            <div class="col text-center">
-                <label class="avatar-picker">
-                    <input class="visually-hidden" type="radio"
-                        name="avatar" value="<?= e($av) ?>"
-                        <?= checked($p['avatar'] == $av) ?>>
-                    <img src="img/pdp/<?= e($av) ?>" class="rounded-circle"
-                        width="64" height="64"
-                        alt="Avatar <?= e(pathinfo($av, PATHINFO_FILENAME)) ?>">
-                    <span class="avatar-check">✓</span>
-                </label>
-            </div>
-        <?php endforeach; ?>
-    </div>
-</div>
+                        <label class="form-label fw-semibold">Avatar</label>
+                        <div class="row row-cols-3 g-3">
+                            <?php foreach (AVATARS as $av): ?>
+                                <div class="col text-center">
+                                    <label class="avatar-picker">
+                                        <input class="visually-hidden" type="radio" name="avatar" value="<?= e($av) ?>"
+                                            <?= checked($p['avatar'] == $av) ?>>
+                                        <img src="img/pdp/<?= e($av) ?>" class="rounded-circle" width="64" height="64"
+                                            alt="Avatar <?= e(pathinfo($av, PATHINFO_FILENAME)) ?>">
+                                        <span class="avatar-check">✓</span>
+                                    </label>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
 
                     <div class="mb-3">
                         <p class="fw-semibold">Préférences</p>
@@ -209,10 +211,12 @@ require 'php/entete.php';
                 </form>
             </div>
             <div class="modal-footer">
-                <a class="btn-ud btn-ud-rouge" data-bs-dismiss="modal">
+                <a class="btn btn-ud btn-ud-rouge" data-bs-dismiss="modal">
                     <span class="texte-centre">Fermer</span>
                 </a>
-                <input type="submit" value="Enregistrer" class="btn-ud btn-ud-bleu" form="form-modif-profil">
+                <button type="submit" class="btn btn-ud btn-ud-bleu" form="form-modif-profil">
+                    <span class="texte-centre">Enregistrer</span>
+                </button>
             </div>
         </div>
     </div>

@@ -58,16 +58,27 @@ $st->execute([
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Bienvenue</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bienvenue sur UNIDRIVE</title>
     <link rel="icon" type="image/png" href="../img/favcolor.png">
+    <link rel="stylesheet" href="../bootstrap-5.3.9-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css?v=<?= filemtime(__DIR__ . '/../css/style.css') ?>">
 </head>
-<body>
-    <h1>Bienvenue <?= e($prenom) ?> !</h1>
-    <p>
-        Votre compte a bien été créé.
-    </p>
-    <p>
-        <a href="../index.php">Retour à l'accueil</a>
-    </p>
+<body class="d-flex flex-column min-vh-100">
+    <main class="confirmation-page container">
+        <section class="confirmation-carte" aria-labelledby="confirmation-titre">
+            <div class="confirmation-icone" aria-hidden="true">✓</div>
+            <h1 id="confirmation-titre">Bienvenue <?= e($prenom) ?> !</h1>
+            <p>Votre compte a bien été créé.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a class="btn btn-ud btn-ud-bleu" href="../connexion.php">
+                    <span class="texte-centre">Se connecter</span>
+                </a>
+                <a class="btn btn-ud btn-ud-creme" href="../index.php">
+                    <span class="texte-centre">Retour à l’accueil</span>
+                </a>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
