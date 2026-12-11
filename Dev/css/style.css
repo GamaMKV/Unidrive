@@ -221,12 +221,12 @@
     background-color: var(--ud-gris-clair);
   }
 
-  .btn-ud-rouge-clair {
+  .btn-ud-rouge {
     background-color: var(--ud-rouge-clair);
   }
 
-  .btn-ud-rouge-clair:hover {
-    background-color: var(--ud-rouge-clair);
+  .btn-ud-rouge:hover {
+    background-color: var(--bs-red);
   }
 
   /* Boutons spécifiques */
@@ -234,6 +234,13 @@
   .btn-ud-retour {
     min-width: 105px;
     height: 40px;
+  }
+
+  /* Boostrap ajoutais un contour, j'écrase la variable*/
+  input[type="submit" i] {
+    border-width: 0px;
+    border-style: none;
+    border-color: buttonborder;
   }
 
   /*index*/
@@ -335,8 +342,6 @@
   /* Résultats et cartes annonce index*/
 
   .carte-annonce {
-    width: 90%;
-    margin-inline: auto;
     margin: 20px;
     padding: 5px;
     border: solid 5px var(--ud-jaune);
@@ -828,7 +833,55 @@
     border-radius: 5px;
   }
 
+/* Choix d'avatr */
 
+.avatar-picker {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    padding: 3px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    opacity: 0.7;
+    transition: all 0.2s ease-in-out;
+}
+
+.avatar-picker:hover {
+    opacity: 1;
+    transform: scale(1.06);
+}
+
+.avatar-picker:has(input:checked) {
+    opacity: 1;
+    border-color: var(--ud-bleu);
+    transform: scale(1.08);
+    box-shadow: 0 4px 10px rgba(13, 110, 253, 0.25);
+}
+
+.avatar-check {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 22px;
+    height: 22px;
+    background-color: var(--ud-bleu);
+    color: #fff;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s ease;
+}
+
+.avatar-picker:has(input:checked) .avatar-check {
+    opacity: 1;
+    transform: scale(1);
+}
 
   /* Mes annonces */
 

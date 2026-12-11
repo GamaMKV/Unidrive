@@ -12,6 +12,12 @@ date_default_timezone_set('Europe/Paris');
 
 define('JOURS', ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim']);
 define('AVATARS', ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg', '8.jpg', '9.jpg']);
+define('COULEURS_BANNIERE', [
+    'jaune' => '#fff0a6',
+    'bleu' => 'rgb(171, 215, 255)',
+    'vert' => '#c4f1cc',
+    'rose' => '#ebc3c3',
+]);
 define('PREFERENCES', [
     'pref_animaux' => 'Animaux',
     'pref_musique' => 'Musique',
@@ -90,6 +96,12 @@ function date_valide($date) {
         && checkdate((int)$m[2], (int)$m[3], (int)$m[1]);
 }
 
+// force le passage en date francaise
+function date_fr(string $date): string
+{
+    return date('d/m/Y', strtotime($date)); // 2026-12-10 → 10/12/2026
+}
+
 // Vérifie une heure au format HH:MM.
 function heure_valide($heure) {
     return preg_match('/^([01]\d|2[0-3]):[0-5]\d$/D', $heure) === 1;
@@ -142,10 +154,21 @@ function geocoder($adresse) {
     return [$lat, $lon, $lieu['properties']['city'] ?? ''];
 }
 
-// Résout un lieu choisi dans un select (id, "nouveau") et crée le lieu si besoin.
+// Résout un lieu choisi dans un select (id, "nouveau") ou saisi dans le datalist.
 // À appeler dans une transaction, pour annuler la création du lieu en cas d'erreur.
 function resoudre_lieu($pdo, $champ, $libelle_champ, &$erreurs) {
     $choix = champ($_POST, $champ);
+    if ($choix === '' && champ($_POST, $champ . '_libelle') !== '') {
+        $libelle = champ($_POST, $champ . '_libelle');
+        $st = $pdo->prepare('SELECT id FROM lieux WHERE libelle = :l ORDER BY id LIMIT 1');
+        $st->execute([':l' => $libelle]);
+        $id = $st->fetchColumn();
+        if ($id !== false) {
+            return (int)$id;
+        }
+        $choix = 'nouveau';
+    }
+
     if ($choix == 'nouveau') {
         $libelle = champ($_POST, $champ . '_libelle'); // nom affiché, ex. : Lidl
         $adresse = champ($_POST, $champ . '_adresse'); // sert seulement à trouver les coordonnées

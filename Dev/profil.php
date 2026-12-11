@@ -74,13 +74,20 @@ require 'php/entete.php';
                 </ul>
             </div>
 
-            <div class="d-flex justify-content-center">
-                <a class="btn-ud btn-ud-bleu" data-bs-toggle="modal" data-bs-target="#ModifProfil">
-                    <span class="texte-centre">Modifier son profil</span>
+            <div class="d-flex flex-column align-items-center gap-2">
+                <div>
+                <a class="btn-ud btn-ud-bleu" data-bs-toggle="modal" data-bs-target="#ModifProfil"><span class="texte-centre">Modifier son profil</span></a>
+</div>
+<div>
+                <a class="btn-ud btn-ud-rouge" href="php/deconnexion.php">
+                    <span class="texte-centre">Déconnexion</span>
                 </a>
+                </div>
+
             </div>
 
-            <li class="nav-item"><a class="nav-link" href="php/deconnexion.php"><span class="texte-centre">Déconnexion</span></a></li>
+             
+
 
         </div>
     </div>
@@ -156,22 +163,23 @@ require 'php/entete.php';
                     </div>
 
                     <div class="mb-3">
-                        <label for="avatar" class="form-label">Avatar</label>
-                        <div class="row row-cols-3 g-2">
-                            <?php foreach (AVATARS as $av): ?>
-                                <div class="col">
-                                    <label class="d-block text-center">
-                                        <input class="form-check-input d-block mx-auto mb-1" type="radio"
-                                            name="avatar" value="<?= e($av) ?>"
-                                            <?= checked($p['avatar'] == $av) ?>>
-                                        <img src="img/pdp/<?= e($av) ?>" class="rounded-circle border"
-                                            width="56" height="56"
-                                            alt="Avatar <?= e(pathinfo($av, PATHINFO_FILENAME)) ?>">
-                                    </label>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
+    <label class="form-label fw-semibold">Avatar</label>
+    <div class="row row-cols-3 g-3">
+        <?php foreach (AVATARS as $av): ?>
+            <div class="col text-center">
+                <label class="avatar-picker">
+                    <input class="visually-hidden" type="radio"
+                        name="avatar" value="<?= e($av) ?>"
+                        <?= checked($p['avatar'] == $av) ?>>
+                    <img src="img/pdp/<?= e($av) ?>" class="rounded-circle"
+                        width="64" height="64"
+                        alt="Avatar <?= e(pathinfo($av, PATHINFO_FILENAME)) ?>">
+                    <span class="avatar-check">✓</span>
+                </label>
+            </div>
+        <?php endforeach; ?>
+    </div>
+</div>
 
                     <div class="mb-3">
                         <p class="fw-semibold">Préférences</p>
@@ -194,7 +202,7 @@ require 'php/entete.php';
                 </form>
             </div>
             <div class="modal-footer">
-                <a class="btn-ud btn-ud-rouge-clair" data-bs-dismiss="modal">
+                <a class="btn-ud btn-ud-rouge" data-bs-dismiss="modal">
                     <span class="texte-centre">Fermer</span>
                 </a>
                 <input type="submit" value="Enregistrer" class="btn-ud btn-ud-bleu" form="form-modif-profil">

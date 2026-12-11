@@ -25,12 +25,11 @@ $d = [
     'date' => champ($_GET, 'date') ?: date('Y-m-d'),
     'heure' => champ($_GET, 'heure') ?: '07:00',
 ];
-// Par défaut, on va à l'IUT
+
 if ($d['arrivee_id'] === '' && $d['arrivee_libelle'] === '') {
     $d['arrivee_libelle'] = 'IUT';
 }
 
-// Retrouver une valeur dans $_GET ou une valeur par défaut sinon
 function get($cle, $defaut = "")
 {
     if (isset($_GET[$cle])) {
@@ -43,7 +42,7 @@ require 'php/entete.php';
 ?>
 
 <div class="container">
-    <div class="row align-items-center">
+    <div class="row mt-4 align-items-center">
         <div class="col-12 col-lg-6 order-lg-2">
             <div
                 style="text-align: center; margin-left: 10%; margin-right: 10%; margin-top: 10px; margin-bottom: 10px;">

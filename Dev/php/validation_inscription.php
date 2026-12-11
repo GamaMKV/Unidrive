@@ -40,6 +40,7 @@ $st->execute([
     ':mdp' => password_hash($mdp, PASSWORD_DEFAULT),
     ':formation' => $formation,
     ':annee' => $annee,
+    
 ]);
 ?>
 <!DOCTYPE html>
