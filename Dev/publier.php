@@ -53,7 +53,7 @@ $d = [
     'afficher_telephone' => 0,
     'afficher_email' => 1,
 ];
-foreach (array_keys(PREFERENCES) as $cle) { // TODO simplify this
+foreach (array_keys(PREFERENCES) as $cle) {
     $d[$cle] = $profil[$cle];
 }
 
@@ -125,7 +125,7 @@ require 'php/entete.php';
 
 <div class="zone-h1">
     <h1><?= $d['id_annonce'] ? "Modifier l'annonce" : 'Proposer un trajet' ?></h1>
-    <a href="index.php" class="btn-ud btn-ud-bleu btn-ud-retour">
+    <a href="index.php" class="btn btn-ud btn-ud-bleu btn-ud-retour">
         <img src="img/icons/retour.svg">
         <span class="texte-centre">Retour</span>
     </a>
@@ -236,7 +236,7 @@ if (isset($_SESSION['erreurs'])) {
             </div>
 
             <div class="bouton-publier">
-                <button type="submit">
+                <button type="submit" class="btn btn-ud btn-ud-bleu">
                     <img src="img/icons/plus.svg" alt="">
                     <span><?= $d['id_annonce'] ? 'Modifier mon trajet' : 'Publier le trajet' ?></span>
                 </button>

@@ -91,7 +91,7 @@ require 'php/entete.php';
                         </div>
                     </div>
                     <p style="text-align: center; padding-bottom: 5px;">
-                        <input class="bouton-en-route" type="submit" value="En route !">
+                        <input class="btn btn-ud btn-ud-jaune bouton-en-route" type="submit" value="En route !">
                     </p>
                 </div>
             </form>

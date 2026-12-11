@@ -13,7 +13,7 @@ require 'php/entete.php';
 
 <div class="zone-h1">
     <h1>Connexion</h1>
-    <a href="index.php" class="btn-ud btn-ud-bleu btn-ud-retour">
+    <a href="index.php" class="btn btn-ud btn-ud-bleu btn-ud-retour">
         <img src="img/icons/retour.svg">
         <span class="texte-centre">Retour</span>
     </a>
@@ -39,7 +39,7 @@ require 'php/entete.php';
                     </div>
                 </div>
                 <div class="valider-connexion">
-                    <input type="submit" value="Valider">
+                    <input type="submit" value="Valider" class="btn btn-ud btn-ud-bleu">
                 </div>
             </form>
 
@@ -112,7 +112,7 @@ require 'php/entete.php';
                     </div>
                 </div>
                 <div class="valider-connexion">
-                    <input type="submit" value="Valider">
+                    <input type="submit" value="Valider" class="btn btn-ud btn-ud-bleu">
                 </div>
             </form>
         </section>

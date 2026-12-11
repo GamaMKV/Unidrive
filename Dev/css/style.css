@@ -165,8 +165,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 8px 20px;
+    gap: 10px 25px;
+    padding: 8px 15px;
     cursor: pointer;
     text-decoration: none;
     transition: background-color 0.3s ease, color 0.3s ease;
@@ -348,7 +348,7 @@
     background-color: var(--ud-blanc);
     border-radius: var(--rayon-carte);
     max-width: 400px;
-    min-width: 330px;
+    min-width: 325px;
   }
 
   .carte-derniers-trajets .carte-annonce {
@@ -781,6 +781,18 @@
     margin-top: -10px;
   }
 
+  .pop-up-contact {
+
+  }
+
+  .pop-up-contact-head {
+
+  }
+
+  .pop-up-contact-body {
+
+  }
+
   /* Profil */
 
   .carte-profil {
@@ -952,7 +964,6 @@
   .liste-boutons button[value="pas_cette_semaine"],
   .liste-boutons .modifier-annonce {
     display: flex;
-    background-color: var(--ud-beige);
     border: 0px solid;
     border-radius: var(--rayon-pillule);
     padding: 5px;
@@ -967,7 +978,6 @@
 
   .liste-boutons button[value="supprimer"] {
     display: flex;
-    background-color: var(--ud-rouge-clair);
     border: 0px solid;
     border-radius: var(--rayon-pillule);
     padding: 5px;
@@ -1193,6 +1203,12 @@
   width: 90%;
   height: 50px;
   font: 1.5rem var(--font-H2);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.bouton-publier button:hover{
+  background-color: var(--ud-bleu-clair);
+
 }
 
   /* Header */
@@ -1400,6 +1416,11 @@
 
     .carte-footer-ud {
       margin-bottom: 25px;
+    }
+
+    .btn-ud {
+      gap: 20px 30px;
+      padding: 15px 25px;
     }
 
 

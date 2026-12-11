@@ -29,7 +29,7 @@ require 'php/entete.php';
 ?>
 <div class="zone-h1">
     <h1>Mes annonces</h1>
-    <a href="index.php" class="btn-ud btn-ud-bleu btn-ud-retour">
+    <a href="index.php" class="btn btn-ud btn-ud-bleu btn-ud-retour">
         <img src="img/icons/retour.svg">
         <span class="texte-centre">Retour</span>
     </a>
@@ -105,21 +105,19 @@ require 'php/entete.php';
                             <button type="submit" name="action" value="plus">+</button>
                         </div>
                         <div class="liste-boutons">
-                            <a href="publier.php?modifier=<?= $a['id'] ?>">
-                                <div class="modifier-annonce">
-                                    <img src="img/icons/Edit.svg"> Modifier
-                                </div>
+                            <a href="publier.php?modifier=<?= $a['id'] ?>" class="btn btn-ud btn-ud-jaune modifier-annonce">
+                                <img src="img/icons/Edit.svg" alt=""> Modifier
                             </a>
                             <div>
-                                <button type="submit" name="action" value="complet"><img src="img/icons/Done.svg"> Complet</button>
+                                <button type="submit" name="action" value="complet" class="btn btn-ud btn-ud-jaune"><img src="img/icons/Done.svg"> Complet</button>
                             </div>
                             <?php if ($a['regulier']): ?>
                                 <div>
-                                    <button type="submit" name="action" value="pas_cette_semaine"><img src="img/icons/Pause.svg"> Suspendre</button>
+                                    <button type="submit" name="action" value="pas_cette_semaine" class="btn btn-ud btn-ud-jaune"><img src="img/icons/Pause.svg"> Suspendre</button>
                                 </div>
                             <?php endif; ?>
                             <div>
-                                <button type="submit" name="action" value="supprimer"><img src="img/icons/poubelle.svg"> Supprimer</button>
+                                <button type="submit" name="action" value="supprimer" class="btn btn-ud btn-ud-rouge"><img src="img/icons/poubelle.svg"> Supprimer</button>
                             </div>
                         </div>
                     </form>

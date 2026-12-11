@@ -30,7 +30,7 @@ require 'php/entete.php';
 ?>
 <div class="zone-h1">
     <h1>Mon profil</h1>
-    <a href="index.php" class="btn-ud btn-ud-bleu btn-ud-retour">
+    <a href="index.php" class="btn btn-ud btn-ud-bleu btn-ud-retour">
         <img src="img/icons/retour.svg">
         <span class="texte-centre">Retour</span>
     </a>
@@ -76,17 +76,19 @@ require 'php/entete.php';
 
             <div class="d-flex flex-column align-items-center gap-2">
                 <div>
-                <a class="btn-ud btn-ud-bleu" data-bs-toggle="modal" data-bs-target="#ModifProfil"><span class="texte-centre">Modifier son profil</span></a>
-</div>
-<div>
-                <a class="btn-ud btn-ud-rouge" href="php/deconnexion.php">
-                    <span class="texte-centre">Déconnexion</span>
-                </a>
+                    <a class="btn btn-ud btn-ud-bleu" data-bs-toggle="modal" data-bs-target="#ModifProfil"><span
+                            class="texte-centre">Modifier son profil</span>
+                        </a>
+                </div>
+                <div>
+                    <a class="btn btn-ud btn-ud-rouge" href="php/deconnexion.php">
+                        <span class="texte-centre">Déconnexion</span>
+                    </a>
                 </div>
 
             </div>
 
-             
+
 
 
         </div>
@@ -106,14 +108,14 @@ require 'php/entete.php';
                 <form id="form-modif-profil" method="post" action="php/validation_profil.php">
                     <div class="mb-3">
                         <label for="prenom" class="form-label">Prénom</label>
-                        <input type="text" class="form-control" id="prenom" name="prenom"
-                            value="<?= e($p['prenom']) ?>" required>
+                        <input type="text" class="form-control" id="prenom" name="prenom" value="<?= e($p['prenom']) ?>"
+                            required>
                     </div>
 
                     <div class="mb-3">
                         <label for="nom" class="form-label">Nom</label>
-                        <input type="text" class="form-control" id="nom" name="nom"
-                            value="<?= e($p['nom']) ?>" required>
+                        <input type="text" class="form-control" id="nom" name="nom" value="<?= e($p['nom']) ?>"
+                            required>
                     </div>
 
                     <div class="row">
@@ -163,23 +165,21 @@ require 'php/entete.php';
                     </div>
 
                     <div class="mb-3">
-    <label class="form-label fw-semibold">Avatar</label>
-    <div class="row row-cols-3 g-3">
-        <?php foreach (AVATARS as $av): ?>
-            <div class="col text-center">
-                <label class="avatar-picker">
-                    <input class="visually-hidden" type="radio"
-                        name="avatar" value="<?= e($av) ?>"
-                        <?= checked($p['avatar'] == $av) ?>>
-                    <img src="img/pdp/<?= e($av) ?>" class="rounded-circle"
-                        width="64" height="64"
-                        alt="Avatar <?= e(pathinfo($av, PATHINFO_FILENAME)) ?>">
-                    <span class="avatar-check">✓</span>
-                </label>
-            </div>
-        <?php endforeach; ?>
-    </div>
-</div>
+                        <label class="form-label fw-semibold">Avatar</label>
+                        <div class="row row-cols-3 g-3">
+                            <?php foreach (AVATARS as $av): ?>
+                                <div class="col text-center">
+                                    <label class="avatar-picker">
+                                        <input class="visually-hidden" type="radio" name="avatar" value="<?= e($av) ?>"
+                                            <?= checked($p['avatar'] == $av) ?>>
+                                        <img src="img/pdp/<?= e($av) ?>" class="rounded-circle" width="64" height="64"
+                                            alt="Avatar <?= e(pathinfo($av, PATHINFO_FILENAME)) ?>">
+                                        <span class="avatar-check">✓</span>
+                                    </label>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
 
                     <div class="mb-3">
                         <p class="fw-semibold">Préférences</p>
@@ -202,10 +202,10 @@ require 'php/entete.php';
                 </form>
             </div>
             <div class="modal-footer">
-                <a class="btn-ud btn-ud-rouge" data-bs-dismiss="modal">
+                <a class="btn btn-ud btn-ud-rouge" data-bs-dismiss="modal">
                     <span class="texte-centre">Fermer</span>
                 </a>
-                <input type="submit" value="Enregistrer" class="btn-ud btn-ud-bleu" form="form-modif-profil">
+                <input type="submit" value="Enregistrer" class="btn btn-ud btn-ud-bleu" form="form-modif-profil">
             </div>
         </div>
     </div>
