@@ -340,7 +340,7 @@
   }
 
   /* Résultats et cartes annonce index*/
-
+  
   .carte-annonce {
     margin: 20px;
     padding: 5px;
@@ -351,19 +351,57 @@
     min-width: 330px;
   }
 
+  .resultats-annonces {
+    justify-content: center;
+  }
+
+  .resultats-annonces .carte-annonce {
+    width: calc(100% - 40px);
+    min-width: 0;
+  }
+
   .carte-derniers-trajets .carte-annonce {
     margin: 20px auto;
     min-width: 0;
   }
 
   .carte-criteres {
+    display: flex;
+    flex-direction: column;
     width: 90%;
     max-width: 400px;
     margin-inline: auto;
     margin-bottom: 10px; 
-    background-color: var(--ud-blanc);
+    background-color: var(--ud-beige);
     border-radius: var(--rayon-carte);
     padding: 10px;
+  }
+
+  .criteres {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .horaires-criteres{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--ud-creme);
+    border-radius: var(--rayon-carte);
+    height: 75px;
+    padding-top:10px;
+    line-height: 50%;
+    width: 70%;
+  }
+
+  .modifier-criteres {
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
   .regularite-places {
@@ -392,20 +430,37 @@
     background-color: var(--ud-vert-clair);
   }
 
+  .jour-heure {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin:10px 0px;
+  }
+
   .jour {
     font: 1.5rem var(--font-texte-gras);
-    margin-bottom: -5px
+    width:fit-content;
   }
 
   .heure-arrivee {
-    margin-top: 5px;
-    font: 1.5rem var(--font-H2);
+    margin-top: 10px;
+    font: 1.6rem var(--font-H2);
+    width:fit-content;
   }
 
   .trajet {
+    display:flex;
+    flex-direction: column;
+    align-items: center;
     margin-top: 5px;
-    margin-bottom: 5px;
-    font: 1.25rem var(--font-texte);
+    margin-bottom: 20px;
+    font: 1.5rem var(--font-texte);
+  }
+
+  .trajet img {
+    width:100px;
+    height: 25px;
+    margin-bottom: -7px;
   }
 
   .section-gauche {
@@ -920,6 +975,12 @@
 }
 
   /* Mes annonces */
+
+  .mes-annonces-list .carte-annonce {
+    width: 100%;
+    min-width: 0;
+    margin: 20px auto;
+  }
 
   .carte-annonce .regularite-places {
     margin: 5px;

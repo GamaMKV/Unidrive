@@ -142,14 +142,16 @@ require 'php/entete.php';
                                     restante<?= $r['places'] > 1 ? 's' : '' ?>
                                 </div>
                             </div>
-                            <div class="jour">
-                                <?= e(date_fr($r['date'])) ?>
-                            </div>
-                            <div class="heure-arrivee">
-                                Arrivée à <?= e(substr($r['heure'], 0, 5)) ?>
+                            <div class="jour-heure">
+                                <div class="jour">
+                                    <?= e(date_fr($r['date'])) ?>
+                                </div>
+                                <div class="heure-arrivee">
+                                    Arrivée à <?= e(substr($r['heure'], 0, 5)) ?>
+                                </div>
                             </div>
                             <div class="trajet">
-                                <?= e($r['depart_libelle']) ?> <img src="img/icons/Arrow.svg"> <?= e($r['arrivee_libelle']) ?>
+                                <?= e($r['depart_libelle']) ?> <img src="img/icons/Chevron Down.svg"> <?= e($r['arrivee_libelle']) ?>
                             </div>
                         </a>
                         <div class="carte-profil-annonce">

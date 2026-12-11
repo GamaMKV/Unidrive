@@ -51,6 +51,7 @@ $d = [
     'vehicule' => $profil['vehicule'] ?? '',
     'message' => '',
     'afficher_telephone' => 0,
+    'afficher_adresse' => 0,
     'afficher_email' => 1,
 ];
 foreach (array_keys(PREFERENCES) as $cle) { // TODO simplify this

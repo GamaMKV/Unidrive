@@ -39,7 +39,7 @@ require 'php/entete.php';
 <?php endif; ?>
 
 <div class="container-fluid">
-    <div class="row justify-content-center">
+    <div class="row justify-content-center mes-annonces-list">
 
         <?php foreach ($annonces as $a): ?>
             <div class="col-12 col-md-6 col-lg-4 col-xxl-3">
