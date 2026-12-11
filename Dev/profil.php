@@ -48,50 +48,52 @@ require 'php/entete.php';
 <div class="container my-4">
     <div class="card carte-profil mx-auto">
         <div class="banniere" style="background-color: <?= e($couleurBanniere) ?>;"></div>
-        <div class="avatar mx-auto mx-md-0">
-            <img src="img/pdp/<?= e($p['avatar']) ?>" alt="Avatar de <?= e($p['prenom']) ?>">
-        </div>
         <div class="card-body">
-            <div class="row g-3 zone-nom-bio">
-                <div class="col-12 col-md-7 zone-nom">
+            <div class="row g-3 g-lg-4 align-items-center">
+                <div class="col-12 col-lg-2 order-1">
+                    <div class="avatar mx-auto mx-md-0">
+                        <img src="img/pdp/<?= e($p['avatar']) ?>" alt="Avatar de <?= e($p['prenom']) ?>">
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 order-2 zone-nom">
                     <div class="nom-profil"><?= e($p['prenom']) ?> <?= e($p['nom']) ?></div>
                     <div class="formation-profil"><?= e($p['formation']) ?>, année <?= e($p['annee']) ?></div>
-                    <div class="adresse-profil"><img src="img/icons/Place Marker.svg" style="height:30px;width:30px;margin-top:5px;"><?= e($p['adresse']) ?></div>
+                    <div class="adresse-profil">
+                        <img src="img/icons/Place Marker.svg" alt="">
+                        <?= e($p['adresse']) ?>
+                    </div>
                 </div>
-                <div class="col-12 col-md-5 biographie">
-                    <?= e($p['bio']) ?>
-                </div>
-            </div>
-            <hr>
-            <div class="zone-preferences preferences">
-                <ul>
-                    <?php foreach (PREFERENCES as $cle => $libelle): ?>
-                        <?php if (!empty($p[$cle])): ?>
-                            <li class="preference-oui">
-                                <img src="img/icons/<?= e($cle) ?>.svg">
-                            </li>
-                        <?php endif; ?>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-
-            <div class="d-flex flex-column align-items-center gap-2">
-                <div>
-                    <a class="btn btn-ud btn-ud-bleu" data-bs-toggle="modal" data-bs-target="#ModifProfil"><span
-                            class="texte-centre">Modifier son profil</span>
-                        </a>
-                </div>
-                <div>
+                <section class="col-12 col-lg-7 order-3 order-lg-4">
+                    <div class="profil-bloc h-100">
+                        <h2 class="h5 mb-3">Biographie</h2>
+                        <p class="biographie mb-0"><?= e($p['bio'] ?: 'Aucune biographie renseignée.') ?></p>
+                    </div>
+                </section>
+                <section class="col-12 col-lg-5 order-4 order-lg-5">
+                    <div class="profil-bloc h-100">
+                        <h2 class="h5 mb-3">Préférences de trajet</h2>
+                        <div class="zone-preferences preferences">
+                            <ul>
+                                <?php foreach (PREFERENCES as $cle => $libelle): ?>
+                                    <?php if (!empty($p[$cle])): ?>
+                                        <li class="preference-oui" title="<?= e($libelle) ?>" aria-label="<?= e($libelle) ?>">
+                                            <img src="img/icons/<?= e($cle) ?>.svg" alt="">
+                                        </li>
+                                    <?php endif; ?>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                <div class="col-12 col-lg-4 order-5 order-lg-3 d-flex flex-column gap-2">
+                    <a class="btn btn-ud btn-ud-bleu" data-bs-toggle="modal" data-bs-target="#ModifProfil">
+                        <span class="texte-centre">Modifier son profil</span>
+                    </a>
                     <a class="btn btn-ud btn-ud-rouge" href="php/deconnexion.php">
                         <span class="texte-centre">Déconnexion</span>
                     </a>
                 </div>
-
             </div>
-
-
-
-
         </div>
     </div>
 </div>
