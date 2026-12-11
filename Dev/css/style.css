@@ -588,6 +588,24 @@
     max-width: 500px;
   }
 
+  .carte-openstreetmap {
+    height: 300px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 10px;
+    border: 10px solid var(--ud-beige);
+    border-radius: var(--rayon-carte);
+  }
+
+  .description-annonce {
+    width: 90%;
+    max-width: 500px;
+    margin: 0 auto 15px;
+    padding: 15px;
+    background-color: var(--ud-beige);
+    border-radius: var(--rayon-carte);
+  }
+
   .trajet-annonce {
     font: 2rem var(--font-H2);
   }
@@ -714,7 +732,7 @@
     padding: 5px;
     display: flex;
     flex-direction: row;
-    width: 100%;
+    width: 90%;
     max-width: 500px;
     margin-inline: auto;
   }
@@ -1506,5 +1524,17 @@
       width: 100%;
     }
 
+    .annonce-layout .carte-trajet-annonce,
+    .annonce-layout .horaires-annonce,
+    .annonce-layout .description-annonce,
+    .annonce-layout .carte-profil-annonce {
+      width: 100%;
+      max-width: none;
+      margin-inline: 0;
+    }
+
+    .annonce-layout .carte-openstreetmap {
+      max-width: none;
+    }
 
   }
