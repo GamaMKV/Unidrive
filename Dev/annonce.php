@@ -69,9 +69,12 @@ require 'php/entete.php';
                 </div>
             </div>
 
-            <div id="carte" class="carte-openstreetmap col-12 col-lg-7 order-2 order-lg-2" data-lieux="<?= $lieux_json ?>"></div>
+            <div class="col-12 col-lg-7 order-2 order-lg-2">
+                <div id="carte" class="carte-openstreetmap" data-lieux="<?= $lieux_json ?>"></div>
+            </div>
 
-                <div class="horaires-annonce col-12 col-lg-7 order-3 order-lg-4">
+            <div class="col-12 col-lg-7 order-3 order-lg-4">
+                <div class="horaires-annonce">
                     <?php if ($a['regulier']): ?>
                         <?php
                         $jours_semaine = [
@@ -103,6 +106,7 @@ require 'php/entete.php';
                         <img src="img/icons/Person.svg"> <?= (int) $a['places'] ?> place<?= (int) $a['places'] > 1 ? 's' : '' ?> restante<?= (int) $a['places'] > 1 ? 's' : '' ?>
                     </div>
                 </div>
+            </div>
 
             <div class="col-12 col-lg-5 order-4 order-lg-3">
                 <div class="description-annonce">
