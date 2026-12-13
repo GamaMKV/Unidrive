@@ -18,15 +18,13 @@ $pdo = getPDO();
 $lieux = $pdo->query('SELECT libelle FROM lieux ORDER BY libelle')->fetchAll(PDO::FETCH_COLUMN);
 
 $d = [
-    'depart_id' => champ($_GET, 'depart_id'), // $_GET['depart_id'] s'il est défini ou '' sinon
     'depart_libelle' => champ($_GET, 'depart_libelle'),
-    'arrivee_id' => champ($_GET, 'arrivee_id'),
     'arrivee_libelle' => champ($_GET, 'arrivee_libelle'),
     'date' => champ($_GET, 'date') ?: date('Y-m-d'),
     'heure' => champ($_GET, 'heure') ?: '07:00',
 ];
 
-if ($d['arrivee_id'] === '' && $d['arrivee_libelle'] === '') {
+if ($d['arrivee_libelle'] === '') {
     $d['arrivee_libelle'] = 'IUT';
 }
 
@@ -73,14 +71,14 @@ require 'php/entete.php';
 
                                     <legend>Départ :</legend>
                                     <input type="search" id="depart_libelle" name="depart_libelle" list="lieux"
-                                        value="<?= e($d['depart_libelle']) ?>" placeholder="Ex. Marseille">
+                                        value="<?= e($d['depart_libelle']) ?>" placeholder="Ex. Marseille" required>
 
                             </div>
                             <div class="choix-lieu">
 
                                     <legend>Arrivée :</legend>
                                     <input type="search" id="arrivee_libelle" name="arrivee_libelle" list="lieux"
-                                        value="<?= e($d['arrivee_libelle']) ?>" placeholder="Ex. Arles">
+                                        value="<?= e($d['arrivee_libelle']) ?>" placeholder="Ex. Arles" required>
                             </div>
                         </div>
                         <hr>
@@ -232,44 +230,26 @@ require 'php/entete.php';
         <?php endforeach; ?>
 </datalist>
 <script>
-    const lieuxDisponibles = Array.from(document.querySelectorAll('#lieux option'), option => option.value);
-    const groupesLieu = [
-        { radios: document.querySelectorAll('input[name="depart_id"]'), recherche: document.getElementById('depart_libelle') },
-        { radios: document.querySelectorAll('input[name="arrivee_id"]'), recherche: document.getElementById('arrivee_libelle') }
+    const lieuxDisponibles = new Set(
+        Array.from(document.querySelectorAll('#lieux option'), option => option.value.trim().toLowerCase())
+    );
+    const recherchesLieu = [
+        document.getElementById('depart_libelle'),
+        document.getElementById('arrivee_libelle')
     ];
+    const formulaireRecherche = document.querySelector('form[action="resultats.php"]');
 
-    groupesLieu.forEach(groupe => {
-        const actualiserRecherche = () => {
-            const radioSelectionne = Array.from(groupe.radios).some(radio => radio.checked);
-            groupe.recherche.required = !radioSelectionne;
-            groupe.recherche.setCustomValidity('');
-        };
-
-        groupe.radios.forEach(radio => {
-            radio.addEventListener('change', () => {
-                groupe.recherche.value = '';
-                actualiserRecherche();
-            });
-        });
-
-        groupe.recherche.addEventListener('input', () => {
-            if (groupe.recherche.value !== '') {
-                groupe.radios.forEach(radio => radio.checked = false);
-            }
-            actualiserRecherche();
-        });
-
-        actualiserRecherche();
+    recherchesLieu.forEach(recherche => {
+        recherche.required = true;
+        recherche.addEventListener('input', () => recherche.setCustomValidity(''));
     });
 
-    document.querySelector('form[action="resultats.php"]').addEventListener('submit', event => {
-        let lieuxValides = true;
-
-        groupesLieu.forEach(groupe => {
-            const radioSelectionne = Array.from(groupe.radios).some(radio => radio.checked);
-            const valeurValide = radioSelectionne || lieuxDisponibles.includes(groupe.recherche.value.trim());
-            groupe.recherche.setCustomValidity(valeurValide ? '' : 'Choisissez une ville dans la liste.');
-            lieuxValides = lieuxValides && valeurValide;
+    formulaireRecherche.addEventListener('submit', event => {
+        const lieuxValides = recherchesLieu.every(recherche => {
+            const valeur = recherche.value.trim().toLowerCase();
+            const valeurValide = lieuxDisponibles.has(valeur);
+            recherche.setCustomValidity(valeurValide ? '' : 'Choisissez une ville proposée dans la liste.');
+            return valeurValide;
         });
 
         if (!lieuxValides) {
