@@ -117,6 +117,8 @@ $donnees = [
     'afficher_telephone' => ($_POST['afficher_telephone'] ?? '0') == '1' ? 1 : 0,
     'afficher_adresse' => ($_POST['afficher_adresse'] ?? '0') == '1' ? 1 : 0,
     'afficher_email' => 1,
+];
+
 foreach (array_keys(PREFERENCES) as $cle) {
     $donnees[$cle] = ($_POST[$cle] ?? '0') == '1' ? 1 : 0;
 }
